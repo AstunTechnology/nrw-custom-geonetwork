@@ -46,7 +46,7 @@
 	"restricted": "Restricted",
 	"useConstraintsType": "Defnyddiwch Math o Gyfyngiadau",
 	"ui-showMosaic": "Show planned outage message on Home page",
-	"plannedOutage": "Byddwch yn ymwybodol na fydd Darganfod Data ar gael o <strong>28/03/2024 (15:00)</strong> at <strong>28/03/2024 (16:00)</strong>. Ymddiheurwn am unrhyw anghyfleustra, os oes gennych unrhyw ymholiadau, cysylltwch ag <a href='mailto:opendata@cyfoethnaturiolcymru.gov.uk?subject=Data Discovery Enquiry' target='_blank'>opendata@cyfoethnaturiolcymru.gov.uk</a>",
+	"plannedOutage": "Byddwch yn ymwybodol na fydd Darganfod Data ar gael o <strong>date (time)</strong> at <strong>date (time)</strong>. Ymddiheurwn am unrhyw anghyfleustra, os oes gennych unrhyw ymholiadau, cysylltwch ag <a href='mailto:opendata@cyfoethnaturiolcymru.gov.uk?subject=Data Discovery Enquiry' target='_blank'>opendata@cyfoethnaturiolcymru.gov.uk</a>",
 	"contactUs": "Cysylltu â Ni",
 	"createMetadataError-duplicateUUID": "There is already an existing record with this resource identifier.",
 	"true": "cywir",
@@ -64,5 +64,10 @@
 	"switchToPortal": "English",
 	"switchToPortalTitle": "Switch to English",
 	"portalURL": "../../srv/eng/catalog.search#/home",
-	"logoName": "Cyfoeth Naturiol Cymru"
+	"logoName": "Cyfoeth Naturiol Cymru",
+	"cookieHeader": "Mae’r wefan hon yn defnyddio cwcis",
+	"cookieWarning": "Rydym wedi rhoi ffeiliau bach o’r enw cwcis ar eich dyfeisiau er mwyn i’n safle weithio. Cwcis hanfodol yn unig yw’r rhain, os byddwch chi’n dewis gwrthod y cwcis hyn, byddwch yn gadael y safle.",
+	"rejectCookie": "Gwrthod",
+	"moreOnCookieText": "Gallwch ddarllen mwy am gwcis cyn penderfynu – gweler ein ",
+	"moreOnCookie": "hysbysiad preifatrwydd a chwcis"
 }

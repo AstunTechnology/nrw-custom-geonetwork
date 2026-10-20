@@ -75,13 +75,14 @@
         <meta name="twitter:description" content="{normalize-space($description)}" />
         <meta name="twitter:site" content="{/root/gui/systemConfig/settings/system/site/name}" />
 
-        <!-- Google Tag Manager -->
+        <!-- Temporarily disabled to resolve SUPPORT-29224-->
+        <!-- Google Tag Manager
             <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
             new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
             j=d.createElement(s),dl=l!='dataLayer'?'&amp;l='+l:'';j.async=true;j.src=
             'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
             })(window,document,'script','dataLayer','GTM-5C6CB6R4');</script>
-        <!-- End Google Tag Manager -->
+         End Google Tag Manager -->
 
         <xsl:if test="/root/info/record/uuid">
           <link rel="canonical" href="{$nodeUrl}api/records/{/root/info/record/uuid}" />
@@ -102,10 +103,11 @@
       </head>
 
       <body class="gn-nojs {$cssClass}">
-        <!-- Google Tag Manager (noscript) -->
+        <!-- Temporarily disabled to resolve SUPPORT-29224-->
+        <!-- Google Tag Manager (noscript)
             <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5C6CB6R4"
             height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-        <!-- End Google Tag Manager (noscript) -->
+        End Google Tag Manager (noscript) -->
         <div class="gn-full">
           <xsl:call-template name="header"/>
           <div class="container" role="main">

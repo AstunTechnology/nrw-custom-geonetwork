@@ -62,7 +62,7 @@
   <xsl:template match="/">
       <html ng-app="{$angularModule}" lang="{$lang2chars}" id="ng-app">
       <head>
-        
+
         <xsl:variable name="htmlHeadDescription"
                       select="if ($discoveryServiceRecordUuid != '')
                               then util:getIndexField(
@@ -73,7 +73,7 @@
                               else if (contains($nodeName, '|'))
                               then substring-after($nodeName, '|')
                               else $nodeName"/>
-        
+
 
         <meta charset="utf-8"/>
         <meta name="viewport" content="initial-scale=1.0"/>
@@ -82,13 +82,14 @@
         <meta name="description" content="{$htmlHeadDescription}"/>
         <meta name="keywords" content=""/>
 
-        <!-- Google Tag Manager -->
+        <!-- Temporarily disabled to resolve SUPPORT-29224-->
+        <!-- Google Tag Manager
             <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
             new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
             j=d.createElement(s),dl=l!='dataLayer'?'&amp;l='+l:'';j.async=true;j.src=
             'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
             })(window,document,'script','dataLayer','GTM-5C6CB6R4');</script>
-        <!-- End Google Tag Manager -->
+        End Google Tag Manager -->
 
 
         <link rel="icon" sizes="16x16 32x32 48x48" type="image/png"
@@ -146,20 +147,20 @@
             </xsl:if>
           </xsl:otherwise>
         </xsl:choose>
-        
+
         <!-- JavaScript for dynamically updating the page title from the URL fragment -->
         <script type="text/javascript">
-          
+
           // Define JavaScript function to set the document title
           // getting the titlePrefix from the catalogue name setting
           function setDocumentTitle() {
             var titlePrefix = "<xsl:value-of select="$htmlHeadTitle"/> | ";
             // Return the text after the #/ from the URL hash
-            var fragment = window.location.hash.substring(2); 
+            var fragment = window.location.hash.substring(2);
 
             // return the whole URL for special case handling
             var url = window.location.href
-            
+
           // Remove any query parameters
             if (fragment.includes('?')) {
               fragment = fragment.substring(0, fragment.indexOf('?'));
@@ -185,7 +186,7 @@
           }
 
           document.title = titlePrefix + fragment;
-         
+
          // Update the title element in the head of the page
             var titleElement = document.querySelector("head title");
             if (titleElement) {
@@ -199,7 +200,7 @@
           // Call setDocumentTitle() on initial page load
           setDocumentTitle();
         </script>
-        
+
       </body>
     </html>
   </xsl:template>
@@ -229,5 +230,5 @@
     </noscript>
   </xsl:template>
 
-  
+
 </xsl:stylesheet>
