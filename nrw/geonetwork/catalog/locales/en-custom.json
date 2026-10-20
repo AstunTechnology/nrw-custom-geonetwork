@@ -51,7 +51,7 @@
 	"noLimitations": "No limitations to public access",
 	"useConstraintsType": "Use constraints type",
 	"ui-showMosaic": "Show planned outage message on Home page",
-	"plannedOutage": "Please be aware that Data Discovery will be unavailable from <strong>28/03/2024 (15:00)</strong> to <strong>28/03/2024 (16:00)</strong>. Apologies for any inconvenience, if you have any queries, please contact <a href='mailto:opendata@cyfoethnaturiolcymru.gov.uk?subject=Data Discovery Enquiry' target='_blank'>opendata@cyfoethnaturiolcymru.gov.uk</a>",
+	"plannedOutage": "Please be aware that Data Discovery will be unavailable from <strong>date (time)</strong> to <strong>date (time)</strong>. Apologies for any inconvenience, if you have any queries, please contact <a href='mailto:opendata@cyfoethnaturiolcymru.gov.uk?subject=Data Discovery Enquiry' target='_blank'>opendata@cyfoethnaturiolcymru.gov.uk</a>",
 	"contactUs": "Contact Us",
 	"createMetadataError-duplicateUUID": "There is already an existing record with this resource identifier.",
 	"facet-tag.\\*": "Keyword",
@@ -65,5 +65,10 @@
 	"switchToPortal": "Cymraeg",
 	"switchToPortalTitle": "Newid i Cymraeg",
 	"portalURL": "../../cym/wel/catalog.search#/home",
-	"logoName": "Natural Resources Wales"
+	"logoName": "Natural Resources Wales",
+	"cookieHeader": "This website uses cookies",
+	"cookieWarning": "We've put some small files called cookies on your devices to make this site work. These are essential cookies only, if you choose to reject these cookies you will exit the site.",
+	"rejectCookie": "Reject",
+	"moreOnCookieText": "You can read more about cookies before you choose - see our ",
+	"moreOnCookie": "privacy and cookies notice"
 }
