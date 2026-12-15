@@ -1,92 +1,95 @@
-<div class="row" data-ng-if="showMosaic">
-    <div class="col-md-offset-2 col-md-8 alert alert-danger text-center">
-      <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
-      <span data-translate="">plannedOutage</span>
-    </div>
+<div class="row gn-row-welcome" data-ng-if="showWelcomeMessage">
+  <div data-ng-class="fluidLayout ? 'container-fluid' : 'container'">
+    <div class="gn-welcome-message" data-ng-bind-html="welcomeMessage"></div>
   </div>
+</div>
 
-  <div class="row gn-row-main hidden-print">
-    <div data-ng-class="fluidLayout ? 'container-fluid' : 'container'">
-      <div class="col-sm-offset-6" data-gn-index-error-panel=""></div>
+<div
+  class="row gn-row-main hidden-print"
+  data-ng-hide="gnCfg.mods.home.showSearch === false"
+>
+  <div data-ng-class="fluidLayout ? 'container-fluid' : 'container'">
+    <div class="col-sm-offset-6" data-gn-index-error-panel=""></div>
 
-      <!-- remove service metadata record details from homepage
-      <div class="col-md-3 well well-sm" data-ng-if="serviceMetadataForPortal != null">
-        <p ng-bind-html="serviceMetadataForPortal.resourceAbstract | linky:'_blank'"></p>
+    <!-- remove service metadata record detaqils from homepage
+    <div class="col-md-3 well well-sm" data-ng-if="serviceMetadataForPortal != null">
+      <p ng-bind-html="serviceMetadataForPortal.resourceAbstract | linky:'_blank'"></p>
 
-        <p
-          data-ng-if="serviceMetadataForPortal.contactForResource
-                       && serviceMetadataForPortal.contactForResource.length > 0"
-        >
-          <span data-translate="">forMoreInformationContact</span>
-          <span
-            data-ng-repeat="c in serviceMetadataForPortal.contactForResource"
-            data-ng-if="c.email != ''"
-          >
-            <a href="mailto:{{c.email}}">{{c.email}}</a>
-            <span data-ng-if="!$last">,</span>
-          </span>
-        </p>
-      </div>
-      -->
-      <div
-        class="col-md-offset-3 col-md-6"
-        data-ng-if="!showHealthIndexError"
+      <p
+        data-ng-if="serviceMetadataForPortal.contactForResource
+                     && serviceMetadataForPortal.contactForResource.length > 0"
       >
+        <span data-translate="">forMoreInformationContact</span>
+        <span
+          data-ng-repeat="c in serviceMetadataForPortal.contactForResource"
+          data-ng-if="c.email != ''"
+        >
+          <a href="mailto:{{c.email}}">{{c.email}}</a>
+          <span data-ng-if="!$last">,</span>
+        </span>
+      </p>
+    </div>
+    -->
+    <div
+      class="col-md-6"
+      data-ng-class="{'col-md-offset-3': serviceMetadataForPortal == null}"
+      data-ng-if="!showHealthIndexError"
+    >
+      <div class="input-group gn-form-any">
         <!-- Removed autofocus attribute for accessibility -->
-        <div class="input-group gn-form-any">
-          <input
-            type="text"
-            role="combobox"
-            class="form-control input-lg"
-            autocomplete="off"
-            data-ng-model="homeAnyField"
-            data-ng-model-options="modelOptions"
-            placeholder="{{'anyPlaceHolder' | translate}}"
-            aria-label="{{'anyPlaceHolder' | translate}}"
-            data-ng-keyup="$event.keyCode == 13 && goToSearch(homeAnyField)"
-            data-typeahead="md.label as md.label for md in getAnySuggestions($viewValue, searchObj)"
-            data-typeahead-template-url="../../catalog/templates/gn-typeahead-match.html"
-            data-typeahead-loading="anyLoading"
-            data-typeahead-min-length="1"
-            data-typeahead-focus-first="false"
-            data-typeahead-wait-ms="300"
-          />
-          <span class="input-group-btn">
-            <a
-              class="btn btn-default btn-lg"
-              type="button"
-              data-ng-disabled="searchInfo.hits.total.value == 0"
-              data-ng-href="#/search?any={{homeAnyField}}"
-            >
-              <i class="fa fa-search"></i>
-              <span class="sr-only" data-translate="">search</span>
-            </a>
-          </span>
-        </div>
+        <input
+          type="text"
+          role="combobox"
+          class="form-control input-lg"
+          autocomplete="off"
+          data-ng-model="homeAnyField"
+          data-ng-model-options="modelOptions"
+          placeholder="{{'anyPlaceHolder' | translate}}"
+          aria-label="{{'anyPlaceHolder' | translate}}"
+          data-ng-keyup="$event.keyCode == 13 && goToSearch(homeAnyField)"
+          data-typeahead="md.label as md.label for md in getAnySuggestions($viewValue, searchObj)"
+          data-typeahead-template-url="../../catalog/templates/gn-typeahead-match.html"
+          data-typeahead-loading="anyLoading"
+          data-typeahead-min-length="1"
+          data-typeahead-focus-first="false"
+          data-typeahead-wait-ms="300"
+        />
+        <span class="input-group-btn">
+          <a
+            class="btn btn-default btn-lg"
+            type="button"
+            data-ng-disabled="searchInfo.hits.total.value == 0"
+            data-ng-href="{{(gnCfg.mods.search.appUrl + '?any=' + homeAnyField) | setUrlPlaceholder}}"
+          >
+            <i class="fa fa-search"></i>
+            <span class="sr-only" data-translate="">search</span>
+          </a>
+        </span>
+      </div>
 
-        <!-- This is displayed in NRW for non-logged in users-->
-        <div
-          data-translate=""
-          class="search-over"
-          data-translate-values="{records: '{{searchInfo.hits.total.value}}'}"
-          data-ng-if="!user.isConnected()"
-        >
-          searchOver
-        </div>
+      <!-- This is displayed in NRW for non-logged in users-->
+      <div
+        data-translate=""
+        class="search-over"
+        data-translate-values="{records: '{{searchInfo.hits.total.value}}'}"
+        data-ng-if="!user.isConnected()"
+      >
+        searchOver
+      </div>
 
-        <!-- This is displayed in NRW for logged in users-->
-        <div
-          data-translate=""
-          class="search-over"
-          data-translate-values="{records: '{{searchInfo.hits.total.value}}'}"
-          data-ng-if="user.isConnected()"
-        >
-          searchOver-loggedIn
-        </div>
+      <!-- This is displayed in NRW for logged in users-->
+      <div
+        data-translate=""
+        class="search-over"
+        data-translate-values="{records: '{{searchInfo.hits.total.value}}'}"
+        data-ng-if="user.isConnected()"
+      >
+        searchOver-loggedIn
       </div>
     </div>
   </div>
-  <!-- /.gn-row-main -->
+</div>
+<!-- /.gn-row-main -->
 
   <!-- Removed from NRW's homepage for accessibility reasons -->
   <!-- <form
@@ -116,68 +119,72 @@
     <!-- /.gn-top-records -->
   <!-- </form> -->
 
-  <div class="row" data-ng-show="searchInfo.hits.total.value == 0">
-    <div data-ng-class="fluidLayout ? 'container-fluid' : 'container'">
-      <div class="col-md-offset-2 col-md-8 alert alert-warning">
-        <span data-translate="">noDataInCatalog</span>
-        <div data-gn-need-help="quick-start-home"></div>
-      </div>
+<div class="row" data-ng-show="searchInfo.hits.total.value == 0">
+  <div data-ng-class="fluidLayout ? 'container-fluid' : 'container'">
+    <div class="col-md-offset-2 col-md-8 alert alert-warning">
+      <span data-translate="">noDataInCatalog</span>
+      <div data-gn-need-help="quick-start-home"></div>
     </div>
   </div>
+</div>
 
-  <div
-    class="gn-row-topics"
-    data-ng-show="searchInfo.hits.total.value > 0 && searchInfo.aggregations"
-  >
-    <div data-ng-class="fluidLayout ? 'container-fluid' : 'container'">
-      <div data-ng-show="homeFacet.list.length > 0">
-        <div class="row">
-          <h1 class="col-md-12">
-            <span data-translate="">browseBy</span>
-          </h1>
-          <div class="gn-topic-select col-md-12">
-            <label
-              data-ng-repeat="facetKey in homeFacet.list"
-              data-ng-init="agg = searchInfo.aggregations[facetKey]"
-              data-ng-show="facetKey != homeFacet.lastKey"
-            >
-              <input
-                type="radio"
-                name="homeFacet"
-                class="sr-only"
-                data-ng-model="homeFacet.key"
-                data-ng-value="facetKey"
-              />
-              <span data-translate="">{{::('facet-' + facetKey) | facetKeyTranslator}}</span
-              >&nbsp;
-            </label>
-          </div>
-        </div>
-        <div class="row">
-          <div
-            data-ng-if="homeFacet"
-            es-facet-cards="homeFacet.key"
-            data-home-facet="homeFacet"
-            data-search-info="searchInfo"
-            data-agg-config="aggConfig"
-          />
+<div
+  class="gn-row-topics"
+  data-ng-show="searchInfo.hits.total.value > 0 && searchInfo.aggregations"
+>
+  <div data-ng-class="fluidLayout ? 'container-fluid' : 'container'">
+    <div data-ng-show="homeFacet.list.length > 0">
+      <div class="row">
+        <h1 class="col-md-12">
+          <span data-translate="" data-ng-if="homeFacet.list.length > 2">browseBy</span>
+          <span data-ng-if="homeFacet.list.length < 3" data-translate="">
+            {{::getFacetLabel(searchInfo.aggregations[homeFacet.list[0]], 'facet-' +
+            homeFacet.list[0])}}
+          </span>
+        </h1>
+        <div class="gn-topic-select col-md-12" data-ng-if="homeFacet.list.length > 2">
+          <label
+            data-ng-repeat="facetKey in homeFacet.list"
+            data-ng-init="agg = searchInfo.aggregations[facetKey]"
+            data-ng-show="facetKey != homeFacet.lastKey"
+          >
+            <input
+              type="radio"
+              name="homeFacet"
+              class="sr-only"
+              data-ng-model="homeFacet.key"
+              data-ng-value="facetKey"
+            />
+            <span data-translate="">{{::getFacetLabel(agg, 'facet-' + facetKey)}}</span
+            >&nbsp;
+          </label>
         </div>
       </div>
-      <div data-ng-show="searchInfo.aggregations[homeFacet.lastKey].buckets.length > 0">
-        <div class="row">
-          <h1 class="col-md-12" data-translate="">
-            {{('facet-' + homeFacet.lastKey) | facetKeyTranslator}}
-          </h1>
-        </div>
-        <div class="row">
-          <div
-            data-ng-if="homeFacet.lastKey"
-            es-facet-cards="homeFacet.lastKey"
-            data-home-facet="homeFacet"
-            data-search-info="searchInfo"
-            data-agg-config="aggConfig"
-          />
-        </div>
+      <div class="row">
+        <div
+          data-ng-if="homeFacet"
+          es-facet-cards="homeFacet.key"
+          data-home-facet="homeFacet"
+          data-search-info="searchInfo"
+          data-agg-config="aggConfig"
+        ></div>
+      </div>
+    </div>
+    <div data-ng-show="searchInfo.aggregations[homeFacet.lastKey].buckets.length > 0">
+      <div class="row">
+        <h1 class="col-md-12" data-translate="">
+          {{getFacetLabel(searchInfo.aggregations[homeFacet.lastKey], 'facet-' +
+          homeFacet.lastKey)}}
+        </h1>
+      </div>
+      <div class="row">
+        <div
+          data-ng-if="homeFacet.lastKey"
+          es-facet-cards="homeFacet.lastKey"
+          data-home-facet="homeFacet"
+          data-search-info="searchInfo"
+          data-agg-config="aggConfig"
+        ></div>
       </div>
     </div>
   </div>

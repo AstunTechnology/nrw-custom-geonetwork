@@ -2,11 +2,13 @@
   "settings": {
     "index": {
       "max_result_window": 15000,
+      "max_inner_result_window": 200,
       "query.default_field": "any.default",
       "mapping.total_fields.limit": 4000,
       "analysis": {
         "normalizer": {
           "sorting": {
+            "type": "custom",
             "filter": ["lowercase", "asciifolding"]
           }
         },
@@ -22,6 +24,7 @@
             "filter": ["reverse"]
           },
           "french_rebuilt": {
+            "type": "custom",
             "tokenizer": "standard",
             "filter": [
               "lowercase",
@@ -34,6 +37,7 @@
             ]
           },
           "english_rebuilt": {
+            "type": "custom",
             "tokenizer": "standard",
             "filter": [
               "english_possessive_stemmer",
@@ -46,6 +50,7 @@
             ]
           },
           "synInspireAnnexes": {
+            "type": "custom",
             "tokenizer": "keyword",
             "filter": [
               "lowercase",
@@ -55,22 +60,27 @@
             ]
           },
           "synInspireThemeUris": {
+            "type": "custom",
             "tokenizer": "keyword",
             "filter": ["lowercase", "synInspireThemeUris"]
           },
           "synInspireThemes": {
+            "type": "custom",
             "tokenizer": "keyword",
             "filter": ["lowercase", "synInspireThemes"]
           },
           "keepInspireServiceTypes": {
+            "type": "custom",
             "tokenizer": "keyword",
             "filter": ["lowercase", "keepInspireServiceTypes"]
           },
           "keepInspireAnnexes": {
+            "type": "custom",
             "tokenizer": "keyword",
             "filter": ["lowercase", "keepInspireAnnexes"]
           },
           "keepInspireThemes": {
+            "type": "custom",
             "tokenizer": "keyword",
             "filter": ["lowercase", "keepInspireThemes"]
           }
@@ -176,7 +186,7 @@
               "Environmental monitoring facilities",
               "Production and industrial facilities",
               "Agricultural and aquaculture facilities",
-              "Population distribution — demography",
+              "Population distribution â€” demography",
               "Area management/restriction/regulation zones and reporting units",
               "Natural risk zones",
               "Atmospheric conditions",
@@ -216,7 +226,7 @@
               "environmental monitoring facilities => iii",
               "production and industrial facilities => iii",
               "agricultural and aquaculture facilities => iii",
-              "population distribution — demography => iii",
+              "population distribution â€” demography => iii",
               "area management/restriction/regulation zones and reporting units => iii",
               "natural risk zones => iii",
               "atmospheric conditions => iii",
@@ -242,704 +252,704 @@
             "tokenizer": "keyword",
             "synonyms": [
               "referenskoordinatsystem => coordinate reference systems",
-              "referenčni koordinatni sistemi => coordinate reference systems",
-              "súradnicové referenčné systémy => coordinate reference systems",
-              "sisteme de coordonate de referință => coordinate reference systems",
-              "sisteme de coordonate de referinţă => coordinate reference systems",
-              "systemy odniesienia za pomocą współrzędnych => coordinate reference systems",
+              "referenÄni koordinatni sistemi => coordinate reference systems",
+              "sÃºradnicovÃ© referenÄnÃ© systÃ©my => coordinate reference systems",
+              "sisteme de coordonate de referinÈ›Äƒ => coordinate reference systems",
+              "sisteme de coordonate de referinÅ£Äƒ => coordinate reference systems",
+              "systemy odniesienia za pomocÄ… wspÃ³Å‚rzÄ™dnych => coordinate reference systems",
               "sistemas de referencia => coordinate reference systems",
-              "systemen voor verwijzing door middel van coördinaten => coordinate reference systems",
+              "systemen voor verwijzing door middel van coÃ¶rdinaten => coordinate reference systems",
               "sistemi ta' referenza ta' koordinati => coordinate reference systems",
-              "koordinātu atskaites sistēmas => coordinate reference systems",
-              "koordinačių atskaitos sistemos => coordinate reference systems",
+              "koordinÄtu atskaites sistÄ“mas => coordinate reference systems",
+              "koordinaÄiÅ³ atskaitos sistemos => coordinate reference systems",
               "sistemi di coordinate => coordinate reference systems",
-              "koordinátarendszerek => coordinate reference systems",
-              "référentiels de coordonnées => coordinate reference systems",
-              "koordinaattijärjestelmät => coordinate reference systems",
+              "koordinÃ¡tarendszerek => coordinate reference systems",
+              "rÃ©fÃ©rentiels de coordonnÃ©es => coordinate reference systems",
+              "koordinaattijÃ¤rjestelmÃ¤t => coordinate reference systems",
               "sistemas de coordenadas de referencia => coordinate reference systems",
-              "koordinaatsüsteemid => coordinate reference systems",
-              "συστήματα συντεταγμένων => coordinate reference systems",
+              "koordinaatsÃ¼steemid => coordinate reference systems",
+              "ÏƒÏ…ÏƒÏ„Î®Î¼Î±Ï„Î± ÏƒÏ…Î½Ï„ÎµÏ„Î±Î³Î¼Î­Î½Ï‰Î½ => coordinate reference systems",
               "koordinatenreferenzsysteme => coordinate reference systems",
-              "координатни справочни системи => coordinate reference systems",
+              "ÐºÐ¾Ð¾Ñ€Ð´Ð¸Ð½Ð°Ñ‚Ð½Ð¸ ÑÐ¿Ñ€Ð°Ð²Ð¾Ñ‡Ð½Ð¸ ÑÐ¸ÑÑ‚ÐµÐ¼Ð¸ => coordinate reference systems",
               "koordinatsystemer => coordinate reference systems",
-              "souřadnicové referenční systémy => coordinate reference systems",
+              "souÅ™adnicovÃ© referenÄnÃ­ systÃ©my => coordinate reference systems",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/1 => coordinate reference systems",
-              "höjd => elevation",
+              "hÃ¶jd => elevation",
               "altitude => elevation",
-              "elevaţie => elevation",
-              "elevație => elevation",
-              "digitalni model višin => elevation",
-              "výška => elevation",
-              "ukształtowanie terenu => elevation",
+              "elevaÅ£ie => elevation",
+              "elevaÈ›ie => elevation",
+              "digitalni model viÅ¡in => elevation",
+              "vÃ½Å¡ka => elevation",
+              "uksztaÅ‚towanie terenu => elevation",
               "hoogte => elevation",
               "elevazzjoni => elevation",
               "augstums => elevation",
-              "aukštis => elevation",
+              "aukÅ¡tis => elevation",
               "elevazione => elevation",
               "korkeus => elevation",
               "domborzat => elevation",
-              "υψομετρία => elevation",
+              "Ï…ÏˆÎ¿Î¼ÎµÏ„ÏÎ¯Î± => elevation",
               "elevaciones => elevation",
-              "kõrgused => elevation",
-              "höhe => elevation",
-              "højde => elevation",
-              "nadmořská výška => elevation",
-              "релеф => elevation",
+              "kÃµrgused => elevation",
+              "hÃ¶he => elevation",
+              "hÃ¸jde => elevation",
+              "nadmoÅ™skÃ¡ vÃ½Å¡ka => elevation",
+              "Ñ€ÐµÐ»ÐµÑ„ => elevation",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/10 => elevation",
-              "landtäcke => land cover",
+              "landtÃ¤cke => land cover",
               "pokrovnost tal => land cover",
-              "ocupação do solo => land cover",
-              "krajinná pokrývka (land cover) => land cover",
-              "acoperire terestră => land cover",
+              "ocupaÃ§Ã£o do solo => land cover",
+              "krajinnÃ¡ pokrÃ½vka (land cover) => land cover",
+              "acoperire terestrÄƒ => land cover",
               "bodemgebruik => land cover",
-              "użytkowanie terenu => land cover",
+              "uÅ¼ytkowanie terenu => land cover",
               "zemes virsma => land cover",
               "kopertura ta' l-art => land cover",
-              "žemės danga => land cover",
-              "a felszín borítása => land cover",
+              "Å¾emÄ—s danga => land cover",
+              "a felszÃ­n borÃ­tÃ¡sa => land cover",
               "occupation des terres => land cover",
               "copertura del suolo => land cover",
               "cubierta terrestre => land cover",
               "maakate => land cover",
               "maanpeite => land cover",
-              "κάλυψη γης => land cover",
+              "ÎºÎ¬Î»Ï…ÏˆÎ· Î³Î·Ï‚ => land cover",
               "bodenbedeckung => land cover",
-              "krajinný pokryv => land cover",
-              "arealdække => land cover",
-              "земна покривка => land cover",
+              "krajinnÃ½ pokryv => land cover",
+              "arealdÃ¦kke => land cover",
+              "Ð·ÐµÐ¼Ð½Ð° Ð¿Ð¾ÐºÑ€Ð¸Ð²ÐºÐ° => land cover",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/11 => land cover",
               "ortofoto => orthoimagery",
               "ortoimagini => orthoimagery",
               "ortometria => orthoimagery",
-              "sporządzanie ortoobrazów => orthoimagery",
+              "sporzÄ…dzanie ortoobrazÃ³w => orthoimagery",
               "ortoimagens => orthoimagery",
               "orthobeeldvorming => orthoimagery",
               "orthoimagery => orthoimagery",
-              "ortofotogrāfija => orthoimagery",
+              "ortofotogrÄfija => orthoimagery",
               "ortofotografinis vaizdavimas => orthoimagery",
               "orto immagini => orthoimagery",
-              "ortofotók => orthoimagery",
+              "ortofotÃ³k => orthoimagery",
               "ortho-imagerie => orthoimagery",
-              "ortoimágenes => orthoimagery",
+              "ortoimÃ¡genes => orthoimagery",
               "ortoilmakuvat => orthoimagery",
               "ortokujutised => orthoimagery",
-              "ορθοφωτογραφία => orthoimagery",
+              "Î¿ÏÎ¸Î¿Ï†Ï‰Ï„Î¿Î³ÏÎ±Ï†Î¯Î± => orthoimagery",
               "orthofotografie => orthoimagery",
-              "ortofotosnímky => orthoimagery",
-              "ортоизображение => orthoimagery",
+              "ortofotosnÃ­mky => orthoimagery",
+              "Ð¾Ñ€Ñ‚Ð¾Ð¸Ð·Ð¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð¸Ðµ => orthoimagery",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/12 => orthoimagery",
               "geologia => geology",
               "geologie => geology",
-              "geológia => geology",
+              "geolÃ³gia => geology",
               "geologija => geology",
               "geologi => geology",
-              "ġeologija => geology",
-              "ģeoloģija => geology",
-              "földtan => geology",
-              "géologie => geology",
-              "geología => geology",
+              "Ä¡eologija => geology",
+              "Ä£eoloÄ£ija => geology",
+              "fÃ¶ldtan => geology",
+              "gÃ©ologie => geology",
+              "geologÃ­a => geology",
               "geoloogia => geology",
-              "γεωλογία => geology",
-              "геология => geology",
+              "Î³ÎµÏ‰Î»Î¿Î³Î¯Î± => geology",
+              "Ð³ÐµÐ¾Ð»Ð¾Ð³Ð¸Ñ => geology",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/13 => geology",
-              "unidades estatísticas => statistical units",
-              "unităţi statistice => statistical units",
-              "štatistické jednotky => statistical units",
-              "statistični okoliši => statistical units",
+              "unidades estatÃ­sticas => statistical units",
+              "unitÄƒÅ£i statistice => statistical units",
+              "Å¡tatistickÃ© jednotky => statistical units",
+              "statistiÄni okoliÅ¡i => statistical units",
               "statistiska enheter => statistical units",
               "statistische eenheden => statistical units",
               "jednostki statystyczne => statistical units",
               "statistiniai vienetai => statistical units",
-              "unitajiet statistiċi => statistical units",
-              "unități statistice => statistical units",
-              "statistikas vienības => statistical units",
-              "unità statistiche => statistical units",
-              "tilastoyksiköt => statistical units",
-              "unités statistiques => statistical units",
-              "statisztikai egységek => statistical units",
-              "unidades estadísticas => statistical units",
-              "statistilised üksused => statistical units",
+              "unitajiet statistiÄ‹i => statistical units",
+              "unitÄƒÈ›i statistice => statistical units",
+              "statistikas vienÄ«bas => statistical units",
+              "unitÃ  statistiche => statistical units",
+              "tilastoyksikÃ¶t => statistical units",
+              "unitÃ©s statistiques => statistical units",
+              "statisztikai egysÃ©gek => statistical units",
+              "unidades estadÃ­sticas => statistical units",
+              "statistilised Ã¼ksused => statistical units",
               "statistische einheiten => statistical units",
-              "στατιστικές μονάδες => statistical units",
-              "statistické jednotky => statistical units",
+              "ÏƒÏ„Î±Ï„Î¹ÏƒÏ„Î¹ÎºÎ­Ï‚ Î¼Î¿Î½Î¬Î´ÎµÏ‚ => statistical units",
+              "statistickÃ© jednotky => statistical units",
               "statistiske enheder => statistical units",
-              "статистически единици => statistical units",
+              "ÑÑ‚Ð°Ñ‚Ð¸ÑÑ‚Ð¸Ñ‡ÐµÑÐºÐ¸ ÐµÐ´Ð¸Ð½Ð¸Ñ†Ð¸ => statistical units",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/14 => statistical units",
               "stavbe => buildings",
               "byggnader => buildings",
-              "clădiri => buildings",
+              "clÄƒdiri => buildings",
               "stavby => buildings",
-              "edifícios => buildings",
+              "edifÃ­cios => buildings",
               "budynki => buildings",
-              "ēkas => buildings",
+              "Ä“kas => buildings",
               "bini => buildings",
               "gebouwen => buildings",
-              "κτίρια => buildings",
+              "ÎºÏ„Î¯ÏÎ¹Î± => buildings",
               "edificios => buildings",
               "ehitised => buildings",
               "rakennukset => buildings",
               "pastatai => buildings",
               "edifici => buildings",
-              "épületek => buildings",
-              "bâtiments => buildings",
-              "сгради => buildings",
+              "Ã©pÃ¼letek => buildings",
+              "bÃ¢timents => buildings",
+              "ÑÐ³Ñ€Ð°Ð´Ð¸ => buildings",
               "budovy => buildings",
               "bygninger => buildings",
-              "gebäude => buildings",
+              "gebÃ¤ude => buildings",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/15 => buildings",
               "tla => soil",
               "mark => soil",
               "soluri => soil",
               "gleba => soil",
-              "pôda => soil",
+              "pÃ´da => soil",
               "solo => soil",
               "augsne => soil",
               "bodem => soil",
-              "ħamrija => soil",
+              "Ä§amrija => soil",
               "suolo => soil",
-              "dirvožemis => soil",
+              "dirvoÅ¾emis => soil",
               "talaj => soil",
               "sols => soil",
-              "maaperä => soil",
+              "maaperÃ¤ => soil",
               "pinnas => soil",
               "suelo => soil",
-              "έδαφος => soil",
+              "Î­Î´Î±Ï†Î¿Ï‚ => soil",
               "boden => soil",
               "jord => soil",
-              "půda => soil",
-              "почва => soil",
+              "pÅ¯da => soil",
+              "Ð¿Ð¾Ñ‡Ð²Ð° => soil",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/16 => soil",
-              "markanvändning => land use",
+              "markanvÃ¤ndning => land use",
               "namenska raba tal => land use",
               "zagospodarowanie przestrzenne => land use",
               "uso do solo => land use",
               "utilizarea terenului => land use",
-              "využitie územia => land use",
-              "zemes izmantošana => land use",
-              "użu ta' l-art => land use",
+              "vyuÅ¾itie Ãºzemia => land use",
+              "zemes izmantoÅ¡ana => land use",
+              "uÅ¼u ta' l-art => land use",
               "landgebruik => land use",
-              "földhasználat => land use",
-              "žemės naudojimas => land use",
+              "fÃ¶ldhasznÃ¡lat => land use",
+              "Å¾emÄ—s naudojimas => land use",
               "utilizzo del territorio => land use",
               "maakasutus => land use",
-              "maankäyttö => land use",
+              "maankÃ¤yttÃ¶ => land use",
               "usage des sols => land use",
-              "χρήσεις γης => land use",
+              "Ï‡ÏÎ®ÏƒÎµÎ¹Ï‚ Î³Î·Ï‚ => land use",
               "uso del suelo => land use",
-              "ползване на земята => land use",
-              "využití území => land use",
+              "Ð¿Ð¾Ð»Ð·Ð²Ð°Ð½Ðµ Ð½Ð° Ð·ÐµÐ¼ÑÑ‚Ð° => land use",
+              "vyuÅ¾itÃ­ ÃºzemÃ­ => land use",
               "arealanvendelse => land use",
               "bodennutzung => land use",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/17 => land use",
-              "människors hälsa och säkerhet => human health and safety",
+              "mÃ¤nniskors hÃ¤lsa och sÃ¤kerhet => human health and safety",
               "zdravje in varnost prebivalstva => human health and safety",
-              "ľudské zdravie a bezpečnosť => human health and safety",
-              "zdrowie i bezpieczeństwo ludzi => human health and safety",
-              "sănătate şi siguranţă umană => human health and safety",
-              "sănătate și siguranță umană => human health and safety",
-              "saúde humana e segurança => human health and safety",
-              "žmonių sveikata ir sauga => human health and safety",
-              "cilvēku veselība un drošība => human health and safety",
-              "is-saħħa u s-siġurtà tal-bniedem => human health and safety",
+              "Ä¾udskÃ© zdravie a bezpeÄnosÅ¥ => human health and safety",
+              "zdrowie i bezpieczeÅ„stwo ludzi => human health and safety",
+              "sÄƒnÄƒtate ÅŸi siguranÅ£Äƒ umanÄƒ => human health and safety",
+              "sÄƒnÄƒtate È™i siguranÈ›Äƒ umanÄƒ => human health and safety",
+              "saÃºde humana e seguranÃ§a => human health and safety",
+              "Å¾moniÅ³ sveikata ir sauga => human health and safety",
+              "cilvÄ“ku veselÄ«ba un droÅ¡Ä«ba => human health and safety",
+              "is-saÄ§Ä§a u s-siÄ¡urtÃ  tal-bniedem => human health and safety",
               "menselijke gezondheid en veiligheid => human health and safety",
               "salute umana e sicurezza => human health and safety",
-              "emberi egészség és biztonság => human health and safety",
-              "santé et sécurité des personnes => human health and safety",
-              "väestön terveys ja turvallisuus => human health and safety",
+              "emberi egÃ©szsÃ©g Ã©s biztonsÃ¡g => human health and safety",
+              "santÃ© et sÃ©curitÃ© des personnes => human health and safety",
+              "vÃ¤estÃ¶n terveys ja turvallisuus => human health and safety",
               "salud y seguridad humanas => human health and safety",
               "inimeste tervis ja ohutus => human health and safety",
               "sikkerhed => human health and safety",
               "gesundheit und sicherheit => human health and safety",
-              "ανθρώπινη υγεία και ασφάλεια => human health and safety",
-              "здраве и безопасност на човека => human health and safety",
-              "lidské zdraví a bezpečnost => human health and safety",
+              "Î±Î½Î¸ÏÏŽÏ€Î¹Î½Î· Ï…Î³ÎµÎ¯Î± ÎºÎ±Î¹ Î±ÏƒÏ†Î¬Î»ÎµÎ¹Î± => human health and safety",
+              "Ð·Ð´Ñ€Ð°Ð²Ðµ Ð¸ Ð±ÐµÐ·Ð¾Ð¿Ð°ÑÐ½Ð¾ÑÑ‚ Ð½Ð° Ñ‡Ð¾Ð²ÐµÐºÐ° => human health and safety",
+              "lidskÃ© zdravÃ­ a bezpeÄnost => human health and safety",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/18 => human health and safety",
-              "allmännyttiga och offentliga tjänster => utility and governmental services",
+              "allmÃ¤nnyttiga och offentliga tjÃ¤nster => utility and governmental services",
               "komunalne in javne storitve => utility and governmental services",
-              "servicii de utilitate publică şi servicii publice => utility and governmental services",
-              "servicii de utilitate publică și servicii publice => utility and governmental services",
-              "verejné a štátne služby => utility and governmental services",
-              "usługi użyteczności publicznej i służby państwowe => utility and governmental services",
-              "serviços de utilidade pública e do estado => utility and governmental services",
+              "servicii de utilitate publicÄƒ ÅŸi servicii publice => utility and governmental services",
+              "servicii de utilitate publicÄƒ È™i servicii publice => utility and governmental services",
+              "verejnÃ© a Å¡tÃ¡tne sluÅ¾by => utility and governmental services",
+              "usÅ‚ugi uÅ¼ytecznoÅ›ci publicznej i sÅ‚uÅ¼by paÅ„stwowe => utility and governmental services",
+              "serviÃ§os de utilidade pÃºblica e do estado => utility and governmental services",
               "nutsdiensten en overheidsdiensten => utility and governmental services",
-              "komunalinės įmonės ir valstybės tarnybos => utility and governmental services",
-              "servizzi ta' utilità u tal-gvern => utility and governmental services",
-              "komunālie un valsts dienesti => utility and governmental services",
-              "servizi di pubblica utilità e servizi amministrativi => utility and governmental services",
-              "services d'utilité publique et services publics => utility and governmental services",
-              "közüzemi és közszolgáltatások => utility and governmental services",
-              "yleishyödylliset ja muut julkiset palvelut => utility and governmental services",
-              "servicios de utilidad pública y estatales => utility and governmental services",
+              "komunalinÄ—s Ä¯monÄ—s ir valstybÄ—s tarnybos => utility and governmental services",
+              "servizzi ta' utilitÃ  u tal-gvern => utility and governmental services",
+              "komunÄlie un valsts dienesti => utility and governmental services",
+              "servizi di pubblica utilitÃ  e servizi amministrativi => utility and governmental services",
+              "services d'utilitÃ© publique et services publics => utility and governmental services",
+              "kÃ¶zÃ¼zemi Ã©s kÃ¶zszolgÃ¡ltatÃ¡sok => utility and governmental services",
+              "yleishyÃ¶dylliset ja muut julkiset palvelut => utility and governmental services",
+              "servicios de utilidad pÃºblica y estatales => utility and governmental services",
               "kommunaal- ja riiklikud teenused => utility and governmental services",
               "offentlig forsyningsvirksomhed og offentlige tjenesteydelser => utility and governmental services",
               "versorgungswirtschaft und staatliche dienste => utility and governmental services",
-              "комунално-битови и обществени услуги => utility and governmental services",
-              "επιχειρήσεις κοινής ωφελείας και κρατικές υπηρεσίες => utility and governmental services",
-              "veřejné služby a služby veřejné správy => utility and governmental services",
+              "ÐºÐ¾Ð¼ÑƒÐ½Ð°Ð»Ð½Ð¾-Ð±Ð¸Ñ‚Ð¾Ð²Ð¸ Ð¸ Ð¾Ð±Ñ‰ÐµÑÑ‚Ð²ÐµÐ½Ð¸ ÑƒÑÐ»ÑƒÐ³Ð¸ => utility and governmental services",
+              "ÎµÏ€Î¹Ï‡ÎµÎ¹ÏÎ®ÏƒÎµÎ¹Ï‚ ÎºÎ¿Î¹Î½Î®Ï‚ Ï‰Ï†ÎµÎ»ÎµÎ¯Î±Ï‚ ÎºÎ±Î¹ ÎºÏÎ±Ï„Î¹ÎºÎ­Ï‚ Ï…Ï€Î·ÏÎµÏƒÎ¯ÎµÏ‚ => utility and governmental services",
+              "veÅ™ejnÃ© sluÅ¾by a sluÅ¾by veÅ™ejnÃ© sprÃ¡vy => utility and governmental services",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/19 => utility and governmental services",
-              "geografska koordinatna mreža => geographical grid systems",
-              "geografiska rutnätssystem => geographical grid systems",
+              "geografska koordinatna mreÅ¾a => geographical grid systems",
+              "geografiska rutnÃ¤tssystem => geographical grid systems",
               "sisteme de caroiaj geografic => geographical grid systems",
-              "geografické systémy sietí => geographical grid systems",
+              "geografickÃ© systÃ©my sietÃ­ => geographical grid systems",
               "systemy siatek geograficznych => geographical grid systems",
-              "sistemas de quadrículas geográficas => geographical grid systems",
-              "sistemi ta' grilji ġeografiċi => geographical grid systems",
+              "sistemas de quadrÃ­culas geogrÃ¡ficas => geographical grid systems",
+              "sistemi ta' grilji Ä¡eografiÄ‹i => geographical grid systems",
               "geografisch rastersysteem => geographical grid systems",
-              "ģeogrāfisko koordinātu tīklu sistēmas => geographical grid systems",
+              "Ä£eogrÄfisko koordinÄtu tÄ«klu sistÄ“mas => geographical grid systems",
               "geografinio tinklelio sistemos => geographical grid systems",
               "sistemi di griglie geografiche => geographical grid systems",
-              "systèmes de maillage géographique => geographical grid systems",
-              "földrajzi rácsrendszerek => geographical grid systems",
+              "systÃ¨mes de maillage gÃ©ographique => geographical grid systems",
+              "fÃ¶ldrajzi rÃ¡csrendszerek => geographical grid systems",
               "paikannusruudustot => geographical grid systems",
-              "sistema de cuadrículas geográficas => geographical grid systems",
-              "geograafilised ruutvõrgud => geographical grid systems",
-              "συστήματα γεωγραφικού καννάβου => geographical grid systems",
+              "sistema de cuadrÃ­culas geogrÃ¡ficas => geographical grid systems",
+              "geograafilised ruutvÃµrgud => geographical grid systems",
+              "ÏƒÏ…ÏƒÏ„Î®Î¼Î±Ï„Î± Î³ÎµÏ‰Î³ÏÎ±Ï†Î¹ÎºÎ¿Ï ÎºÎ±Î½Î½Î¬Î²Î¿Ï… => geographical grid systems",
               "geografiske kvadratnetsystemer => geographical grid systems",
               "geografische gittersysteme => geographical grid systems",
-              "географски координатни системи => geographical grid systems",
-              "zeměpisné soustavy souřadnicových sítí => geographical grid systems",
+              "Ð³ÐµÐ¾Ð³Ñ€Ð°Ñ„ÑÐºÐ¸ ÐºÐ¾Ð¾Ñ€Ð´Ð¸Ð½Ð°Ñ‚Ð½Ð¸ ÑÐ¸ÑÑ‚ÐµÐ¼Ð¸ => geographical grid systems",
+              "zemÄ›pisnÃ© soustavy souÅ™adnicovÃ½ch sÃ­tÃ­ => geographical grid systems",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/2 => geographical grid systems",
-              "anläggningar för miljöövervakning => environmental monitoring facilities",
+              "anlÃ¤ggningar fÃ¶r miljÃ¶Ã¶vervakning => environmental monitoring facilities",
               "naprave in objekti za monitoring okolja => environmental monitoring facilities",
-              "zariadenia na monitorovanie životného prostredia => environmental monitoring facilities",
-              "instalações de monitorização do ambiente => environmental monitoring facilities",
+              "zariadenia na monitorovanie Å¾ivotnÃ©ho prostredia => environmental monitoring facilities",
+              "instalaÃ§Ãµes de monitorizaÃ§Ã£o do ambiente => environmental monitoring facilities",
               "milieubewakingsvoorzieningen => environmental monitoring facilities",
-              "urządzenia do monitorowania środowiska => environmental monitoring facilities",
-              "instalaţii de supraveghere a mediului => environmental monitoring facilities",
-              "instalații de supraveghere a mediului => environmental monitoring facilities",
-              "faċilitajiet ta' monitoraġġ ambjentali => environmental monitoring facilities",
-              "aplinkos stebėsenos priemonės => environmental monitoring facilities",
-              "vides monitoringa iekārtas => environmental monitoring facilities",
-              "környezetvédelmi monitoringlétesítmények => environmental monitoring facilities",
+              "urzÄ…dzenia do monitorowania Å›rodowiska => environmental monitoring facilities",
+              "instalaÅ£ii de supraveghere a mediului => environmental monitoring facilities",
+              "instalaÈ›ii de supraveghere a mediului => environmental monitoring facilities",
+              "faÄ‹ilitajiet ta' monitoraÄ¡Ä¡ ambjentali => environmental monitoring facilities",
+              "aplinkos stebÄ—senos priemonÄ—s => environmental monitoring facilities",
+              "vides monitoringa iekÄrtas => environmental monitoring facilities",
+              "kÃ¶rnyezetvÃ©delmi monitoringlÃ©tesÃ­tmÃ©nyek => environmental monitoring facilities",
               "impianti di monitoraggio ambientale => environmental monitoring facilities",
               "installations de suivi environnemental => environmental monitoring facilities",
               "keskkonnaseirerajatised => environmental monitoring facilities",
-              "ympäristön tilan seurantalaitteet => environmental monitoring facilities",
-              "instalaciones de observación del medio ambiente => environmental monitoring facilities",
-              "εγκαταστάσεις παρακολούθησης του περιβάλλοντος => environmental monitoring facilities",
-              "miljøovervågningsfaciliteter => environmental monitoring facilities",
-              "umweltüberwachung => environmental monitoring facilities",
-              "zařízení pro sledování životního prostředí => environmental monitoring facilities",
-              "съоръжения за управление на околната среда => environmental monitoring facilities",
+              "ympÃ¤ristÃ¶n tilan seurantalaitteet => environmental monitoring facilities",
+              "instalaciones de observaciÃ³n del medio ambiente => environmental monitoring facilities",
+              "ÎµÎ³ÎºÎ±Ï„Î±ÏƒÏ„Î¬ÏƒÎµÎ¹Ï‚ Ï€Î±ÏÎ±ÎºÎ¿Î»Î¿ÏÎ¸Î·ÏƒÎ·Ï‚ Ï„Î¿Ï… Ï€ÎµÏÎ¹Î²Î¬Î»Î»Î¿Î½Ï„Î¿Ï‚ => environmental monitoring facilities",
+              "miljÃ¸overvÃ¥gningsfaciliteter => environmental monitoring facilities",
+              "umweltÃ¼berwachung => environmental monitoring facilities",
+              "zaÅ™Ã­zenÃ­ pro sledovÃ¡nÃ­ Å¾ivotnÃ­ho prostÅ™edÃ­ => environmental monitoring facilities",
+              "ÑÑŠÐ¾Ñ€ÑŠÐ¶ÐµÐ½Ð¸Ñ Ð·Ð° ÑƒÐ¿Ñ€Ð°Ð²Ð»ÐµÐ½Ð¸Ðµ Ð½Ð° Ð¾ÐºÐ¾Ð»Ð½Ð°Ñ‚Ð° ÑÑ€ÐµÐ´Ð° => environmental monitoring facilities",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/20 => environmental monitoring facilities",
-              "produktions- och industrianläggningar => production and industrial facilities",
-              "instalaţii de producţie şi industriale => production and industrial facilities",
-              "instalații de producție și industriale => production and industrial facilities",
+              "produktions- och industrianlÃ¤ggningar => production and industrial facilities",
+              "instalaÅ£ii de producÅ£ie ÅŸi industriale => production and industrial facilities",
+              "instalaÈ›ii de producÈ›ie È™i industriale => production and industrial facilities",
               "proizvodni in industrijski objekti in naprave => production and industrial facilities",
-              "výrobné a priemyselné zariadenia => production and industrial facilities",
+              "vÃ½robnÃ© a priemyselnÃ© zariadenia => production and industrial facilities",
               "faciliteiten voor productie en industrie => production and industrial facilities",
-              "instalações industriais e de produção => production and industrial facilities",
-              "obiekty produkcyjne i przemysłowe => production and industrial facilities",
-              "ražošanas un rūpniecības iekārtas => production and industrial facilities",
-              "faċilitajiet ta' produzzjoni u industrijali => production and industrial facilities",
+              "instalaÃ§Ãµes industriais e de produÃ§Ã£o => production and industrial facilities",
+              "obiekty produkcyjne i przemysÅ‚owe => production and industrial facilities",
+              "raÅ¾oÅ¡anas un rÅ«pniecÄ«bas iekÄrtas => production and industrial facilities",
+              "faÄ‹ilitajiet ta' produzzjoni u industrijali => production and industrial facilities",
               "produzione e impianti industriali => production and industrial facilities",
-              "gamybos ir pramonės įrenginiai => production and industrial facilities",
+              "gamybos ir pramonÄ—s Ä¯renginiai => production and industrial facilities",
               "tuotanto- ja teollisuuslaitokset => production and industrial facilities",
               "lieux de production et sites industriels => production and industrial facilities",
-              "termelő és ipari létesítmények => production and industrial facilities",
-              "tootmis- ja tööstusrajatised => production and industrial facilities",
-              "instalaciones de producción e industriales => production and industrial facilities",
-              "εγκαταστάσεις παραγωγής και βιομηχανικές εγκαταστάσεις => production and industrial facilities",
+              "termelÅ‘ Ã©s ipari lÃ©tesÃ­tmÃ©nyek => production and industrial facilities",
+              "tootmis- ja tÃ¶Ã¶stusrajatised => production and industrial facilities",
+              "instalaciones de producciÃ³n e industriales => production and industrial facilities",
+              "ÎµÎ³ÎºÎ±Ï„Î±ÏƒÏ„Î¬ÏƒÎµÎ¹Ï‚ Ï€Î±ÏÎ±Î³Ï‰Î³Î®Ï‚ ÎºÎ±Î¹ Î²Î¹Î¿Î¼Î·Ï‡Î±Î½Î¹ÎºÎ­Ï‚ ÎµÎ³ÎºÎ±Ï„Î±ÏƒÏ„Î¬ÏƒÎµÎ¹Ï‚ => production and industrial facilities",
               "produktions- und industrieanlagen => production and industrial facilities",
-              "výrobní a průmyslová zařízení => production and industrial facilities",
+              "vÃ½robnÃ­ a prÅ¯myslovÃ¡ zaÅ™Ã­zenÃ­ => production and industrial facilities",
               "produktions- og industrifaciliteter => production and industrial facilities",
-              "производствени и промишлени съоръжения => production and industrial facilities",
+              "Ð¿Ñ€Ð¾Ð¸Ð·Ð²Ð¾Ð´ÑÑ‚Ð²ÐµÐ½Ð¸ Ð¸ Ð¿Ñ€Ð¾Ð¼Ð¸ÑˆÐ»ÐµÐ½Ð¸ ÑÑŠÐ¾Ñ€ÑŠÐ¶ÐµÐ½Ð¸Ñ => production and industrial facilities",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/21 => production and industrial facilities",
-              "jordbruks- och vattenbruksanläggningar => agricultural and aquaculture facilities",
+              "jordbruks- och vattenbruksanlÃ¤ggningar => agricultural and aquaculture facilities",
               "objekti in naprave za kmetijstvo in ribogojstvo => agricultural and aquaculture facilities",
-              "poľnohospodárske zariadenia a zariadenia akvakultúry => agricultural and aquaculture facilities",
-              "instalações agrícolas e aquícolas => agricultural and aquaculture facilities",
-              "instalaţii agricole şi pentru acvacultură => agricultural and aquaculture facilities",
-              "instalații agricole și pentru acvacultură => agricultural and aquaculture facilities",
+              "poÄ¾nohospodÃ¡rske zariadenia a zariadenia akvakultÃºry => agricultural and aquaculture facilities",
+              "instalaÃ§Ãµes agrÃ­colas e aquÃ­colas => agricultural and aquaculture facilities",
+              "instalaÅ£ii agricole ÅŸi pentru acvaculturÄƒ => agricultural and aquaculture facilities",
+              "instalaÈ›ii agricole È™i pentru acvaculturÄƒ => agricultural and aquaculture facilities",
               "obiekty rolnicze oraz akwakultury => agricultural and aquaculture facilities",
-              "faċilitajiet agrikoli u ta' l-akwakultura => agricultural and aquaculture facilities",
+              "faÄ‹ilitajiet agrikoli u ta' l-akwakultura => agricultural and aquaculture facilities",
               "faciliteiten voor landbouw en aquacultuur => agricultural and aquaculture facilities",
-              "lauksaimniecības un akvakultūras iekārtas => agricultural and aquaculture facilities",
-              "žemės ūkio ir akvakultūros infrastruktūra => agricultural and aquaculture facilities",
+              "lauksaimniecÄ«bas un akvakultÅ«ras iekÄrtas => agricultural and aquaculture facilities",
+              "Å¾emÄ—s Å«kio ir akvakultÅ«ros infrastruktÅ«ra => agricultural and aquaculture facilities",
               "impianti agricoli e di acquacoltura => agricultural and aquaculture facilities",
-              "γεωργικές εγκαταστάσεις και εγκαταστάσεις υδατοκαλλιέργειας => agricultural and aquaculture facilities",
-              "mezőgazdasági és akvakultúra-ágazati létesítmények => agricultural and aquaculture facilities",
+              "Î³ÎµÏ‰ÏÎ³Î¹ÎºÎ­Ï‚ ÎµÎ³ÎºÎ±Ï„Î±ÏƒÏ„Î¬ÏƒÎµÎ¹Ï‚ ÎºÎ±Î¹ ÎµÎ³ÎºÎ±Ï„Î±ÏƒÏ„Î¬ÏƒÎµÎ¹Ï‚ Ï…Î´Î±Ï„Î¿ÎºÎ±Î»Î»Î¹Î­ÏÎ³ÎµÎ¹Î±Ï‚ => agricultural and aquaculture facilities",
+              "mezÅ‘gazdasÃ¡gi Ã©s akvakultÃºra-Ã¡gazati lÃ©tesÃ­tmÃ©nyek => agricultural and aquaculture facilities",
               "installations agricoles et aquacoles => agricultural and aquaculture facilities",
               "maatalous- ja vesiviljelylaitokset => agricultural and aquaculture facilities",
-              "põllumajandus- ja vesiviljelusrajatised => agricultural and aquaculture facilities",
-              "instalaciones agrícolas y de acuicultura => agricultural and aquaculture facilities",
-              "селскостопански и водностопански съоръжения => agricultural and aquaculture facilities",
-              "zemědělská a akvakulturní zařízení => agricultural and aquaculture facilities",
+              "pÃµllumajandus- ja vesiviljelusrajatised => agricultural and aquaculture facilities",
+              "instalaciones agrÃ­colas y de acuicultura => agricultural and aquaculture facilities",
+              "ÑÐµÐ»ÑÐºÐ¾ÑÑ‚Ð¾Ð¿Ð°Ð½ÑÐºÐ¸ Ð¸ Ð²Ð¾Ð´Ð½Ð¾ÑÑ‚Ð¾Ð¿Ð°Ð½ÑÐºÐ¸ ÑÑŠÐ¾Ñ€ÑŠÐ¶ÐµÐ½Ð¸Ñ => agricultural and aquaculture facilities",
+              "zemÄ›dÄ›lskÃ¡ a akvakulturnÃ­ zaÅ™Ã­zenÃ­ => agricultural and aquaculture facilities",
               "landwirtschaftliche anlagen und aquakulturanlagen => agricultural and aquaculture facilities",
-              "landbrugs- og akvakulturanlæg => agricultural and aquaculture facilities",
+              "landbrugs- og akvakulturanlÃ¦g => agricultural and aquaculture facilities",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/22 => agricultural and aquaculture facilities",
-              "befolkningsfördelning – demografi => population distribution — demography",
-              "porazdelitev prebivalstva – demografski podatki => population distribution — demography",
-              "repartizarea populaţiei – demografie => population distribution — demography",
-              "repartizarea populației – demografie => population distribution — demography",
-              "rozmiestnenie obyvateľstva – demografia => population distribution — demography",
-              "distribuição da população — demografia => population distribution — demography",
-              "spreiding van de bevolking — demografie => population distribution — demography",
-              "rozmieszczenie ludności – demografia => population distribution — demography",
-              "iedzīvotāju sadalījums – demogrāfija => population distribution — demography",
-              "distribuzzjoni tal-popolazzjoni – demografija => population distribution — demography",
-              "distribuzione della popolazione — demografia => population distribution — demography",
-              "gyventojų pasiskirstymas – demografija => population distribution — demography",
-              "répartition de la population — démographie => population distribution — demography",
-              "a népesség eloszlása – demográfia => population distribution — demography",
-              "elanikkonna jaotumine – demograafia => population distribution — demography",
-              "väestöjakauma – demografia => population distribution — demography",
-              "distribución de la población — demografía => population distribution — demography",
-              "κατανομή πληθυσμού — δημογραφία => population distribution — demography",
-              "rozložení obyvatelstva – demografie => population distribution — demography",
-              "verteilung der bevölkerung — demografie => population distribution — demography",
-              "befolkningsfordeling — demografi => population distribution — demography",
-              "разпределение на населението — демография => population distribution — demography",
-              "http://rdfdata.eionet.europa.eu/inspirethemes/themes/23 => population distribution — demography",
-              "spravované/obmedzené/regulované zóny a jednotky podávajúce správy => area management/restriction/regulation zones and reporting units",
-              "områden med särskild förvaltning/begränsningar/reglering samt enheter för rapportering => area management/restriction/regulation zones and reporting units",
-              "območja upravljanja/zaprta območja/regulirana območja in poročevalske enote => area management/restriction/regulation zones and reporting units",
-              "zone de administrare/restricţie/reglementare şi unităţi de raportare => area management/restriction/regulation zones and reporting units",
-              "zone de administrare/restricție/reglementare și unități de raportare => area management/restriction/regulation zones and reporting units",
+              "befolkningsfÃ¶rdelning â€“ demografi => population distribution â€” demography",
+              "porazdelitev prebivalstva â€“ demografski podatki => population distribution â€” demography",
+              "repartizarea populaÅ£iei â€“ demografie => population distribution â€” demography",
+              "repartizarea populaÈ›iei â€“ demografie => population distribution â€” demography",
+              "rozmiestnenie obyvateÄ¾stva â€“ demografia => population distribution â€” demography",
+              "distribuiÃ§Ã£o da populaÃ§Ã£o â€” demografia => population distribution â€” demography",
+              "spreiding van de bevolking â€” demografie => population distribution â€” demography",
+              "rozmieszczenie ludnoÅ›ci â€“ demografia => population distribution â€” demography",
+              "iedzÄ«votÄju sadalÄ«jums â€“ demogrÄfija => population distribution â€” demography",
+              "distribuzzjoni tal-popolazzjoni â€“ demografija => population distribution â€” demography",
+              "distribuzione della popolazione â€” demografia => population distribution â€” demography",
+              "gyventojÅ³ pasiskirstymas â€“ demografija => population distribution â€” demography",
+              "rÃ©partition de la population â€” dÃ©mographie => population distribution â€” demography",
+              "a nÃ©pessÃ©g eloszlÃ¡sa â€“ demogrÃ¡fia => population distribution â€” demography",
+              "elanikkonna jaotumine â€“ demograafia => population distribution â€” demography",
+              "vÃ¤estÃ¶jakauma â€“ demografia => population distribution â€” demography",
+              "distribuciÃ³n de la poblaciÃ³n â€” demografÃ­a => population distribution â€” demography",
+              "ÎºÎ±Ï„Î±Î½Î¿Î¼Î® Ï€Î»Î·Î¸Ï…ÏƒÎ¼Î¿Ï â€” Î´Î·Î¼Î¿Î³ÏÎ±Ï†Î¯Î± => population distribution â€” demography",
+              "rozloÅ¾enÃ­ obyvatelstva â€“ demografie => population distribution â€” demography",
+              "verteilung der bevÃ¶lkerung â€” demografie => population distribution â€” demography",
+              "befolkningsfordeling â€” demografi => population distribution â€” demography",
+              "Ñ€Ð°Ð·Ð¿Ñ€ÐµÐ´ÐµÐ»ÐµÐ½Ð¸Ðµ Ð½Ð° Ð½Ð°ÑÐµÐ»ÐµÐ½Ð¸ÐµÑ‚Ð¾ â€” Ð´ÐµÐ¼Ð¾Ð³Ñ€Ð°Ñ„Ð¸Ñ => population distribution â€” demography",
+              "http://rdfdata.eionet.europa.eu/inspirethemes/themes/23 => population distribution â€” demography",
+              "spravovanÃ©/obmedzenÃ©/regulovanÃ© zÃ³ny a jednotky podÃ¡vajÃºce sprÃ¡vy => area management/restriction/regulation zones and reporting units",
+              "omrÃ¥den med sÃ¤rskild fÃ¶rvaltning/begrÃ¤nsningar/reglering samt enheter fÃ¶r rapportering => area management/restriction/regulation zones and reporting units",
+              "obmoÄja upravljanja/zaprta obmoÄja/regulirana obmoÄja in poroÄevalske enote => area management/restriction/regulation zones and reporting units",
+              "zone de administrare/restricÅ£ie/reglementare ÅŸi unitÄƒÅ£i de raportare => area management/restriction/regulation zones and reporting units",
+              "zone de administrare/restricÈ›ie/reglementare È™i unitÄƒÈ›i de raportare => area management/restriction/regulation zones and reporting units",
               "gebiedsbeheer gebieden waar beperkingen gelden gereguleerde gebieden en rapportage-eenheden => area management/restriction/regulation zones and reporting units",
-              "zonas de gestão/restrição/regulamentação e unidades de referência => area management/restriction/regulation zones and reporting units",
+              "zonas de gestÃ£o/restriÃ§Ã£o/regulamentaÃ§Ã£o e unidades de referÃªncia => area management/restriction/regulation zones and reporting units",
               "gospodarowanie obszarem/strefy ograniczone/regulacyjne oraz jednostki sprawozdawcze => area management/restriction/regulation zones and reporting units",
-              "apgabala pārvaldības/ierobežojumu/reglamentētas zonas un ziņošanas vienības => area management/restriction/regulation zones and reporting units",
-              "zone sottoposte a gestione/limitazioni/regolamentazione e unità con obbligo di comunicare dati => area management/restriction/regulation zones and reporting units",
-              "amministrazzjoni ta' żoni/restrizzjoni/żoni regolati u unitajiet ta' rapportar => area management/restriction/regulation zones and reporting units",
-              "tvarkomos teritorijos ribojamos ir reglamentuojamos zonos bei vienetai už kuriuos atsiskaitoma => area management/restriction/regulation zones and reporting units",
-              "területgazdálkodási/-korlátozási/-szabályozási övezetek és adatszolgáltató egységek => area management/restriction/regulation zones and reporting units",
-              "zones de gestion de restriction ou de réglementation et unités de déclaration => area management/restriction/regulation zones and reporting units",
-              "aluesuunnittelun rajoitusten ja sääntelyn piiriin kuuluvat alueet ja raportointiyksiköt => area management/restriction/regulation zones and reporting units",
-              "üldplaneering/piirangu-/reguleeritud tsoonid ja aruandlusüksused => area management/restriction/regulation zones and reporting units",
-              "zonas sujetas a ordenación a restricciones o reglamentaciones y unidades de notificación => area management/restriction/regulation zones and reporting units",
+              "apgabala pÄrvaldÄ«bas/ierobeÅ¾ojumu/reglamentÄ“tas zonas un ziÅ†oÅ¡anas vienÄ«bas => area management/restriction/regulation zones and reporting units",
+              "zone sottoposte a gestione/limitazioni/regolamentazione e unitÃ  con obbligo di comunicare dati => area management/restriction/regulation zones and reporting units",
+              "amministrazzjoni ta' Å¼oni/restrizzjoni/Å¼oni regolati u unitajiet ta' rapportar => area management/restriction/regulation zones and reporting units",
+              "tvarkomos teritorijos ribojamos ir reglamentuojamos zonos bei vienetai uÅ¾ kuriuos atsiskaitoma => area management/restriction/regulation zones and reporting units",
+              "terÃ¼letgazdÃ¡lkodÃ¡si/-korlÃ¡tozÃ¡si/-szabÃ¡lyozÃ¡si Ã¶vezetek Ã©s adatszolgÃ¡ltatÃ³ egysÃ©gek => area management/restriction/regulation zones and reporting units",
+              "zones de gestion de restriction ou de rÃ©glementation et unitÃ©s de dÃ©claration => area management/restriction/regulation zones and reporting units",
+              "aluesuunnittelun rajoitusten ja sÃ¤Ã¤ntelyn piiriin kuuluvat alueet ja raportointiyksikÃ¶t => area management/restriction/regulation zones and reporting units",
+              "Ã¼ldplaneering/piirangu-/reguleeritud tsoonid ja aruandlusÃ¼ksused => area management/restriction/regulation zones and reporting units",
+              "zonas sujetas a ordenaciÃ³n a restricciones o reglamentaciones y unidades de notificaciÃ³n => area management/restriction/regulation zones and reporting units",
               "bewirtschaftungsgebiete/schutzgebiete/geregelte gebiete und berichterstattungseinheiten => area management/restriction/regulation zones and reporting units",
-              "ζώνες διαχείρισης/περιορισμού/ρύθμισης εκτάσεων και μονάδες αναφοράς => area management/restriction/regulation zones and reporting units",
-              "forvaltede og regulerede områder samt områder med brugsbegrænsning og indberetningsenheder => area management/restriction/regulation zones and reporting units",
-              "správní oblasti/chráněná pásma/regulovaná území a jednotky podávající hlášení => area management/restriction/regulation zones and reporting units",
-              "управление на територията/ограничени/регулирани зони и отчетни единици => area management/restriction/regulation zones and reporting units",
+              "Î¶ÏŽÎ½ÎµÏ‚ Î´Î¹Î±Ï‡ÎµÎ¯ÏÎ¹ÏƒÎ·Ï‚/Ï€ÎµÏÎ¹Î¿ÏÎ¹ÏƒÎ¼Î¿Ï/ÏÏÎ¸Î¼Î¹ÏƒÎ·Ï‚ ÎµÎºÏ„Î¬ÏƒÎµÏ‰Î½ ÎºÎ±Î¹ Î¼Î¿Î½Î¬Î´ÎµÏ‚ Î±Î½Î±Ï†Î¿ÏÎ¬Ï‚ => area management/restriction/regulation zones and reporting units",
+              "forvaltede og regulerede omrÃ¥der samt omrÃ¥der med brugsbegrÃ¦nsning og indberetningsenheder => area management/restriction/regulation zones and reporting units",
+              "sprÃ¡vnÃ­ oblasti/chrÃ¡nÄ›nÃ¡ pÃ¡sma/regulovanÃ¡ ÃºzemÃ­ a jednotky podÃ¡vajÃ­cÃ­ hlÃ¡Å¡enÃ­ => area management/restriction/regulation zones and reporting units",
+              "ÑƒÐ¿Ñ€Ð°Ð²Ð»ÐµÐ½Ð¸Ðµ Ð½Ð° Ñ‚ÐµÑ€Ð¸Ñ‚Ð¾Ñ€Ð¸ÑÑ‚Ð°/Ð¾Ð³Ñ€Ð°Ð½Ð¸Ñ‡ÐµÐ½Ð¸/Ñ€ÐµÐ³ÑƒÐ»Ð¸Ñ€Ð°Ð½Ð¸ Ð·Ð¾Ð½Ð¸ Ð¸ Ð¾Ñ‚Ñ‡ÐµÑ‚Ð½Ð¸ ÐµÐ´Ð¸Ð½Ð¸Ñ†Ð¸ => area management/restriction/regulation zones and reporting units",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/24 => area management/restriction/regulation zones and reporting units",
-              "območja nevarnosti naravnih nesreč => natural risk zones",
-              "naturliga riskområden => natural risk zones",
-              "zóny prírodného rizika => natural risk zones",
+              "obmoÄja nevarnosti naravnih nesreÄ => natural risk zones",
+              "naturliga riskomrÃ¥den => natural risk zones",
+              "zÃ³ny prÃ­rodnÃ©ho rizika => natural risk zones",
               "zone de risc natural => natural risk zones",
               "zonas de risco natural => natural risk zones",
-              "strefy zagrożenia naturalnego => natural risk zones",
-              "żoni ta' riskju naturali => natural risk zones",
+              "strefy zagroÅ¼enia naturalnego => natural risk zones",
+              "Å¼oni ta' riskju naturali => natural risk zones",
               "gebieden met natuurrisico'es => natural risk zones",
               "gebieden met natuurrisico's => natural risk zones",
-              "dabas apdraudējuma zonas => natural risk zones",
-              "gamtinių pavojų zonos => natural risk zones",
-              "természeti kockázati zónák => natural risk zones",
+              "dabas apdraudÄ“juma zonas => natural risk zones",
+              "gamtiniÅ³ pavojÅ³ zonos => natural risk zones",
+              "termÃ©szeti kockÃ¡zati zÃ³nÃ¡k => natural risk zones",
               "zone a rischio naturale => natural risk zones",
-              "zones à risque naturel => natural risk zones",
+              "zones Ã  risque naturel => natural risk zones",
               "luonnonriskialueet => natural risk zones",
               "looduslikud ohutsoonid => natural risk zones",
               "zonas de riesgos naturales => natural risk zones",
-              "ζώνες φυσικών κινδύνων => natural risk zones",
-              "природни рискови зони => natural risk zones",
-              "områder med naturlige risici => natural risk zones",
+              "Î¶ÏŽÎ½ÎµÏ‚ Ï†Ï…ÏƒÎ¹ÎºÏŽÎ½ ÎºÎ¹Î½Î´ÏÎ½Ï‰Î½ => natural risk zones",
+              "Ð¿Ñ€Ð¸Ñ€Ð¾Ð´Ð½Ð¸ Ñ€Ð¸ÑÐºÐ¾Ð²Ð¸ Ð·Ð¾Ð½Ð¸ => natural risk zones",
+              "omrÃ¥der med naturlige risici => natural risk zones",
               "gebiete mit naturbedingten risiken => natural risk zones",
-              "oblasti ohrožené přírodními riziky => natural risk zones",
+              "oblasti ohroÅ¾enÃ© pÅ™Ã­rodnÃ­mi riziky => natural risk zones",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/25 => natural risk zones",
-              "ozračje => atmospheric conditions",
-              "atmosfäriska förhållanden => atmospheric conditions",
-              "condiţii atmosferice => atmospheric conditions",
-              "condiții atmosferice => atmospheric conditions",
-              "atmosférické podmienky => atmospheric conditions",
+              "ozraÄje => atmospheric conditions",
+              "atmosfÃ¤riska fÃ¶rhÃ¥llanden => atmospheric conditions",
+              "condiÅ£ii atmosferice => atmospheric conditions",
+              "condiÈ›ii atmosferice => atmospheric conditions",
+              "atmosfÃ©rickÃ© podmienky => atmospheric conditions",
               "warunki atmosferyczne => atmospheric conditions",
-              "condições atmosféricas => atmospheric conditions",
+              "condiÃ§Ãµes atmosfÃ©ricas => atmospheric conditions",
               "atmosferische omstandigheden => atmospheric conditions",
-              "kondizzjonijiet atmosferiċi => atmospheric conditions",
-              "atmosfēras apstākļi => atmospheric conditions",
+              "kondizzjonijiet atmosferiÄ‹i => atmospheric conditions",
+              "atmosfÄ“ras apstÄkÄ¼i => atmospheric conditions",
               "condizioni atmosferiche => atmospheric conditions",
-              "atmosferos sąlygos => atmospheric conditions",
-              "conditions atmosphériques => atmospheric conditions",
-              "légköri viszonyok => atmospheric conditions",
-              "atmosfääritingimused => atmospheric conditions",
-              "ilmakehän tila => atmospheric conditions",
-              "condiciones atmosféricas => atmospheric conditions",
-              "atmosphärische bedingungen => atmospheric conditions",
-              "ατμοσφαιρικές συνθήκες => atmospheric conditions",
-              "stav ovzduší => atmospheric conditions",
-              "atmosfæriske forhold => atmospheric conditions",
-              "атмосферни условия => atmospheric conditions",
+              "atmosferos sÄ…lygos => atmospheric conditions",
+              "conditions atmosphÃ©riques => atmospheric conditions",
+              "lÃ©gkÃ¶ri viszonyok => atmospheric conditions",
+              "atmosfÃ¤Ã¤ritingimused => atmospheric conditions",
+              "ilmakehÃ¤n tila => atmospheric conditions",
+              "condiciones atmosfÃ©ricas => atmospheric conditions",
+              "atmosphÃ¤rische bedingungen => atmospheric conditions",
+              "Î±Ï„Î¼Î¿ÏƒÏ†Î±Î¹ÏÎ¹ÎºÎ­Ï‚ ÏƒÏ…Î½Î¸Î®ÎºÎµÏ‚ => atmospheric conditions",
+              "stav ovzduÅ¡Ã­ => atmospheric conditions",
+              "atmosfÃ¦riske forhold => atmospheric conditions",
+              "Ð°Ñ‚Ð¼Ð¾ÑÑ„ÐµÑ€Ð½Ð¸ ÑƒÑÐ»Ð¾Ð²Ð¸Ñ => atmospheric conditions",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/26 => atmospheric conditions",
-              "meteorološke značilnosti => meteorological geographical features",
-              "geografiska meteorologiska förhållanden => meteorological geographical features",
-              "meteorologické geografické prvky => meteorological geographical features",
-              "características geometeorológicas => meteorological geographical features",
+              "meteoroloÅ¡ke znaÄilnosti => meteorological geographical features",
+              "geografiska meteorologiska fÃ¶rhÃ¥llanden => meteorological geographical features",
+              "meteorologickÃ© geografickÃ© prvky => meteorological geographical features",
+              "caracterÃ­sticas geometeorolÃ³gicas => meteorological geographical features",
               "caracteristici geografice meteorologice => meteorological geographical features",
               "warunki meteorologiczno-geograficzne => meteorological geographical features",
               "meteorologische geografische kenmerken => meteorological geographical features",
-              "karatteristiċi ġeografiċi meteoroloġiċi => meteorological geographical features",
-              "meteoroloģiski ģeogrāfiskie raksturlielumi => meteorological geographical features",
-              "meteorologinės geografinės sąlygos => meteorological geographical features",
+              "karatteristiÄ‹i Ä¡eografiÄ‹i meteoroloÄ¡iÄ‹i => meteorological geographical features",
+              "meteoroloÄ£iski Ä£eogrÄfiskie raksturlielumi => meteorological geographical features",
+              "meteorologinÄ—s geografinÄ—s sÄ…lygos => meteorological geographical features",
               "elementi geografici meteorologici => meteorological geographical features",
-              "meteorológiai földrajzi jellemzők => meteorological geographical features",
+              "meteorolÃ³giai fÃ¶ldrajzi jellemzÅ‘k => meteorological geographical features",
               "ilmaston maantieteelliset ominaispiirteet => meteorological geographical features",
-              "caractéristiques géographiques météorologiques => meteorological geographical features",
+              "caractÃ©ristiques gÃ©ographiques mÃ©tÃ©orologiques => meteorological geographical features",
               "meteoroloogilis-geograafilised tunnusjooned => meteorological geographical features",
-              "μετεωρολογικά γεωγραφικά χαρακτηριστικά => meteorological geographical features",
-              "aspectos geográficos de carácter meteorológico => meteorological geographical features",
+              "Î¼ÎµÏ„ÎµÏ‰ÏÎ¿Î»Î¿Î³Î¹ÎºÎ¬ Î³ÎµÏ‰Î³ÏÎ±Ï†Î¹ÎºÎ¬ Ï‡Î±ÏÎ±ÎºÏ„Î·ÏÎ¹ÏƒÏ„Î¹ÎºÎ¬ => meteorological geographical features",
+              "aspectos geogrÃ¡ficos de carÃ¡cter meteorolÃ³gico => meteorological geographical features",
               "meteorologisch-geografische kennwerte => meteorological geographical features",
               "meteorologisk-geografiske forhold => meteorological geographical features",
-              "метеорологични географски характеристики => meteorological geographical features",
-              "zeměpisné meteorologické prvky => meteorological geographical features",
+              "Ð¼ÐµÑ‚ÐµÐ¾Ñ€Ð¾Ð»Ð¾Ð³Ð¸Ñ‡Ð½Ð¸ Ð³ÐµÐ¾Ð³Ñ€Ð°Ñ„ÑÐºÐ¸ Ñ…Ð°Ñ€Ð°ÐºÑ‚ÐµÑ€Ð¸ÑÑ‚Ð¸ÐºÐ¸ => meteorological geographical features",
+              "zemÄ›pisnÃ© meteorologickÃ© prvky => meteorological geographical features",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/27 => meteorological geographical features",
-              "geografiska oceanografiska förhållanden => oceanographic geographical features",
-              "oceanogeografske značilnosti => oceanographic geographical features",
-              "características oceanográficas => oceanographic geographical features",
+              "geografiska oceanografiska fÃ¶rhÃ¥llanden => oceanographic geographical features",
+              "oceanogeografske znaÄilnosti => oceanographic geographical features",
+              "caracterÃ­sticas oceanogrÃ¡ficas => oceanographic geographical features",
               "caracteristici geografice oceanografice => oceanographic geographical features",
-              "oceánografické geografické prvky => oceanographic geographical features",
+              "oceÃ¡nografickÃ© geografickÃ© prvky => oceanographic geographical features",
               "warunki oceanograficzno-geograficzne => oceanographic geographical features",
-              "karatteristiċi ġeografiċi oċeanografiċi => oceanographic geographical features",
+              "karatteristiÄ‹i Ä¡eografiÄ‹i oÄ‹eanografiÄ‹i => oceanographic geographical features",
               "oceanografische geografische kenmerken => oceanographic geographical features",
-              "okeanogrāfiski ģeogrāfiskie raksturlielumi => oceanographic geographical features",
+              "okeanogrÄfiski Ä£eogrÄfiskie raksturlielumi => oceanographic geographical features",
               "elementi geografici oceanografici => oceanographic geographical features",
-              "okeanografinės geografinės sąlygos => oceanographic geographical features",
-              "oceanográfiai földrajzi jellemzők => oceanographic geographical features",
-              "caractéristiques géographiques océanographiques => oceanographic geographical features",
+              "okeanografinÄ—s geografinÄ—s sÄ…lygos => oceanographic geographical features",
+              "oceanogrÃ¡fiai fÃ¶ldrajzi jellemzÅ‘k => oceanographic geographical features",
+              "caractÃ©ristiques gÃ©ographiques ocÃ©anographiques => oceanographic geographical features",
               "merentutkimuksen maantieteelliset ominaispiirteet => oceanographic geographical features",
               "okeanograafilis-geograafilised tunnusjooned => oceanographic geographical features",
-              "rasgos geográficos oceanográficos => oceanographic geographical features",
+              "rasgos geogrÃ¡ficos oceanogrÃ¡ficos => oceanographic geographical features",
               "oceanografiske/geografiske forhold => oceanographic geographical features",
               "ozeanografisch-geografische kennwerte => oceanographic geographical features",
-              "ωκεανογραφικά γεωγραφικά χαρακτηριστικά => oceanographic geographical features",
-              "zeměpisné oceánografické prvky => oceanographic geographical features",
-              "океанографски географски характеристики => oceanographic geographical features",
+              "Ï‰ÎºÎµÎ±Î½Î¿Î³ÏÎ±Ï†Î¹ÎºÎ¬ Î³ÎµÏ‰Î³ÏÎ±Ï†Î¹ÎºÎ¬ Ï‡Î±ÏÎ±ÎºÏ„Î·ÏÎ¹ÏƒÏ„Î¹ÎºÎ¬ => oceanographic geographical features",
+              "zemÄ›pisnÃ© oceÃ¡nografickÃ© prvky => oceanographic geographical features",
+              "Ð¾ÐºÐµÐ°Ð½Ð¾Ð³Ñ€Ð°Ñ„ÑÐºÐ¸ Ð³ÐµÐ¾Ð³Ñ€Ð°Ñ„ÑÐºÐ¸ Ñ…Ð°Ñ€Ð°ÐºÑ‚ÐµÑ€Ð¸ÑÑ‚Ð¸ÐºÐ¸ => oceanographic geographical features",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/28 => oceanographic geographical features",
-              "havsområden => sea regions",
+              "havsomrÃ¥den => sea regions",
               "morske regije => sea regions",
-              "morské regióny => sea regions",
+              "morskÃ© regiÃ³ny => sea regions",
               "regiuni maritime => sea regions",
               "zeegebieden => sea regions",
               "regiony morskie => sea regions",
-              "regiões marinhas => sea regions",
-              "reġjuni tal-baħar => sea regions",
-              "jūru reģioni => sea regions",
-              "jūrų regionai => sea regions",
+              "regiÃµes marinhas => sea regions",
+              "reÄ¡juni tal-baÄ§ar => sea regions",
+              "jÅ«ru reÄ£ioni => sea regions",
+              "jÅ«rÅ³ regionai => sea regions",
               "regioni marine => sea regions",
-              "tengeri régiók => sea regions",
-              "régions maritimes => sea regions",
+              "tengeri rÃ©giÃ³k => sea regions",
+              "rÃ©gions maritimes => sea regions",
               "merepiirkonnad => sea regions",
               "merialueet => sea regions",
               "regiones marinas => sea regions",
-              "θαλάσσιες περιοχές => sea regions",
-              "mořské oblasti => sea regions",
-              "havområder => sea regions",
+              "Î¸Î±Î»Î¬ÏƒÏƒÎ¹ÎµÏ‚ Ï€ÎµÏÎ¹Î¿Ï‡Î­Ï‚ => sea regions",
+              "moÅ™skÃ© oblasti => sea regions",
+              "havomrÃ¥der => sea regions",
               "meeresregionen => sea regions",
-              "морски региони => sea regions",
+              "Ð¼Ð¾Ñ€ÑÐºÐ¸ Ñ€ÐµÐ³Ð¸Ð¾Ð½Ð¸ => sea regions",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/29 => sea regions",
               "zemljepisna imena => geographical names",
               "geografiska namn => geographical names",
-              "zemepisné názvy => geographical names",
+              "zemepisnÃ© nÃ¡zvy => geographical names",
               "denumiri geografice => geographical names",
               "nazwy geograficzne => geographical names",
-              "toponímia => geographical names",
-              "toponīmi => geographical names",
-              "ismijiet ġeografiċi => geographical names",
+              "toponÃ­mia => geographical names",
+              "toponÄ«mi => geographical names",
+              "ismijiet Ä¡eografiÄ‹i => geographical names",
               "geografische namen => geographical names",
-              "dénominations géographiques => geographical names",
-              "földrajzi nevek => geographical names",
+              "dÃ©nominations gÃ©ographiques => geographical names",
+              "fÃ¶ldrajzi nevek => geographical names",
               "nomi geografici => geographical names",
               "geografiniai pavadinimai => geographical names",
               "paikannimet => geographical names",
               "geograafilised nimed => geographical names",
-              "nombres geográficos => geographical names",
-              "τοπωνύμια => geographical names",
+              "nombres geogrÃ¡ficos => geographical names",
+              "Ï„Î¿Ï€Ï‰Î½ÏÎ¼Î¹Î± => geographical names",
               "geografische bezeichnungen => geographical names",
-              "географски наименования => geographical names",
-              "zeměpisné názvy => geographical names",
+              "Ð³ÐµÐ¾Ð³Ñ€Ð°Ñ„ÑÐºÐ¸ Ð½Ð°Ð¸Ð¼ÐµÐ½Ð¾Ð²Ð°Ð½Ð¸Ñ => geographical names",
+              "zemÄ›pisnÃ© nÃ¡zvy => geographical names",
               "stednavne => geographical names",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/3 => geographical names",
               "biogeografiska regioner => bio-geographical regions",
               "biogeografske regije => bio-geographical regions",
-              "biogeografické regióny => bio-geographical regions",
+              "biogeografickÃ© regiÃ³ny => bio-geographical regions",
               "regiuni biogeografice => bio-geographical regions",
               "regiony biogeograficzne => bio-geographical regions",
-              "regiões biogeográficas => bio-geographical regions",
+              "regiÃµes biogeogrÃ¡ficas => bio-geographical regions",
               "biogeografische gebieden => bio-geographical regions",
               "biogeografiniai regionai => bio-geographical regions",
-              "bioģeogrāfiskie reģioni => bio-geographical regions",
-              "reġjuni bijo-ġeografiċi => bio-geographical regions",
+              "bioÄ£eogrÄfiskie reÄ£ioni => bio-geographical regions",
+              "reÄ¡juni bijo-Ä¡eografiÄ‹i => bio-geographical regions",
               "regioni biogeografiche => bio-geographical regions",
-              "biogeográfiai régiók => bio-geographical regions",
-              "régions biogéographiques => bio-geographical regions",
+              "biogeogrÃ¡fiai rÃ©giÃ³k => bio-geographical regions",
+              "rÃ©gions biogÃ©ographiques => bio-geographical regions",
               "biomaantieteelliset alueet => bio-geographical regions",
               "bio-geograafilised piirkonnad => bio-geographical regions",
-              "regiones biogeográficas => bio-geographical regions",
-              "βιογεωγραφικές περιοχές => bio-geographical regions",
+              "regiones biogeogrÃ¡ficas => bio-geographical regions",
+              "Î²Î¹Î¿Î³ÎµÏ‰Î³ÏÎ±Ï†Î¹ÎºÎ­Ï‚ Ï€ÎµÏÎ¹Î¿Ï‡Î­Ï‚ => bio-geographical regions",
               "biogeografische regionen => bio-geographical regions",
               "biogeografiske regioner => bio-geographical regions",
               "bioregiony => bio-geographical regions",
-              "биогеографски региони => bio-geographical regions",
+              "Ð±Ð¸Ð¾Ð³ÐµÐ¾Ð³Ñ€Ð°Ñ„ÑÐºÐ¸ Ñ€ÐµÐ³Ð¸Ð¾Ð½Ð¸ => bio-geographical regions",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/30 => bio-geographical regions",
               "naturtyper och biotoper => habitats and biotopes",
               "habitati in biotopi => habitats and biotopes",
               "habitaty a biotopy => habitats and biotopes",
-              "habitate şi biotopuri => habitats and biotopes",
-              "habitate și biotopuri => habitats and biotopes",
-              "habitats e biótopos => habitats and biotopes",
+              "habitate ÅŸi biotopuri => habitats and biotopes",
+              "habitate È™i biotopuri => habitats and biotopes",
+              "habitats e biÃ³topos => habitats and biotopes",
               "siedliska i obszary przyrodniczo jednorodne => habitats and biotopes",
               "habitats en biotopen => habitats and biotopes",
               "l-abitati naturali u l-bijotopi => habitats and biotopes",
-              "dzīvotnes un biotopi => habitats and biotopes",
-              "buveinės ir biotopai => habitats and biotopes",
+              "dzÄ«votnes un biotopi => habitats and biotopes",
+              "buveinÄ—s ir biotopai => habitats and biotopes",
               "habitat e biotopi => habitats and biotopes",
-              "élőhelyek és biotópok => habitats and biotopes",
+              "Ã©lÅ‘helyek Ã©s biotÃ³pok => habitats and biotopes",
               "habitats et biotopes => habitats and biotopes",
-              "elinympäristöt ja biotoopit => habitats and biotopes",
+              "elinympÃ¤ristÃ¶t ja biotoopit => habitats and biotopes",
               "elupaigad ja biotoobid => habitats and biotopes",
-              "hábitats y biotopos => habitats and biotopes",
-              "ενδιαιτήματα και βιότοποι => habitats and biotopes",
-              "lebensräume und biotope => habitats and biotopes",
+              "hÃ¡bitats y biotopos => habitats and biotopes",
+              "ÎµÎ½Î´Î¹Î±Î¹Ï„Î®Î¼Î±Ï„Î± ÎºÎ±Î¹ Î²Î¹ÏŒÏ„Î¿Ï€Î¿Î¹ => habitats and biotopes",
+              "lebensrÃ¤ume und biotope => habitats and biotopes",
               "levesteder og biotoper => habitats and biotopes",
-              "местообитания и биотопи => habitats and biotopes",
-              "stanoviště a biotopy => habitats and biotopes",
+              "Ð¼ÐµÑÑ‚Ð¾Ð¾Ð±Ð¸Ñ‚Ð°Ð½Ð¸Ñ Ð¸ Ð±Ð¸Ð¾Ñ‚Ð¾Ð¿Ð¸ => habitats and biotopes",
+              "stanoviÅ¡tÄ› a biotopy => habitats and biotopes",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/31 => habitats and biotopes",
               "arters utbredning => species distribution",
               "porazdelitev vrst => species distribution",
-              "výskyt druhov => species distribution",
+              "vÃ½skyt druhov => species distribution",
               "repartizarea speciilor => species distribution",
-              "distribuição das espécies => species distribution",
-              "rozmieszczenie gatunków => species distribution",
+              "distribuiÃ§Ã£o das espÃ©cies => species distribution",
+              "rozmieszczenie gatunkÃ³w => species distribution",
               "spreiding van soorten => species distribution",
-              "distribuzzjoni ta' l-ispeċi => species distribution",
-              "sugu izplatība => species distribution",
-              "rūšių pasiskirstymas => species distribution",
+              "distribuzzjoni ta' l-ispeÄ‹i => species distribution",
+              "sugu izplatÄ«ba => species distribution",
+              "rÅ«Å¡iÅ³ pasiskirstymas => species distribution",
               "distribuzione delle specie => species distribution",
-              "a fajok megoszlása => species distribution",
-              "répartition des espèces => species distribution",
+              "a fajok megoszlÃ¡sa => species distribution",
+              "rÃ©partition des espÃ¨ces => species distribution",
               "lajien levinneisyys => species distribution",
               "liikide jaotumine => species distribution",
-              "distribución de las especies => species distribution",
-              "κατανομή ειδών => species distribution",
+              "distribuciÃ³n de las especies => species distribution",
+              "ÎºÎ±Ï„Î±Î½Î¿Î¼Î® ÎµÎ¹Î´ÏŽÎ½ => species distribution",
               "verteilung der arten => species distribution",
-              "rozložení druhů => species distribution",
+              "rozloÅ¾enÃ­ druhÅ¯ => species distribution",
               "artsfordeling => species distribution",
-              "разпределение на видовете => species distribution",
+              "Ñ€Ð°Ð·Ð¿Ñ€ÐµÐ´ÐµÐ»ÐµÐ½Ð¸Ðµ Ð½Ð° Ð²Ð¸Ð´Ð¾Ð²ÐµÑ‚Ðµ => species distribution",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/32 => species distribution",
               "zdroje energie => energy resources",
               "energetski viri => energy resources",
               "energiresurser => energy resources",
-              "recursos energéticos => energy resources",
+              "recursos energÃ©ticos => energy resources",
               "resurse energetice => energy resources",
               "zasoby energetyczne => energy resources",
               "energiebronnen => energy resources",
-              "enerģijas resursi => energy resources",
-              "riżorsi ta' enerġija => energy resources",
-              "energijos ištekliai => energy resources",
+              "enerÄ£ijas resursi => energy resources",
+              "riÅ¼orsi ta' enerÄ¡ija => energy resources",
+              "energijos iÅ¡tekliai => energy resources",
               "risorse energetiche => energy resources",
-              "energiaforrások => energy resources",
-              "sources d'énergie => energy resources",
+              "energiaforrÃ¡sok => energy resources",
+              "sources d'Ã©nergie => energy resources",
               "energiavarat => energy resources",
               "energiaressursid => energy resources",
-              "ενεργειακοί πόροι => energy resources",
+              "ÎµÎ½ÎµÏÎ³ÎµÎ¹Î±ÎºÎ¿Î¯ Ï€ÏŒÏÎ¿Î¹ => energy resources",
               "energiequellen => energy resources",
               "energiressourcer => energy resources",
-              "energetické zdroje => energy resources",
-              "енергийни източници => energy resources",
+              "energetickÃ© zdroje => energy resources",
+              "ÐµÐ½ÐµÑ€Ð³Ð¸Ð¹Ð½Ð¸ Ð¸Ð·Ñ‚Ð¾Ñ‡Ð½Ð¸Ñ†Ð¸ => energy resources",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/33 => energy resources",
               "mineralni viri => mineral resources",
               "mineralfyndigheter => mineral resources",
-              "zdroje nerastných surovín => mineral resources",
+              "zdroje nerastnÃ½ch surovÃ­n => mineral resources",
               "resurse minerale => mineral resources",
               "recursos minerais => mineral resources",
               "zasoby mineralne => mineral resources",
               "minerale bronnen => mineral resources",
-              "riżorsi minerali => mineral resources",
-              "derīgo izrakteņu resursi => mineral resources",
-              "naudingosios iškasenos => mineral resources",
+              "riÅ¼orsi minerali => mineral resources",
+              "derÄ«go izrakteÅ†u resursi => mineral resources",
+              "naudingosios iÅ¡kasenos => mineral resources",
               "risorse minerarie => mineral resources",
-              "ásványi nyersanyagok => mineral resources",
-              "ressources minérales => mineral resources",
+              "Ã¡svÃ¡nyi nyersanyagok => mineral resources",
+              "ressources minÃ©rales => mineral resources",
               "mineraalivarat => mineral resources",
               "maavarad => mineral resources",
               "recursos minerales => mineral resources",
-              "ορυκτοί πόροι => mineral resources",
-              "mineralische bodenschätze => mineral resources",
+              "Î¿ÏÏ…ÎºÏ„Î¿Î¯ Ï€ÏŒÏÎ¿Î¹ => mineral resources",
+              "mineralische bodenschÃ¤tze => mineral resources",
               "mineralressourcer => mineral resources",
-              "nerostné suroviny => mineral resources",
-              "минерални ресурси => mineral resources",
+              "nerostnÃ© suroviny => mineral resources",
+              "Ð¼Ð¸Ð½ÐµÑ€Ð°Ð»Ð½Ð¸ Ñ€ÐµÑÑƒÑ€ÑÐ¸ => mineral resources",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/34 => mineral resources",
               "upravne enote => administrative units",
               "administrativa enheter => administrative units",
-              "správne jednotky => administrative units",
-              "unităţi administrative => administrative units",
-              "unități administrative => administrative units",
+              "sprÃ¡vne jednotky => administrative units",
+              "unitÄƒÅ£i administrative => administrative units",
+              "unitÄƒÈ›i administrative => administrative units",
               "jednostki administracyjne => administrative units",
               "unidades administrativas => administrative units",
               "administratieve eenheden => administrative units",
               "unitajiet amministrattivi => administrative units",
-              "administratīvas vienības => administrative units",
-              "közigazgatási egységek => administrative units",
-              "unità amministrative => administrative units",
+              "administratÄ«vas vienÄ«bas => administrative units",
+              "kÃ¶zigazgatÃ¡si egysÃ©gek => administrative units",
+              "unitÃ  amministrative => administrative units",
               "administraciniai vienetai => administrative units",
-              "unités administratives => administrative units",
-              "hallinnolliset yksiköt => administrative units",
-              "haldusüksused => administrative units",
-              "διοικητικές ενότητες => administrative units",
+              "unitÃ©s administratives => administrative units",
+              "hallinnolliset yksikÃ¶t => administrative units",
+              "haldusÃ¼ksused => administrative units",
+              "Î´Î¹Î¿Î¹ÎºÎ·Ï„Î¹ÎºÎ­Ï‚ ÎµÎ½ÏŒÏ„Î·Ï„ÎµÏ‚ => administrative units",
               "verwaltungseinheiten => administrative units",
               "administrative enheder => administrative units",
-              "административни единици => administrative units",
-              "správní jednotky => administrative units",
+              "Ð°Ð´Ð¼Ð¸Ð½Ð¸ÑÑ‚Ñ€Ð°Ñ‚Ð¸Ð²Ð½Ð¸ ÐµÐ´Ð¸Ð½Ð¸Ñ†Ð¸ => administrative units",
+              "sprÃ¡vnÃ­ jednotky => administrative units",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/4 => administrative units",
               "adrese => addresses",
               "adresy => addresses",
               "naslovi => addresses",
               "adresser => addresses",
-              "endereços => addresses",
+              "endereÃ§os => addresses",
               "indirizzi => addresses",
               "adressen => addresses",
               "adresai => addresses",
               "adreses => addresses",
-              "címek => addresses",
+              "cÃ­mek => addresses",
               "adresses => addresses",
               "osoitteet => addresses",
               "direcciones => addresses",
               "aadressid => addresses",
-              "διευθύνσεις => addresses",
-              "адреси => addresses",
+              "Î´Î¹ÎµÏ…Î¸ÏÎ½ÏƒÎµÎ¹Ï‚ => addresses",
+              "Ð°Ð´Ñ€ÐµÑÐ¸ => addresses",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/5 => addresses",
-              "fastighetsområden => cadastral parcels",
+              "fastighetsomrÃ¥den => cadastral parcels",
               "katastrske parcele => cadastral parcels",
-              "katastrálne parcely => cadastral parcels",
+              "katastrÃ¡lne parcely => cadastral parcels",
               "parcele cadastrale => cadastral parcels",
               "pakketti katastali => cadastral parcels",
               "kadastrale percelen => cadastral parcels",
-              "działki katastralne => cadastral parcels",
+              "dziaÅ‚ki katastralne => cadastral parcels",
               "parcelas cadastrais => cadastral parcels",
-              "kadastrāli zemes gabali => cadastral parcels",
+              "kadastrÄli zemes gabali => cadastral parcels",
               "kadastro sklypai => cadastral parcels",
               "parcelle catastali => cadastral parcels",
               "parcelles cadastrales => cadastral parcels",
-              "kataszteri parcellák => cadastral parcels",
-              "γεωτεμάχια κτηματολογίου => cadastral parcels",
+              "kataszteri parcellÃ¡k => cadastral parcels",
+              "Î³ÎµÏ‰Ï„ÎµÎ¼Î¬Ï‡Î¹Î± ÎºÏ„Î·Î¼Î±Ï„Î¿Î»Î¿Î³Î¯Î¿Ï… => cadastral parcels",
               "parcelas catastrales => cadastral parcels",
-              "katastriüksused => cadastral parcels",
-              "kiinteistöt => cadastral parcels",
-              "кадастрални парцели => cadastral parcels",
-              "katastrální parcely => cadastral parcels",
-              "matrikulære parceller => cadastral parcels",
-              "flurstücke/grundstücke (katasterparzellen) => cadastral parcels",
+              "katastriÃ¼ksused => cadastral parcels",
+              "kiinteistÃ¶t => cadastral parcels",
+              "ÐºÐ°Ð´Ð°ÑÑ‚Ñ€Ð°Ð»Ð½Ð¸ Ð¿Ð°Ñ€Ñ†ÐµÐ»Ð¸ => cadastral parcels",
+              "katastrÃ¡lnÃ­ parcely => cadastral parcels",
+              "matrikulÃ¦re parceller => cadastral parcels",
+              "flurstÃ¼cke/grundstÃ¼cke (katasterparzellen) => cadastral parcels",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/6 => cadastral parcels",
-              "transportnät => transport networks",
-              "prometna omrežja => transport networks",
-              "dopravné siete => transport networks",
-              "reţele de transport => transport networks",
-              "rețele de transport => transport networks",
+              "transportnÃ¤t => transport networks",
+              "prometna omreÅ¾ja => transport networks",
+              "dopravnÃ© siete => transport networks",
+              "reÅ£ele de transport => transport networks",
+              "reÈ›ele de transport => transport networks",
               "redes de transporte => transport networks",
               "sieci transportowe => transport networks",
-              "transporta tīkli => transport networks",
+              "transporta tÄ«kli => transport networks",
               "networks tat-trasport => transport networks",
               "vervoersnetwerken => transport networks",
               "transporto tinklai => transport networks",
-              "közlekedési hálózatok => transport networks",
+              "kÃ¶zlekedÃ©si hÃ¡lÃ³zatok => transport networks",
               "reti di trasporto => transport networks",
               "liikenneverkot => transport networks",
-              "réseaux de transport => transport networks",
-              "transpordivõrgud => transport networks",
-              "δίκτυα μεταφορών => transport networks",
+              "rÃ©seaux de transport => transport networks",
+              "transpordivÃµrgud => transport networks",
+              "Î´Î¯ÎºÏ„Ï…Î± Î¼ÎµÏ„Î±Ï†Î¿ÏÏŽÎ½ => transport networks",
               "verkehrsnetze => transport networks",
               "transportnet => transport networks",
-              "транспортни мрежи => transport networks",
-              "dopravní sítě => transport networks",
+              "Ñ‚Ñ€Ð°Ð½ÑÐ¿Ð¾Ñ€Ñ‚Ð½Ð¸ Ð¼Ñ€ÐµÐ¶Ð¸ => transport networks",
+              "dopravnÃ­ sÃ­tÄ› => transport networks",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/7 => transport networks",
               "hidrografija => hydrography",
               "hydrografi => hydrography",
@@ -948,38 +958,38 @@
               "hidrografie => hydrography",
               "hydrografie => hydrography",
               "idrografija => hydrography",
-              "hidrogrāfija => hydrography",
+              "hidrogrÄfija => hydrography",
               "hydrographie => hydrography",
               "idrografia => hydrography",
-              "vízrajz => hydrography",
-              "hüdrograafia => hydrography",
-              "hidrografía => hydrography",
-              "υδρογραφία => hydrography",
-              "gewässernetz => hydrography",
+              "vÃ­zrajz => hydrography",
+              "hÃ¼drograafia => hydrography",
+              "hidrografÃ­a => hydrography",
+              "Ï…Î´ÏÎ¿Î³ÏÎ±Ï†Î¯Î± => hydrography",
+              "gewÃ¤ssernetz => hydrography",
               "hydrograf => hydrography",
               "vodopis => hydrography",
-              "хидрография => hydrography",
+              "Ñ…Ð¸Ð´Ñ€Ð¾Ð³Ñ€Ð°Ñ„Ð¸Ñ => hydrography",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/8 => hydrography",
-              "zavarovana območja => protected sites",
-              "skyddade områden => protected sites",
+              "zavarovana obmoÄja => protected sites",
+              "skyddade omrÃ¥den => protected sites",
               "zone protejate => protected sites",
-              "chránené územia => protected sites",
+              "chrÃ¡nenÃ© Ãºzemia => protected sites",
               "obszary chronione => protected sites",
-              "sítios protegidos => protected sites",
+              "sÃ­tios protegidos => protected sites",
               "beschermde gebieden => protected sites",
               "siti protetti => protected sites",
               "saugomos teritorijos => protected sites",
-              "aizsargājamas teritorijas => protected sites",
+              "aizsargÄjamas teritorijas => protected sites",
               "suojellut alueet => protected sites",
-              "sites protégés => protected sites",
-              "védett helyek => protected sites",
+              "sites protÃ©gÃ©s => protected sites",
+              "vÃ©dett helyek => protected sites",
               "kaitsealused kohad => protected sites",
               "lugares protegidos => protected sites",
-              "προστατευόμενες τοποθεσίες => protected sites",
+              "Ï€ÏÎ¿ÏƒÏ„Î±Ï„ÎµÏ…ÏŒÎ¼ÎµÎ½ÎµÏ‚ Ï„Î¿Ï€Î¿Î¸ÎµÏƒÎ¯ÎµÏ‚ => protected sites",
               "beskyttede lokaliteter => protected sites",
               "schutzgebiete => protected sites",
-              "chráněná území => protected sites",
-              "защитени обекти => protected sites",
+              "chrÃ¡nÄ›nÃ¡ ÃºzemÃ­ => protected sites",
+              "Ð·Ð°Ñ‰Ð¸Ñ‚ÐµÐ½Ð¸ Ð¾Ð±ÐµÐºÑ‚Ð¸ => protected sites",
               "http://rdfdata.eionet.europa.eu/inspirethemes/themes/9 => protected sites"
             ]
           },
@@ -1009,7 +1019,7 @@
               "environmental monitoring facilities => http://inspire.ec.europa.eu/theme/ef",
               "production and industrial facilities => http://inspire.ec.europa.eu/theme/pf",
               "agricultural and aquaculture facilities => http://inspire.ec.europa.eu/theme/af",
-              "population distribution — demography => http://inspire.ec.europa.eu/theme/pd",
+              "population distribution â€” demography => http://inspire.ec.europa.eu/theme/pd",
               "area management/restriction/regulation zones and reporting units => http://inspire.ec.europa.eu/theme/am",
               "natural risk zones => http://inspire.ec.europa.eu/theme/nz",
               "atmospheric conditions => http://inspire.ec.europa.eu/theme/ac",
@@ -1038,6 +1048,14 @@
         }
       },
       {
+        "recordLink_": {
+          "match": "recordLink_*",
+          "mapping": {
+            "type": "keyword"
+          }
+        }
+      },
+      {
         "numbers": {
           "match": "*Number",
           "mapping": {
@@ -1053,31 +1071,67 @@
             "properties": {
               "default": {
                 "type": "keyword",
-                "copy_to": ["any.default"]
+                "copy_to": ["any.default", "organisationName.default"]
               },
               "langeng": {
                 "type": "keyword",
-                "copy_to": ["any.langeng"]
+                "copy_to": ["any.langeng", "organisationName.langeng"]
               },
               "langfre": {
                 "type": "keyword",
-                "copy_to": ["any.langfre"]
+                "copy_to": ["any.langfre", "organisationName.langfre"]
               },
               "langger": {
                 "type": "keyword",
-                "copy_to": ["any.langger"]
+                "copy_to": ["any.langger", "organisationName.langger"]
               },
               "langita": {
                 "type": "keyword",
-                "copy_to": ["any.langita"]
+                "copy_to": ["any.langita", "organisationName.langita"]
               },
               "langdut": {
                 "type": "keyword",
-                "copy_to": ["any.langdut"]
+                "copy_to": ["any.langdut", "organisationName.langdut"]
+              },
+              "langdan": {
+                "type": "keyword",
+                "copy_to": ["any.langdan", "organisationName.langdan"]
               },
               "langspa": {
                 "type": "keyword",
-                "copy_to": ["any.langspa"]
+                "copy_to": ["any.langspa", "organisationName.langspa"]
+              },
+              "langarm": {
+                "type": "keyword",
+                "copy_to": ["any.langarm", "organisationName.langarm"]
+              },
+              "langaze": {
+                "type": "keyword",
+                "copy_to": ["any.langaze", "organisationName.langaze"]
+              },
+              "langgeo": {
+                "type": "keyword",
+                "copy_to": ["any.langgeo", "organisationName.langgeo"]
+              },
+              "langrum": {
+                "type": "keyword",
+                "copy_to": ["any.langrum", "organisationName.langrum"]
+              },
+              "langukr": {
+                "type": "keyword",
+                "copy_to": ["any.langukr", "organisationName.langukr"]
+              },
+              "langpol": {
+                "type": "keyword",
+                "copy_to": ["any.langpol", "organisationName.langpol"]
+              },
+              "langpor": {
+                "type": "keyword",
+                "copy_to": ["any.langpor", "organisationName.langpor"]
+              },
+              "langswe": {
+                "type": "keyword",
+                "copy_to": ["any.langswe", "organisationName.langswe"]
               },
               "link": {
                 "type": "keyword"
@@ -1099,11 +1153,11 @@
                 "fields": {
                   "keyword": {
                     "type": "keyword",
-                    "ignore_above": 256
+                    "ignore_above": 2000
                   },
                   "sort": {
                     "type": "keyword",
-                    "ignore_above": 256,
+                    "ignore_above": 2000,
                     "normalizer": "sorting"
                   },
                   "trigram": {
@@ -1123,7 +1177,7 @@
                 "fields": {
                   "keyword": {
                     "type": "keyword",
-                    "ignore_above": 256
+                    "ignore_above": 2000
                   }
                 }
               },
@@ -1134,7 +1188,7 @@
                 "fields": {
                   "keyword": {
                     "type": "keyword",
-                    "ignore_above": 256
+                    "ignore_above": 2000
                   }
                 }
               },
@@ -1145,7 +1199,7 @@
                 "fields": {
                   "keyword": {
                     "type": "keyword",
-                    "ignore_above": 256
+                    "ignore_above": 2000
                   }
                 }
               },
@@ -1158,7 +1212,20 @@
                 "fields": {
                   "keyword": {
                     "type": "keyword",
-                    "ignore_above": 256
+                    "ignore_above": 2000
+                  }
+                }
+              },
+              "langdan": {
+                "type": "text",
+                "analyzer": "danish",
+                "copy_to": [
+                  "any.langdan"
+                ],
+                "fields": {
+                  "keyword": {
+                    "type": "keyword",
+                    "ignore_above": 2000
                   }
                 }
               },
@@ -1169,7 +1236,7 @@
                 "fields": {
                   "keyword": {
                     "type": "keyword",
-                    "ignore_above": 256
+                    "ignore_above": 2000
                   }
                 }
               },
@@ -1180,7 +1247,62 @@
                 "fields": {
                   "keyword": {
                     "type": "keyword",
-                    "ignore_above": 256
+                    "ignore_above": 2000
+                  }
+                }
+              },
+              "langarm": {
+                "type": "text",
+                "analyzer": "armenian",
+                "copy_to": ["any.langarm"],
+                "fields": {
+                  "keyword": {
+                    "type": "keyword",
+                    "ignore_above": 2000
+                  }
+                }
+              },
+              "langaze": {
+                "type": "text",
+                "analyzer": "standard",
+                "copy_to": ["any.langaze"],
+                "fields": {
+                  "keyword": {
+                    "type": "keyword",
+                    "ignore_above": 2000
+                  }
+                }
+              },
+              "langgeo": {
+                "type": "text",
+                "analyzer": "standard",
+                "copy_to": ["any.langgeo"],
+                "fields": {
+                  "keyword": {
+                    "type": "keyword",
+                    "ignore_above": 2000
+                  }
+                }
+              },
+              "langrum": {
+                "type": "text",
+                "analyzer": "romanian",
+                "copy_to": ["any.langrum"],
+                  "fields": {
+                  "keyword": {
+                    "type": "keyword",
+                    "ignore_above": 2000
+                  }
+                }
+              },
+              "langukr": {
+                "type": "text",
+                "analyzer": "standard",
+                "copy_to": ["any.langukr"],
+                "fields": {
+                  "keyword": {
+                    "type": "keyword",
+                    "ignore_above": 2000
                   }
                 }
               },
@@ -1191,7 +1313,40 @@
                 "fields": {
                   "keyword": {
                     "type": "keyword",
-                    "ignore_above": 256
+                    "ignore_above": 2000
+                  }
+                }
+              },
+              "langpol": {
+                "type": "text",
+                "analyzer": "standard",
+                "copy_to": ["any.langpol"],
+                "fields": {
+                  "keyword": {
+                    "type": "keyword",
+                    "ignore_above": 2000
+                  }
+                }
+              },
+              "langpor": {
+                "type": "text",
+                "analyzer": "portuguese",
+                "copy_to": ["any.langpor"],
+                "fields": {
+                  "keyword": {
+                    "type": "keyword",
+                    "ignore_above": 2000
+                  }
+                }
+              },
+              "langswe": {
+                "type": "text",
+                "analyzer": "swedish",
+                "copy_to": ["any.langswe"],
+                "fields": {
+                  "keyword": {
+                    "type": "keyword",
+                    "ignore_above": 2000
                   }
                 }
               },
@@ -1252,8 +1407,6 @@
         "tag": {
           "match": "th_*",
           "mapping": {
-            "type": "object",
-            "copy_to": ["tag"],
             "properties": {
               "default": {
                 "type": "keyword",
@@ -1273,9 +1426,11 @@
               },
               "langdut": {
                 "type": "keyword",
-                "copy_to": [
-                  "any.langdut"
-                ]
+                "copy_to": ["any.langdut"]
+              },
+              "langdan": {
+                "type": "keyword",
+                "copy_to": ["any.langdan"]
               },
               "langita": {
                 "type": "keyword",
@@ -1284,6 +1439,38 @@
               "langspa": {
                 "type": "keyword",
                 "copy_to": ["any.langspa"]
+              },
+              "langarm": {
+                "type": "keyword",
+                "copy_to": ["any.langarm"]
+              },
+              "langaze": {
+                "type": "keyword",
+                "copy_to": ["any.langaze"]
+              },
+              "langgeo": {
+                "type": "keyword",
+                "copy_to": ["any.langgeo"]
+              },
+              "langrum": {
+                "type": "keyword",
+                "copy_to": ["any.langrum"]
+              },
+              "langukr": {
+                "type": "keyword",
+                "copy_to": ["any.langukr"]
+              },
+              "langpol": {
+                "type": "keyword",
+                "copy_to": ["any.langpol"]
+              },
+              "langpor": {
+                "type": "keyword",
+                "copy_to": ["any.langpor"]
+              },
+              "langswe": {
+                "type": "keyword",
+                "copy_to": ["any.langswe"]
               },
               "text": {
                 "type": "keyword"
@@ -1327,6 +1514,21 @@
               "individual": {
                 "type": "keyword",
                 "copy_to": ["any.default"]
+              },
+              "identifiers": {
+                "type": "nested",
+                "properties": {
+                  "code": {
+                    "type": "keyword",
+                    "copy_to": ["any.default"]
+                  },
+                  "codeSpace": {
+                    "type": "keyword"
+                  },
+                  "link": {
+                    "type": "keyword"
+                  }
+                }
               },
               "role": {
                 "type": "keyword"
@@ -1404,7 +1606,7 @@
         "synInspireAnnexesType": {
           "match": "inspireAnnex*",
           "mapping": {
-            "type": "keyword",
+            "type": "text",
             "fielddata": true,
             "analyzer": "synInspireAnnexes",
             "search_analyzer": "keyword"
@@ -1415,7 +1617,7 @@
         "synInspireThemeType": {
           "match": "inspireTheme*",
           "mapping": {
-            "type": "keyword",
+            "type": "text",
             "fielddata": true,
             "analyzer": "synInspireThemes",
             "search_analyzer": "keyword"
@@ -1426,7 +1628,7 @@
         "inspireServiceType": {
           "match": "inspireServiceType",
           "mapping": {
-            "type": "keyword",
+            "type": "text",
             "fielddata": true,
             "analyzer": "keepInspireServiceTypes",
             "search_analyzer": "keyword"
@@ -1462,6 +1664,10 @@
             "type": "text",
             "analyzer": "dutch"
           },
+          "langdan": {
+            "type": "text",
+            "analyzer": "danish"
+          },
           "langita": {
             "type": "text",
             "analyzer": "italian"
@@ -1470,9 +1676,41 @@
             "type": "text",
             "analyzer": "spanish"
           },
+          "langarm": {
+            "type": "text",
+            "analyzer": "armenian"
+          },
+          "langaze": {
+            "type": "text",
+            "analyzer": "standard"
+          },
+          "langgeo": {
+            "type": "text",
+            "analyzer": "standard"
+          },
+          "langrum": {
+            "type": "text",
+            "analyzer": "romanian"
+          },
+          "langukr": {
+            "type": "text",
+            "analyzer": "standard"
+          },
           "langroh": {
             "type": "text",
             "analyzer": "standard"
+          },
+          "langpol": {
+            "type": "text",
+            "analyzer": "standard"
+          },
+          "langpor": {
+            "type": "text",
+            "analyzer": "portuguese"
+          },
+          "langswe": {
+            "type": "text",
+            "analyzer": "swedish"
           }
         }
       },
@@ -1500,9 +1738,11 @@
           },
           "langdut": {
             "type": "keyword",
-            "copy_to": [
-              "any.langdut"
-              ]
+            "copy_to": ["any.langdut"]
+          },
+          "langdan": {
+            "type": "keyword",
+            "copy_to": ["any.langdan"]
           },
           "langita": {
             "type": "keyword",
@@ -1511,6 +1751,38 @@
           "langspa": {
             "type": "keyword",
             "copy_to": ["any.langspa"]
+          },
+          "langarm": {
+            "type": "keyword",
+            "copy_to": ["any.langarm"]
+          },
+          "langaze": {
+            "type": "keyword",
+            "copy_to": ["any.langaze"]
+          },
+          "langgeo": {
+            "type": "keyword",
+            "copy_to": ["any.langgeo"]
+          },
+          "langrum": {
+            "type": "keyword",
+            "copy_to": ["any.langrum"]
+          },
+          "langukr": {
+            "type": "keyword",
+            "copy_to": ["any.langukr"]
+          },
+          "langpol": {
+            "type": "keyword",
+            "copy_to": ["any.langpol"]
+          },
+          "langpor": {
+            "type": "keyword",
+            "copy_to": ["any.langpor"]
+          },
+          "langswe": {
+            "type": "keyword",
+            "copy_to": ["any.langswe"]
           },
           "link": {
             "type": "keyword"
@@ -1525,8 +1797,7 @@
       },
       "document": {
         "type": "text",
-        "index": false,
-        "doc_values": false
+        "index": false
       },
       "documentStandard": {
         "type": "keyword"
@@ -1646,6 +1917,29 @@
           }
         }
       },
+      "measure": {
+        "type": "nested",
+        "properties": {
+          "name": {
+            "type": "keyword"
+          },
+          "description": {
+            "type": "text"
+          },
+          "date": {
+            "type": "date"
+          },
+          "value": {
+            "type": "keyword"
+          },
+          "unit": {
+            "type": "keyword"
+          },
+          "type": {
+            "type": "keyword"
+          }
+        }
+      },
       "processSteps": {
         "type": "nested",
         "properties": {
@@ -1715,16 +2009,16 @@
         "fields": {
           "keyword": {
             "type": "keyword",
-            "ignore_above": 256
+            "ignore_above": 2000
           }
         }
       },
-      "accessConstraintsRestrictionType": {
+      "accessConstraints": {
         "type": "text",
         "fields": {
           "keyword": {
             "type": "keyword",
-            "ignore_above": 256
+            "ignore_above": 2000
           }
         }
       },
@@ -1742,7 +2036,7 @@
         "fields": {
           "keyword": {
             "type": "keyword",
-            "ignore_above": 256
+            "ignore_above": 2000
           }
         }
       },
@@ -1751,7 +2045,7 @@
         "fields": {
           "keyword": {
             "type": "keyword",
-            "ignore_above": 256
+            "ignore_above": 2000
           }
         }
       },
@@ -1792,7 +2086,8 @@
             "type": "keyword"
           },
           "title": {
-            "type": "keyword"
+            "type": "keyword",
+            "copy_to": "any.common"
           },
           "origin": {
             "type": "keyword"
@@ -1939,15 +2234,14 @@
       },
       "validReport": {
         "type": "text",
-        "index": false,
-        "doc_values": false
+        "index": false
       },
       "useLimitation": {
         "type": "text",
         "fields": {
           "keyword": {
             "type": "keyword",
-            "ignore_above": 256
+            "ignore_above": 2000
           }
         }
       },
@@ -2004,7 +2298,18 @@
         "type": "boolean"
       },
       "indexingErrorMsg": {
-        "type": "keyword"
+        "type": "object",
+        "properties": {
+          "string": {
+            "type": "keyword"
+          },
+          "type": {
+            "type": "keyword"
+          },
+          "values": {
+            "type": "nested"
+          }
+        }
       },
       "statusWorkflow": {
         "type": "keyword"
@@ -2031,6 +2336,70 @@
             }
           }
         }
+      },
+      "organisationName": {
+        "type": "object",
+        "properties": {
+          "default": {
+            "type": "keyword"
+          },
+          "langeng": {
+            "type": "keyword"
+          },
+          "langfre": {
+            "type": "keyword"
+          },
+          "langger": {
+            "type": "keyword"
+          },
+          "langita": {
+            "type": "keyword"
+          },
+          "langdut": {
+            "type": "keyword"
+          },
+          "langdan": {
+            "type": "keyword"
+          },
+          "langspa": {
+            "type": "keyword"
+          },
+          "langarm": {
+            "type": "keyword"
+          },
+          "langaze": {
+            "type": "keyword"
+          },
+          "langgeo": {
+            "type": "keyword"
+          },
+          "langrum": {
+            "type": "keyword"
+          },
+          "langukr": {
+            "type": "keyword"
+          },
+          "langpol": {
+            "type": "keyword"
+          },
+          "langpor": {
+            "type": "keyword"
+          },
+          "langswe": {
+            "type": "keyword"
+          }
+        }
+      },
+      "resourceEdition": {
+        "type": "text"
+      },
+      "resourceEditionDate": {
+        "type": "date",
+        "format": "date_optional_time",
+        "ignore_malformed": true
+      },
+      "standardVersion": {
+        "type": "text"
       }
     }
   }

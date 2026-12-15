@@ -1,0 +1,31 @@
+{
+  "paragraphs": [
+    {
+      "user": "alice.connell_reporting",
+      "progress": 0,
+      "config": {},
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1777379565158_70789112",
+      "id": "paragraph_1777379565158_70789112",
+      "dateCreated": "2026-04-28 12:32:45.158",
+      "status": "READY"
+    }
+  ],
+  "name": "Alice Test Area",
+  "id": "2MPXHJZDX",
+  "defaultInterpreterGroup": "jdbc",
+  "version": "0.11.0-SNAPSHOT",
+  "noteParams": {},
+  "noteForms": {},
+  "angularObjects": {},
+  "config": {
+    "isZeppelinNotebookCronEnable": false
+  },
+  "info": {}
+}

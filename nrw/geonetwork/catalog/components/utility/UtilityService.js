@@ -452,6 +452,40 @@
         return defer.promise;
       };
 
+      /**
+       * Escape HTML special characters in a string, so it can be safely inserted as text
+       * (e.g. into an HTML attribute value or as element content) when building HTML
+       * fragments by string concatenation, such as in bootstrap-table `formatter` functions.
+       * @param {string} str
+       * @return {string} the escaped string, or an empty string if str is falsy.
+       */
+      var escapeHtml = function (str) {
+        if (!str) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;")
+          .replace(/=/g, "&#x3D;");
+      };
+
+      /**
+       * Sort an array of elements with translations labels, using the provided language.
+       *
+       */
+      var sortByTranslation = function (values, sortByLanguage, defaultProperty) {
+        return Object.values(
+          // Don't mutate the original array
+          values.concat().sort(function (a, b) {
+            var aValue = a.label[sortByLanguage] || a[defaultProperty];
+            var bValue = b.label[sortByLanguage] || b[defaultProperty];
+
+            return aValue.localeCompare(bValue);
+          })
+        );
+      };
+
       return {
         scrollTo: scrollTo,
         isInView: isInView,
@@ -468,7 +502,9 @@
         randomUuid: randomUuid,
         displayPermalink: displayPermalink,
         openModal: openModal,
-        goBack: goBack
+        goBack: goBack,
+        sortByTranslation: sortByTranslation,
+        escapeHtml: escapeHtml
       };
     }
   ]);
@@ -551,6 +587,9 @@
                 });
                 country.name = country.label[lang] || country.label[defaultLang];
               });
+              data.sort(function (a, b) {
+                return (a.name || "").localeCompare(b.name || "");
+              });
               defer.resolve(data);
             });
 
@@ -593,36 +632,32 @@
     "gnGlobalSettings",
     function (gnGlobalSettings) {
       return function (date, format, contextAllowToUseFromNow) {
-        function isDateGmlFormat(date) {
-          return date.match("[Zz]$") !== null;
-        }
-        var settingAllowToUseFromNow = gnGlobalSettings.gnCfg.mods.global.humanizeDates,
-          timezone = gnGlobalSettings.gnCfg.mods.global.timezone;
-        var parsedDate = null;
-        if (isDateGmlFormat(date)) {
-          parsedDate = moment(date, "YYYY-MM-DDtHH-mm-SSSZ");
-        } else {
-          parsedDate = moment(date);
-        }
+        var isDateTimeFormat = date.includes("T");
+        var settingAllowToUseFromNow = gnGlobalSettings.gnCfg.mods.global.humanizeDates;
+        var timezone = gnGlobalSettings.gnCfg.mods.global.timezone;
+        var parsedDate = moment(date);
+
         if (parsedDate.isValid()) {
-          if (!!timezone) {
+          if (!!timezone && isDateTimeFormat) {
             parsedDate = parsedDate.tz(
               timezone === "Browser" ? moment.tz.guess() : timezone
             );
           }
-          var fromNow = parsedDate.fromNow();
 
           if (date.length === 4) {
-            format = "YYYY";
-          }
+            format = "YYYY"; // Year only format
+          } // Otherwise defaults to the format provided as input
+
+          var fromNow = parsedDate.fromNow();
+
           if (settingAllowToUseFromNow && contextAllowToUseFromNow) {
             return {
-              value: fromNow,
-              title: format ? parsedDate.format(format) : parsedDate.toString()
+              title: format ? parsedDate.format(format) : parsedDate.toString(),
+              value: fromNow
             };
           } else {
             return {
-              title: fromNow,
+              title: settingAllowToUseFromNow ? fromNow : date,
               value: format ? parsedDate.format(format) : parsedDate.toString()
             };
           }
@@ -693,7 +728,8 @@
           if (!newNode) {
             newNode = {
               name: group,
-              value: group
+              value: group,
+              definition: group
               //selected: themesInSearch.indexOf(t['@name']) >= 0 ? true : false
             };
             if (!node.nodes) node.nodes = [];
@@ -811,12 +847,19 @@
         if (Object.keys(translationsToLoad[fieldId]).length > 0) {
           loadTranslation(fieldId, meta && meta.thesaurus).then(function (translations) {
             if (angular.isObject(translations)) {
+              var translationToAdd = {};
+              var keys = Object.keys(translations);
+              for (var i = 0; i < keys.length; i++) {
+                translationToAdd[keys[i]] = translations[keys[i]].label;
+                translationToAdd[keys[i] + "-tooltip"] = translations[keys[i]].definition;
+              }
+
               var t = {};
               t[gnLangs.current] = {};
               t[gnLangs.current] = angular.extend(
                 {},
                 gnLangs.provider.translations()[gnLangs.current],
-                translations
+                translationToAdd
               );
               gnLangs.provider.useLoader("inlineLoaderFactory", t);
               $translate.refresh();
@@ -930,6 +973,24 @@
     }
   ]);
 
+  /**
+   * Service to track links in the web analytics service configured in GeoNetwork.
+   */
+  module.service("gnWebAnalyticsService", [
+    "gnGlobalSettings",
+    function (gnGlobalSettings) {
+      var analyticsService = gnGlobalSettings.webAnalyticsService;
+
+      this.trackLink = function (url, linkType) {
+        // Implement track link for the analytics
+        if (analyticsService === "matomo") {
+          _paq.push(["trackLink", url, linkType]);
+          _paq.push(["trackEvent", "catalogue-actions", linkType, url]);
+        }
+      };
+    }
+  ]);
+
   module.filter("sanitizeHtmlFilter", [
     "$filter",
     "$sanitize",
@@ -939,4 +1000,87 @@
       };
     }
   ]);
+
+  module.provider("gnLanguageService", function () {
+    this.$get = [
+      "$q",
+      "$http",
+      function ($q, $http) {
+        return {
+          getLanguages: function () {
+            var defer = $q.defer();
+            var url = "../api/isolanguages";
+            $http.get(url, { cache: true }).then(
+              function (response) {
+                defer.resolve(response.data);
+              },
+              function (error) {
+                defer.reject(error);
+              }
+            );
+            return defer.promise;
+          },
+
+          getLanguageAutocompleter: function (data) {
+            var source = new Bloodhound({
+              datumTokenizer: Bloodhound.tokenizers.obj.whitespace(
+                "name",
+                "code",
+                "english"
+              ),
+              queryTokenizer: Bloodhound.tokenizers.whitespace,
+              local: data,
+              limit: 30
+            });
+            source.initialize();
+
+            return source;
+          }
+        };
+      }
+    ];
+  });
+
+  // Define JavaScript function to set the document title
+  // getting the titlePrefix from the catalogue name setting
+  (function () {
+    var rawTitle = document.title.split(' | ')[0].trim();
+    var isWelsh = window.location.pathname.indexOf('/wel/') !== -1;
+    var isUat = window.location.hostname.indexOf('uat') !== -1 ||
+                document.querySelector('link[rel="alternate"]').title.indexOf('[UAT]') !== -1;
+
+    var fallbackTitle = (isUat ? '[UAT] ' : '') +
+                        (isWelsh ? 'Darganfod Data CNC' : 'NRW Data Discovery');
+    var baseTitle = rawTitle || fallbackTitle;
+
+    function setDocumentTitle() {
+      var fragment = window.location.hash.substring(2);
+      var url = window.location.href;
+
+      if (fragment.indexOf('?') !== -1) {
+        fragment = fragment.substring(0, fragment.indexOf('?'));
+      }
+
+      fragment = fragment.replace(/\//g, ' ').trim();
+
+      if (url.indexOf('admin.console') !== -1) {
+        fragment = 'admin';
+      } else if (url.indexOf('catalog.edit') !== -1) {
+        fragment = 'edit';
+      } else if (url.indexOf('catalog.signin') !== -1) {
+        fragment = 'sign-in';
+      }
+
+      var fullTitle = fragment ? baseTitle + ' | ' + fragment : baseTitle;
+      document.title = fullTitle;
+
+      var titleElement = document.querySelector('head title');
+      if (titleElement) {
+        titleElement.textContent = fullTitle;
+      }
+    }
+
+    window.addEventListener('hashchange', setDocumentTitle);
+    setDocumentTitle();
+  })();
 })();

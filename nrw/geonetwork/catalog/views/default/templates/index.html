@@ -4,10 +4,10 @@
 >
   <!-- Changed button class to match the facets button introduced for accessibility - previously btn-warning -->
   <button
-    class="btn btn-default gn-skiplink"
+    class="btn btn-default show-on-focus-only show-on-focus-only-top"
     type="button"
     data-ng-click="gotoAnchor('main-content')"
-    data-ng-class="gnCfg.mods.header.enabled && gnCfg.mods.header.isLogoInHeader ? 'gn-skiplink-top' : 'gn-skiplink-nav'"
+    role="button"
   >
     <span translate="">skipLink</span>
   </button>
@@ -26,7 +26,7 @@
         <img
           class="{{gnCfg.mods.header.logoInHeaderPosition}} col-lg-3 col-md-4 col-sm-8 col-xs-12"
           alt="{{'logoName' | translate}}"
-          data-ng-src="{{gnUrl}}../images/logos/{{info['node/id'] || info['system/site/siteId']}}.png?random{{info['system/site/lastUpdate']}}"
+          data-ng-src="{{gnUrl}}{{info['node/id'] ? 'api/sources/' + info['node/id'] + '/logo' : 'api/site/logo'}}?{{info['system/site/lastUpdate']}}"
         />
       </div>
     </div>
@@ -41,6 +41,8 @@
   xmlns="http://www.w3.org/1999/html"
 ></nav>
 
+<gn-application-banner></gn-application-banner>
+
 <main class="gn-search-page" id="main-content" data-ng-controller="GnSearchController">
   <cookiewarning></cookiewarning>
   <div class="" data-ng-controller="gnsDefault">
@@ -50,29 +52,29 @@
       <div
         data-ng-include="'../../catalog/views/default/templates/home.html'"
         data-ng-if="activeTab == '/home'"
-      />
+      ></div>
       <div
         data-ng-include="'../../catalog/views/default/templates/results.html'"
         data-ng-show="activeTab == '/search'"
-      />
+      ></div>
       <div
         data-ng-if="isMapViewerEnabled && !isExternalViewerEnabled && activeTab == '/map'"
         data-ng-include="'../../catalog/views/default/templates/map.html'"
-      />
+      ></div>
       <div
         data-ng-include="'../../catalog/views/default/templates/recordView/recordView.html'"
         data-ng-if="activeTab == '/metadata'"
         class="gn-view-approved"
-      />
+      ></div>
       <div
         data-ng-include="'../../catalog/views/default/templates/recordView/recordView.html'"
         data-ng-if="activeTab == '/metadraf'"
         class="gn-view-not-approved"
-      />
+      ></div>
       <div
         data-ng-include="'../../catalog/views/default/templates/page.html'"
         data-ng-if="activeTab == '/page'"
-      />
+      ></div>
     </div>
   </div>
 </main>

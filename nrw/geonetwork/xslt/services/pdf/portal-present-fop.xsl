@@ -31,12 +31,8 @@
   <xsl:include href="base-variables-metadata.xsl"/>
   <xsl:include href="metadata-fop.xsl"/>
 
-  
-<!-- root elements come from services/src/main/java/org/fao/geonet/api/records/formatters/XsltFormatter.java -->
   <xsl:variable name="translations"
                 select="/root/translations"/>
-  <xsl:variable name="gui"
-                select="/root/gui"/>
 
  <!-- this is called when you select one or more records from the search page and click to download a pdf -->
   <xsl:template match="/root">
@@ -44,7 +40,7 @@
              xmlns:fox="http://xmlgraphics.apache.org/fop/extensions">
       <xsl:call-template name="fop-master"/>
 
-      <xsl:if test="string($env/system/system/metadata/pdfReport/coverPdf)">
+      <xsl:if test="string($env/system/metadata/pdfReport/coverPdf)">
         <fox:external-document content-type="pdf" src="{$env/system/metadata/pdfReport/coverPdf}" />
       </xsl:if>
 
@@ -77,15 +73,11 @@
           without authentication. Also paging will not work and link from
           toc does not. -->
           <xsl:for-each select="/root/response/metadata" >
-            <xsl:variable name="uuid" select="/root/response/metadata/uuid"/>
-            <xsl:variable name="formatterURL" select="concat(/root/gui/serverURL, 'api/records/', $uuid, '/formatters/xsl-view?output=pdf')"/>
-
             <fox:external-document content-type="pdf"
-                                   src="{$formatterURL}" />
+                                   src="{concat($nodeUrl, 'api/records/', uuid, '/formatters/', $formatter)}" />
           </xsl:for-each>
         </xsl:when>
         <xsl:otherwise>
-          
           <fo:page-sequence master-reference="simpleA4" initial-page-number="1">
 
             <xsl:call-template name="fop-header"/>

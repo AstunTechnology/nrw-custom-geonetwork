@@ -1,31 +1,57 @@
-<div data-ng-if="mdView.current.record.accessConstraintsText"
-  class="row">
+<!-- Limitations on Public Access and Use -->
+<div
+  data-ng-if="mdView.current.record.MD_LegalConstraintsOtherConstraintsObject.length > 0"
+  class="row"
+>
   <div>
     <h2 data-translate="">limitationsPublicAccess</h2>
-    <div data-ng-if="mdView.current.record.accessConstraintsText">
+    <div>
       <h3 data-translate="">accessConstraints</h3>
-      <p data-translate="">{{mdView.current.record.accessConstraintsText}}</p>
+      <p
+        data-ng-repeat="i in mdView.current.record.MD_LegalConstraintsOtherConstraintsObject track by $index"
+        data-ng-if="$index === 0"
+      >
+        <span
+          data-ng-if="!i.link"
+          data-ng-bind-html="mdView.current.record.MD_LegalConstraintsOtherConstraints[$index] | capitalize | linky | newlines"
+        ></span>
+      </p>
     </div>
   </div>
 </div>
 
-<div data-ng-if="mdView.current.record.useConstraintsText || mdView.current.record.attributionStatement"
-  class="row">
-  <h2 data-translate="">useConstraints</h2>
-    <div data-ng-if="mdView.current.record.useConstraintsText">
+<!-- Use Constraints -->
+<div
+  data-ng-if="mdView.current.record.MD_LegalConstraintsOtherConstraintsObject.length > 1 || mdView.current.record.MD_LegalConstraintsUseLimitationObject.length > 0"
+  class="row"
+>
+  <div>
+    <h2 data-translate="">useConstraints</h2>
+
+    <div data-ng-if="mdView.current.record.MD_LegalConstraintsOtherConstraintsObject.length > 1">
       <h3 data-translate="">otherConstraints</h3>
-      <p data-translate="">{{mdView.current.record.useConstraintsText}}</p>
+      <p
+        data-ng-repeat="i in mdView.current.record.MD_LegalConstraintsOtherConstraintsObject track by $index"
+        data-ng-if="$index > 0 && !i.link"
+        data-ng-bind-html="mdView.current.record.MD_LegalConstraintsOtherConstraints[$index] | capitalize | linky | newlines"
+      ></p>
     </div>
-    <div data-ng-if="mdView.current.record.attributionStatement">
+
+    <div data-ng-if="mdView.current.record.MD_LegalConstraintsUseLimitationObject.length > 0">
       <h3 data-translate="">attributionStatement</h3>
-      <p data-ng-repeat="s in [].concat(mdView.current.record.attributionStatement)">{{s}}</p>
+      <p
+        data-ng-repeat="i in mdView.current.record.MD_LegalConstraintsUseLimitationObject track by $index"
+        data-ng-bind-html="mdView.current.record.MD_LegalConstraintsUseLimitation[$index] | capitalize | linky | newlines"
+      ></p>
     </div>
   </div>
 </div>
 
+<!-- Security Constraints -->
 <div
   data-ng-if="mdView.current.record.MD_SecurityConstraintsUseLimitation"
-  class="gn-margin-bottom flex-row">
+  class="gn-margin-bottom flex-row"
+>
   <span class="badge badge-rounded" title="{{'securityConstraints' | translate}}">
     <i class="fa fa-fw fa-lock"></i>
   </span>
@@ -34,13 +60,15 @@
     <p
       data-gn-metadata-object-field="MD_SecurityConstraintsUseLimitation"
       data-record="mdView.current.record"
-    />
+    ></p>
   </div>
 </div>
 
+<!-- Resource Constraints -->
 <div
   data-ng-if="mdView.current.record.MD_ConstraintsUseLimitation"
-  class="flex-row gn-margin-bottom">
+  class="flex-row gn-margin-bottom"
+>
   <span class="badge badge-rounded" title="{{'resourceConstraints' | translate}}">
     <i class="fa fa-fw fa-lock"></i>
   </span>
@@ -49,6 +77,6 @@
     <p
       data-gn-metadata-object-field="MD_ConstraintsUseLimitation"
       data-record="mdView.current.record"
-    />
+    ></p>
   </div>
 </div>

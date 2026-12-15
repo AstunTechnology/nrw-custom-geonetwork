@@ -1,13 +1,17 @@
 # workaround for preventing malicious requests - resolves SUPPORT-23128
-location /geonetwork/doc/api/index.html {
-    if ($query_string ~ configUrl=) {
-        return 301 $uri;
+location = /geonetwork/doc/api/index.html {
+    if ($arg_configUrl != "") {
+        return 403;
     }
     proxy_pass http://geonetwork:8080;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header X-Forwarded-Host $host;
+    proxy_set_header X-Forwarded-Port 443;
 }
-
-# workaround for security vulnerability of WFS Indexing - resolves MET-790
-location ~ /api/workers/data/wfs/[0-9a-z]+ { deny all; }
 
 # prevent access to stack trace endpoint
 location ~ /geonetwork/jolokia/read/[0-9a-z]+ { deny all; }
@@ -77,21 +81,7 @@ location /geonetwork {
         return 204;
     }
     # Set cookies to secure
-    proxy_cookie_path / "/; Secure; SameSite=None";
-}
-
-location /geonetwork/dashboards/ {
-    proxy_buffer_size   128k;
-    proxy_buffers       4 256k;
-    proxy_busy_buffers_size 256k;
-    # Rewrite the internal redirects from Kibana
-    proxy_redirect http://kibana:5601/ /geonetwork/dashboards/;
-    proxy_pass http://kibana:5601/;
-    proxy_cookie_path / "/geonetwork/dashboards/; Secure; HttpOnly; SameSite=None";
-    proxy_set_header Host $host;
-    proxy_set_header X-Real-IP $remote_addr;
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_cookie_path ~*^/geonetwork/? "/; Secure; SameSite=None";
 }
 
 location = /custom_404.html {

@@ -30,7 +30,7 @@ AuthPass=$SMTP_PASSWORD
 AuthMethod=LOGIN
 UseSTARTTLS=YES
 useTLS=YES
-Hostname=uat.astuntechnology.com
+Hostname=uat.nrw.astuntechnology.com
 FromLineOverride=YES
 TLS_CA_File=/etc/pki/tls/certs/ca-bundle.crt
 EOF

@@ -24,16 +24,20 @@
           data-ng-if="decorator"
           data-es-facet-decorator="decorator"
           data-key="facetValue"
-        />
-        <!-- previously h2 -->
+        ></span>
+
+        <!-- Only use legacy inspire CSS icon if no decorator is configured -->
         <span
-          data-ng-show="isInspire"
+          data-ng-if="isInspire && !decorator"
           class="inspire-{{::(facetValue | facetCssClassCode: isInspire)}}-{{::iso2lang}} facets-homepage"
         >
-          <span class="inspire-label clamp-2"></span>
+          <span class="inspire-label clamp-2"
+            >{{::facetValue | facetTranslator: (response.meta && response.meta.field) || key | capitalize}}</span
+          >
         </span>
-        <!-- previously h2 -->
-        <span data-ng-hide="isInspire" class="facets-homepage">
+
+        <!-- Standard label when not Inspire OR when decorator already renders the icon -->
+        <span data-ng-if="!isInspire || decorator" class="facets-homepage">
           <span class="clamp-2"
             >{{::facetValue | facetTranslator: (response.meta && response.meta.field) ||
             key | capitalize}}</span

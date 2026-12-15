@@ -327,19 +327,39 @@ span.gn-user-name.ng-binding :hover {
 }
 
 .show-on-focus-only {
-    margin-top: -40px;
-    margin-left: 10px;
-    top: 0;
-    left: 0;
-    padding: 8px;
-    position: absolute;
-    transform: translateX(-200%);
-    transition: transform 0.3s;
-    z-index: 10000;
-    &:focus {
-      transform: translateX(0%);
-      outline: 2px auto @brand-warning !important;
-    }
+  margin-top: -40px;
+  margin-left: 10px;
+  top: 0;
+  left: 0;
+  padding: 8px;
+  position: absolute;
+  transform: translateX(-200%);
+  transition: transform 0.3s;
+  z-index: 10000;
+  &:focus {
+    transform: translateX(0%);
+    outline: 2px auto @brand-warning !important;
+  }
+}
+
+// Sort out skip-link button positioning and focus styling on the search page and home page
+.gn-skiplink,
+.gn-skiplink.gn-skiplink-top,
+.gn-skiplink.gn-skiplink-nav,
+.show-on-focus-only-top {
+  margin-top: 10px;
+  margin-left: 10px;
+  top: 0;
+  left: 0;
+  padding: 8px;
+  position: absolute;
+  transform: translateX(-200%);
+  transition: transform 0.3s;
+  z-index: 10000;
+  &:focus {
+    transform: translateX(0%);
+    outline: 2px auto @brand-warning !important;
+  }
 }
 
 // increase font size for accessibility
@@ -450,4 +470,230 @@ span.gn-user-name.ng-binding :hover {
 .gn-multi-field textarea.form-control {
   field-sizing: content;
   resize: vertical;
+}
+
+// overrides for gn_editor_default.less
+
+[ng-app="gn_editor"] {
+  .gn-top-bar {
+    // status
+    div.gn-tooltip {
+        margin: 15px 0;
+        h1 {
+            color: #000 !important;
+        }
+    }
+   }
+}
+
+// remove section border on record view
+.gn-metadata-display div.gn-section {
+    border: none;
+}
+
+// set textareas to size with text to improve the editing experience and allow for resizing. Fixes SUPPORT-28154
+.gn-multi-field textarea.form-control {
+  field-sizing: content;
+  resize: vertical;
+}
+
+// add padding to the buttons to make them align a bit better on the Welsh site
+.btn-toolbar .btn-group {
+    padding-bottom: 5px;
+}
+
+// resolve horizontal scroll on 400% zoom
+.gn-row-tools {
+    display: block;
+}
+
+// increase logo size in groups list
+[ng-app="gn_admin"] .gn-source-logo {
+    max-width: 300px;
+    max-height: 200px;
+}
+
+// Hide the Content statistics dashboard tab
+li[data-ng-repeat="t in pageMenu.tabs"]:has(> a[href^="#/dashboard/statistics"]) {
+    display: none !important;
+}
+
+// improve title display on search results page for NRW (Grid View only)
+ul.gn-resultview.gn-resultview-sumup:has(li.gn-grid) {
+  display: flex !important;
+  flex-wrap: wrap !important;
+}
+
+.gn-resultview li.gn-grid.gn-card {
+  height: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.gn-resultview li.gn-grid.gn-card .gn-card-heading {
+  height: 98px !important;
+  max-height: 98px !important;
+  display: flex !important;
+  align-items: center !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  overflow: hidden !important;
+}
+
+.gn-resultview li.gn-grid.gn-card .gn-md-title {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  margin: 0 !important;
+  -webkit-line-clamp: unset !important;
+  overflow: visible !important;
+}
+
+.gn-resultview li.gn-grid.gn-card .gn-md-select {
+  display: flex !important;
+  align-items: center !important;
+  height: 100% !important;
+  margin-right: 10px !important;
+  padding-right: 10px !important;
+}
+
+.gn-resultview li.gn-grid.gn-card .gn-md-title > .fa {
+  position: static !important;
+  float: none !important;
+  margin-right: 8px !important;
+  flex-shrink: 0 !important;
+}
+
+.gn-resultview li.gn-grid.gn-card .gn-md-title h1 {
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  flex: 1 !important;
+  -webkit-line-clamp: unset !important;
+  overflow: visible !important;
+}
+
+.gn-resultview li.gn-grid.gn-card .gn-md-title h1 a.clamp-4 {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 4 !important;
+  line-clamp: 4 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-height: none !important;
+}
+
+.gn-resultview li.gn-grid.gn-card .gn-card-body {
+  flex: 1 1 auto !important;
+  overflow: hidden !important;
+}
+
+.gn-resultview li.gn-grid.gn-card .gn-md-contents,
+.gn-resultview li.gn-grid.gn-card .gn-md-details,
+.gn-resultview li.gn-grid.gn-card .gn-md-abstract,
+.gn-resultview li.gn-grid.gn-card .gn-md-abstract .ellipsis {
+  overflow: hidden !important;
+  max-height: none !important;
+  height: auto !important;
+}
+
+.gn-resultview li.gn-grid.gn-card .gn-card-footer {
+  position: static !important;
+  margin-top: auto !important;
+}
+
+// Constrain List View cards to fit strictly inside the search results column
+#search-results ul.gn-resultview {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+#search-results ul.gn-resultview li.gn-list.gn-card {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+// Allow List View header and checkbox column to grow when titles wrap at 400% zoom
+#search-results ul.gn-resultview li.gn-list.gn-card .gn-card-heading {
+  height: auto !important;
+  max-height: none !important;
+  min-height: 40px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+#search-results ul.gn-resultview li.gn-list.gn-card .gn-md-select {
+  height: auto !important;
+  align-self: stretch !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+#search-results ul.gn-resultview li.gn-list.gn-card .gn-md-title {
+  height: auto !important;
+  max-height: none !important;
+  flex: 1 !important;
+}
+
+#search-results ul.gn-resultview li.gn-list .gn-md-title,
+#search-results ul.gn-resultview li.gn-list .gn-md-title h1,
+#search-results ul.gn-resultview li.gn-list .gn-md-title h1 a {
+  white-space: normal !important;
+  word-break: break-word !important;
+  max-width: 100% !important;
+}
+
+// Align Spatial Resolution distance and UOM fields in GeoNetwork editor
+.gn-value .flex-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gn-value .flex-grow > .helper {
+  display: block;
+}
+
+.gn-value input[name$="_uom"] {
+  height: 34px;
+  padding: 6px 12px;
+  font-size: 14px;
+  line-height: 1.42857143;
+  color: #555;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  min-width: 235px;
+}
+
+// Hide All | English | Cymraeg language pills inside the Link an online resource modal
+.modal.in [data-gn-multilingual-field] ul.nav.nav-pills,
+.modal.in [gn-multilingual-field] ul.nav.nav-pills,
+.modal.in .gn-multilingual-field ul.nav.nav-pills,
+.modal.in form ul.nav.nav-pills {
+  display: none !important;
+}
+
+// Hide minimap for NRW
+.gn-search-map [ol-map="map"] {
+  display: none;
+}
+
+.gn-search-map.gn-map-open [ol-map="map"] {
+  display: block;
+}
+
+// Color the solid heart in NRW blue on both Search results and Record view
+[data-gn-saved-selections-action] .fa-heart,
+.gn-favorite-btn .fa-heart {
+  color: #007485 !important;
 }

@@ -1,10 +1,8 @@
-version: '3'
-
 services:
   geonetwork:
       # overrides to add keycloak config
       volumes:
-        - ./keycloak/client-config/openid-configuration.json:/var/lib/jetty/webapps/geonetwork/WEB-INF/config-security/openid-configuration.json
+        - ./keycloak/client-config/openid-configuration.json:/opt/geonetwork/WEB-INF/config-security/openid-configuration.json
       environment:
         GEONETWORK_SECURITY_TYPE: ${GEONETWORK_SECURITY_TYPE}
         OPENIDCONNECT_CLIENTSECRET: ${OPENIDCONNECT_CLIENTSECRET}

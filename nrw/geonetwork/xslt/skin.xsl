@@ -16,6 +16,13 @@
 
   <xsl:param name="output" as="xs:string" select="'not-pdf'"/>
 
+  <!-- 'all' (eg. record displayed with ?language=all) is not a UI language,
+  use the UI language provided by the formatter instead. -->
+  <xsl:variable name="nrwLang"
+                select="if (/root/gui/language = 'all' and /root/gui/uiLanguage != '')
+                        then /root/gui/uiLanguage
+                        else /root/gui/language"/>
+
   <xsl:function name="geonet:updateUrlPlaceholder" as="xs:string">
     <xsl:param name="url" as="xs:string"/>
     <xsl:param name="node" as="xs:string"/>
@@ -25,18 +32,18 @@
   </xsl:function>
 
   <xsl:template name="header">
-    <xsl:variable name="lang"
-                  select="/root/gui/language"/>
-
     <xsl:variable name="isHeaderEnabled"
                   select="if (util:getUiConfigurationJsonProperty(/root/request/ui, 'mods.header.enabled') = 'false')
                         then false()
                         else true()"/>
 
+    <xsl:variable name="logoAlt"
+                  select="if ($nrwLang = 'wel') then 'Cyfoeth Naturiol Cymru' else 'Natural Resources Wales'"/>
+
     <xsl:if test="$isHeaderEnabled">
       <div class="navbar navbar-default gn-top-bar" role="navigation">
         <div class="container">
-            <!-- Removed for NRW -->
+          <!-- Removed for NRW -->
           <!-- <div class="navbar-header">
             <button type="button"
                     class="navbar-toggle collapsed"
@@ -70,38 +77,38 @@
                                     else true()"/>
                 <xsl:if test="not($isLogoInHeader) or $isShowGNName">
                   <xsl:variable name="appUrl"
-                                select="if(output != 'pdf' and util:getUiConfigurationJsonProperty(/root/request/ui, 'mods.home.appUrl'))
-                                    then geonet:updateUrlPlaceholder(util:getUiConfigurationJsonProperty(/root/request/ui, 'mods.home.appUrl'), /root/gui/nodeId, $lang)
+                                select="if($output != 'pdf' and util:getUiConfigurationJsonProperty(/root/request/ui, 'mods.home.appUrl'))
+                                    then geonet:updateUrlPlaceholder(util:getUiConfigurationJsonProperty(/root/request/ui, 'mods.home.appUrl'), /root/gui/nodeId, $nrwLang)
                                     else /root/gui/nodeUrl"/>
                   <li>
                     <!-- Added the logo back in PDFs and Permalink view for NRW -->
-                     <!-- Set the alt attribute to the logo based on guidance from Zoonou and NRW to be the organisation name in English or Welsh depending on the language of the site a user is looking at to improve accessibility -->
+                    <!-- Set the alt attribute to the logo based on guidance from Zoonou and NRW to be the organisation name in English or Welsh depending on the language of the site a user is looking at to improve accessibility -->
                     <xsl:if test="$output != 'pdf'">
                       <img style="width: 100%; margin-left: -30px;"
-                            alt="{{'logoName' | translate}}"
-                            src="{/root/gui/nodeUrl}../images/logos/{$env//system/site/siteId}.png"/>
+                           alt="{$logoAlt}"
+                           src="{/root/gui/nodeUrl}../images/logos/{$env//system/site/siteId}.png"/>
                     </xsl:if>
                     <xsl:if test="$output = 'pdf'">
                       <img class="gn-logo"
-                      alt="{{'logoName' | translate}}"
-                      src="{/root/gui/nodeUrl}../images/logos/{$env//system/site/siteId}.png"/>
+                           alt="{$logoAlt}"
+                           src="{/root/gui/nodeUrl}../images/logos/{$env//system/site/siteId}.png"/>
                     </xsl:if>
                     <a href="{$appUrl}">
                       <xsl:if test="$isShowGNName">
                         <xsl:variable name="siteName">
                           <xsl:choose>
-                              <xsl:when test="contains($nodeUrl, 'test') and contains($nodeUrl, 'cym')">
-                                  <xsl:value-of select="'Prawf'" />
-                              </xsl:when>
-                              <xsl:when test="contains($nodeUrl, 'test') and not(contains($nodeUrl, 'cym'))">
-                                  <xsl:value-of select="'Test'" />
-                              </xsl:when>
-                              <xsl:when test="not(contains($nodeUrl, 'test')) and contains($nodeUrl, 'cym')">
-                                  <xsl:value-of select="'Darganfod Data CNC'" />
-                              </xsl:when>
-                              <xsl:otherwise>
-                                  <xsl:value-of select="'NRW Data Discovery'" />
-                              </xsl:otherwise>
+                            <xsl:when test="contains($nodeUrl, 'test') and $nrwLang = 'wel'">
+                              <xsl:value-of select="'Prawf'" />
+                            </xsl:when>
+                            <xsl:when test="contains($nodeUrl, 'test')">
+                              <xsl:value-of select="'Test'" />
+                            </xsl:when>
+                            <xsl:when test="$nrwLang = 'wel'">
+                              <xsl:value-of select="'Darganfod Data CNC'" />
+                            </xsl:when>
+                            <xsl:otherwise>
+                              <xsl:value-of select="'NRW Data Discovery'" />
+                            </xsl:otherwise>
                           </xsl:choose>
                         </xsl:variable>
                         <xsl:value-of select="$siteName"/>
@@ -111,7 +118,7 @@
                 </xsl:if>
               </xsl:if>
 
-              <xsl:if test="$output != 'pdf' and $lang = ''">
+              <xsl:if test="$output != 'pdf' and $nrwLang = ''">
                 <xsl:variable name="isSearchEnabled"
                               select="if (util:getUiConfigurationJsonProperty(/root/request/ui, 'mods.search.enabled') = 'false')
                                     then false()
@@ -119,8 +126,8 @@
                 <xsl:if test="$isSearchEnabled">
                   <xsl:variable name="searchUrl"
                                 select="if(util:getUiConfigurationJsonProperty(/root/request/ui, 'mods.search.appUrl'))
-                                    then geonet:updateUrlPlaceholder(util:getUiConfigurationJsonProperty(/root/request/ui, 'mods.search.appUrl'), /root/gui/nodeId, $lang)
-                                    else concat(/root/gui/nodeUrl, $lang, '/catalog.search#/search')"/>
+                                    then geonet:updateUrlPlaceholder(util:getUiConfigurationJsonProperty(/root/request/ui, 'mods.search.appUrl'), /root/gui/nodeId, $nrwLang)
+                                    else concat(/root/gui/nodeUrl, $nrwLang, '/catalog.search#/search')"/>
                   <li>
                     <a title="{$t/search}" href="{$searchUrl}" onclick="location.href=('{$searchUrl}');return false;">
                       <i class="fa fa-fw fa-search hidden-sm">&#160;</i>
@@ -136,8 +143,8 @@
                 <xsl:if test="$isMapEnabled">
                   <xsl:variable name="mapUrl"
                                 select="if(util:getUiConfigurationJsonProperty(/root/request/ui, 'mods.map.appUrl'))
-                                    then geonet:updateUrlPlaceholder(util:getUiConfigurationJsonProperty(/root/request/ui, 'mods.map.appUrl'), /root/gui/nodeId, $lang)
-                                    else concat(/root/gui/nodeUrl, $lang , '/catalog.search#/map')"/>
+                                    then geonet:updateUrlPlaceholder(util:getUiConfigurationJsonProperty(/root/request/ui, 'mods.map.appUrl'), /root/gui/nodeId, $nrwLang)
+                                    else concat(/root/gui/nodeUrl, $nrwLang, '/catalog.search#/map')"/>
                   <li id="map-menu" class="hidden-nojs">
                     <a title="{$t/map}"
                        href="{$mapUrl}">
@@ -148,7 +155,7 @@
               </xsl:if>
             </ul>
 
-            <xsl:if test="$output != 'pdf' and $lang = ''">
+            <xsl:if test="$output != 'pdf' and $nrwLang = ''">
               <xsl:variable name="isAuthenticated"
                             select="util:isAuthenticated()"/>
               <xsl:variable name="isSigninEnabled"
@@ -158,8 +165,8 @@
               <xsl:if test="$isSigninEnabled and not($isAuthenticated) and not($isDisableLoginForm)">
                 <xsl:variable name="signinUrl"
                               select="if(util:getUiConfigurationJsonProperty(/root/request/ui, 'mods.signin.appUrl'))
-                                    then geonet:updateUrlPlaceholder(util:getUiConfigurationJsonProperty(/root/request/ui, 'mods.signin.appUrl'), /root/gui/nodeId, $lang)
-                                    else concat(/root/gui/nodeUrl, $lang , '/catalog.signin')"/>
+                                    then geonet:updateUrlPlaceholder(util:getUiConfigurationJsonProperty(/root/request/ui, 'mods.signin.appUrl'), /root/gui/nodeId, $nrwLang)
+                                    else concat(/root/gui/nodeUrl, $nrwLang, '/catalog.signin')"/>
                 <ul class="nav navbar-nav navbar-right">
                   <li>
                     <a href="{$signinUrl}"
@@ -212,7 +219,7 @@
   </xsl:template>
 
   <xsl:template name="footer">
-    <xsl:if test="$output != 'pdf' and $lang = ''">
+    <xsl:if test="$output != 'pdf' and $nrwLang = ''">
       <xsl:variable name="isFooterEnabled"
                     select="if (util:getUiConfigurationJsonProperty(/root/request/ui, 'mods.footer.enabled') = 'false')
                           then false()
@@ -243,6 +250,5 @@
       </xsl:if>
     </xsl:if>
   </xsl:template>
-
 
 </xsl:stylesheet>

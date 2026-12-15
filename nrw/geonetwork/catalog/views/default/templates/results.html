@@ -65,8 +65,8 @@
         </div>
         <!-- /.gn-search-facet -->
 
+        <!-- Removed container-fluid class for NRW -->
         <div id="search-results"
-          class="container-fluid"
           data-ng-class="(isFilterTagsDisplayedInSearch === true
               || searchResults.facets.length > 0) ? 'col-md-9': 'col-md-12'"
         >
@@ -115,7 +115,7 @@
           </div>
           <div class="row">
             <!-- Reduced maximum width used by this to prevent horizontal scroll at 400% zoom -->
-            <div class="col-xs-11 gn-nopadding-left gn-nopadding-right">
+            <div class="col-xs-12 gn-nopadding-left gn-nopadding-right">
               <span class="loading fa fa-spinner fa-spin" data-ng-show="searching"></span>
 
               <div
@@ -144,7 +144,7 @@
                 onClick="window.scrollTo(0,0);"
                 title="{{'scrollTop' | translate}}"
               >
-                <i class="fa fa-fw fa-chevron-up" />
+                <i class="fa fa-fw fa-chevron-up"></i>
               </button>
             </div>
             <!-- Reduced maximum width used by this to prevent horizontal scroll at 400% zoom -->
@@ -174,7 +174,7 @@
           title="{{'toggleMiniMap' | translate}}"
           class="gn-toggle gn-minimap-toggle btn btn-primary gn-minimap-button hidden-xs"
         >
-          <i class="fa fa-angle-double-right"></i>
+          <i class="fa fa-angle-double-left"></i>
           <strong class="gn-minimap-toggle gn-minimap-text" data-translate="">map</strong>
         </button>
       </div>

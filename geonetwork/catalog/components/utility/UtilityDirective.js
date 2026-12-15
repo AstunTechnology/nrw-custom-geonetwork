@@ -112,13 +112,20 @@
 
   module.directive("gnRecordMosaic", [
     "$http",
-    function ($http) {
+    "gnLangs",
+    function ($http, gnLangs) {
       return {
         restrict: "A",
         replace: true,
         scope: {
           query: "@gnRecordMosaic",
+          // Records already loaded (eg. related records in the record view):
+          // all their overviews are displayed, without links.
           records: "=",
+          // Curated list of {uuid, link}. When not empty, query is ignored.
+          items: "=?",
+          // Home page layout: "gallery" (default) or "grid"
+          layout: "@",
           sort: "@",
           size: "@",
           imageSize: "@"
@@ -128,32 +135,146 @@
           scope.images = [];
           scope.imageSize = parseInt(attrs.imagesize) || 300;
 
+          function getOverview(h) {
+            return (
+              h.overview ||
+              (h._source && h._source.overview) ||
+              (h.fields && h.fields.overview)
+            );
+          }
+
+          // All images of the records (record view), no image twice.
           function loadImages(hits) {
+            var seen = {};
             hits &&
               hits.map &&
               hits.map(function (h) {
-                var overview =
-                  h.overview ||
-                  (h._source && h._source.overview) ||
-                  (h.fields && h.fields.overview);
-                if (overview) {
-                  scope.images = scope.images.concat(overview);
-                }
+                [].concat(getOverview(h) || []).forEach(function (o) {
+                  var key = o && (o.url || o.data);
+                  if (key && !seen[key]) {
+                    seen[key] = true;
+                    scope.images.push(o);
+                  }
+                });
               });
             if (scope.size) {
               scope.images = scope.images.slice(0, scope.size);
             }
           }
 
+          // Home page tiles for the items ({uuid, link}, in display order) found in
+          // the search hits: one image per record (the first overview), no image
+          // twice, max tiles displayed.
+          function loadTiles(hits, items, max) {
+            var hitsByUuid = {},
+              seen = {},
+              tiles = [];
+            // Keeps the first hit if a UUID appears twice
+            hits.forEach(function (h) {
+              hitsByUuid[h._source.uuid] = hitsByUuid[h._source.uuid] || h;
+            });
+            items.forEach(function (item) {
+              var h = hitsByUuid[item.uuid],
+                overview = h && [].concat(getOverview(h) || [])[0],
+                key = overview && (overview.url || overview.data);
+              // Not found (eg. not visible to the user) or no overview: expected,
+              // so not logged.
+              if (!key || seen[key]) {
+                return;
+              }
+              seen[key] = true;
+              var title = h._source.resourceTitleObject || {};
+              // Only links inside the application (#/...), to prevent redirecting
+              // users to other sites.
+              var link = /^#\//.test(item.link) ? item.link : "#/metadata/" + item.uuid;
+              if (item.link && link !== item.link) {
+                console.warn(
+                  "Mosaic: only links starting with #/ are allowed, ignoring " + item.link
+                );
+              }
+              tiles.push({
+                id: tiles.length,
+                image: overview,
+                title: title["lang" + gnLangs.current] || title.default,
+                link: link
+              });
+            });
+            // Extra tiles (beyond max) replace the ones with a broken image.
+            scope.tiles = tiles;
+            scope.limit = max || tiles.length;
+            updateLayout();
+          }
+
+          function updateLayout() {
+            var count = Math.min(scope.limit, scope.tiles.length);
+            scope.visible = count;
+            // Balanced rows, 4 columns at most (eg. 6 > 3+3, 7 > 4+3), 3 at least
+            // so 1 or 2 records are not stretched to the full width (centred).
+            scope.columns = Math.max(3, Math.ceil(count / Math.ceil(count / 4)) || 0);
+          }
+
+          // Hide images failing to load (eg. 404). The error event does not bubble,
+          // so it is captured on the mosaic element.
+          element[0].addEventListener(
+            "error",
+            function (e) {
+              if (e.target.tagName !== "IMG") {
+                return;
+              }
+              var tile = e.target.closest("[data-tile-id]");
+              (tile || e.target.parentNode).style.display = "none";
+              if (tile && scope.tiles) {
+                // Remove the tile (instead of only hiding it) so the gallery
+                // nth-child sizes and the grid columns ignore it.
+                var id = parseInt(tile.getAttribute("data-tile-id"));
+                scope.$applyAsync(function () {
+                  scope.tiles = scope.tiles.filter(function (t) {
+                    return t.id !== id;
+                  });
+                  updateLayout();
+                });
+              }
+            },
+            true
+          );
+
           if (scope.records) {
             loadImages(scope.records);
           }
 
-          if (scope.query) {
+          var items = (angular.isArray(scope.items) ? scope.items : [])
+            .filter(function (i) {
+              return i && i.uuid && i.uuid.trim();
+            })
+            .map(function (i) {
+              return { uuid: i.uuid.trim(), link: i.link };
+            });
+
+          // configured records
+          if (items.length > 0) {
+            $http
+              .post("../api/search/records/_search", {
+                _source: { includes: ["uuid", "overview", "resourceTitleObject"] },
+                size: items.length,
+                query: {
+                  terms: {
+                    uuid: items.map(function (i) {
+                      return i.uuid;
+                    })
+                  }
+                }
+              })
+              .then(function (r) {
+                loadTiles(r.data.hits.hits, items);
+              });
+          } else if (scope.query) {
+            // random records
+            var max = parseInt(scope.size) || 10;
             var query = {
-              _source: { includes: ["overview"] },
+              _source: { includes: ["uuid", "overview", "resourceTitleObject"] },
               from: 0,
-              size: scope.size || 10,
+              // Fetch spare records to replace duplicated images and images that fail to load
+              size: max * 2,
               query: {
                 bool: {
                   must: [
@@ -174,14 +295,23 @@
             } else {
               query.query = {
                 function_score: {
-                  random_score: { seed: Math.floor(Math.random() * 10000) },
+                  random_score: {
+                    seed: Math.floor(Math.random() * 10000),
+                    field: "uuid"
+                  },
                   query: query.query
                 }
               };
             }
 
             $http.post("../api/search/records/_search", query).then(function (r) {
-              loadImages(r.data.hits.hits);
+              loadTiles(
+                r.data.hits.hits,
+                r.data.hits.hits.map(function (h) {
+                  return { uuid: h._source.uuid };
+                }),
+                max
+              );
             });
           }
         }
@@ -486,10 +616,12 @@
 
           function setDefault() {
             var defaultThesaurus = attrs["default"];
-            for (t in scope.regionTypes) {
-              if (scope.regionTypes[t].name === defaultThesaurus) {
-                scope.regionType = scope.regionTypes[t];
-                return;
+            if (defaultThesaurus) {
+              for (var t in scope.regionTypes) {
+                if (scope.regionTypes[t].name === defaultThesaurus) {
+                  scope.regionType = scope.regionTypes[t];
+                  return;
+                }
               }
             }
             scope.regionType = scope.regionTypes[0];
@@ -499,7 +631,10 @@
            * Load list on init to fill the dropdown
            */
           gnRegionService.loadList().then(function (data) {
-            scope.regionTypes = angular.copy(data);
+            var dataFiltered = _.filter(data, function (o) {
+              return o.id !== "metadata";
+            });
+            scope.regionTypes = angular.copy(dataFiltered);
             if (addGeonames) {
               scope.regionTypes.unshift({
                 name: "Geonames",
@@ -570,14 +705,8 @@
                     limit: 100,
                     templates: {
                       suggestion: function (datum) {
-                        return (
-                          "<p>" +
-                          datum.name +
-                          " " +
-                          datum.surname +
-                          " (" +
-                          datum.profile +
-                          ")</p>"
+                        return $("<p></p>").text(
+                          datum.name + " " + datum.surname + " (" + datum.profile + ")"
                         );
                       }
                     },
@@ -624,6 +753,85 @@
                 n.notProcessFound != 0 ||
                 n.metadataErrorReport.metadataErrorReport.length != 0;
             }
+          });
+        }
+      };
+    }
+  ]);
+
+  module.directive("gnBatchValidationReport", [
+    function () {
+      return {
+        restrict: "A",
+        replace: true,
+        scope: {
+          validationReport: "=gnBatchValidationReport"
+        },
+        templateUrl: function ($element, $attrs) {
+          return (
+            $attrs.templateUrl ||
+            "../../catalog/components/utility/" + "partials/batchvalidationreport.html"
+          );
+        },
+        link: function (scope, element, attrs) {
+          function compareByIdThenSchematron(a, b) {
+            var idA = +a.metadataId,
+              idB = +b.metadataId;
+            if (idA < idB) return -1;
+            if (idA > idB) return 1;
+            return a.schematron.localeCompare(b.schematron);
+          }
+
+          function flatten(map) {
+            var out = [];
+            map = map || {};
+            angular.forEach(map, function (schematronValidationReports, metadataId) {
+              angular.forEach(
+                schematronValidationReports,
+                function (schematronValidationReport) {
+                  angular.forEach(
+                    schematronValidationReport.messages,
+                    function (messages, pattern) {
+                      angular.forEach(messages, function (message) {
+                        if (pattern === "NO_PATTERN_TITLE") {
+                          out.push({
+                            metadataId: metadataId,
+                            schematron: schematronValidationReport.schematron,
+                            message: message
+                          });
+                        } else {
+                          out.push({
+                            metadataId: metadataId,
+                            pattern: pattern,
+                            schematron: schematronValidationReport.schematron,
+                            message: message
+                          });
+                        }
+                      });
+                    }
+                  );
+                }
+              );
+            });
+            return out;
+          }
+
+          scope.$watch("validationReport", function (report) {
+            if (!report) {
+              return;
+            }
+
+            scope.flatValidationErrors = flatten(report.validationErrors).sort(
+              compareByIdThenSchematron
+            );
+            scope.flatValidationWarnings = flatten(report.validationWarnings).sort(
+              compareByIdThenSchematron
+            );
+
+            scope.validationReportWarning =
+              report.numberOfInvalidRecords > 0 ||
+              report.numberOfNullRecords > 0 ||
+              report.numberOfRecordsNotEditable;
           });
         }
       };
@@ -731,7 +939,7 @@
         link: function (scope, element, attrs) {
           if (attrs["gnRegionType"]) {
             gnRegionService.loadList().then(function (data) {
-              for (i = 0; i < data.length; ++i) {
+              for (var i = 0; i < data.length; ++i) {
                 if (attrs["gnRegionType"] == data[i].name) {
                   scope.regionType = data[i];
                 }
@@ -764,7 +972,15 @@
                   queryTokenizer: Bloodhound.tokenizers.whitespace,
                   limit: 30,
                   remote: {
-                    wildcard: "QUERY",
+                    replace: function (url, query) {
+                      // url parameter will be decoded once by the proxy
+                      // and we have to keep URI component encoded in the API call to the service
+                      // If not, search with " " will fail because invalid URI.
+                      return url.replace(
+                        "QUERY",
+                        encodeURIComponent(encodeURIComponent(query))
+                      );
+                    },
                     url: url,
                     ajax: {
                       beforeSend: function () {
@@ -800,13 +1016,12 @@
                               props.push(loc[p]);
                             }
                           });
-                          return (
-                            "<div>" +
-                            loc.name +
-                            (props.length == 0
-                              ? ""
-                              : " — <em>" + props.join(", ") + "</em></div>")
-                          );
+                          var suggestion = $("<div></div>").text(loc.name);
+                          if (props.length != 0) {
+                            suggestion.append(document.createTextNode(" — "));
+                            suggestion.append($("<em></em>").text(props.join(", ")));
+                          }
+                          return suggestion;
                         }
                       }
                     }
@@ -888,6 +1103,7 @@
         restrict: "A",
         link: function (scope, element, attrs) {
           scope.prefix = attrs["prefix"] || "";
+          scope.showHintsOnFocus = attrs.showHintsOnFocus === "true"; // displays all the values on focus, default shows only the selected value
           element.attr("placeholder", "...");
           element.on("focus", function () {
             $http
@@ -932,7 +1148,8 @@
                 $(element).typeahead(
                   {
                     minLength: 0,
-                    highlight: true
+                    highlight: true,
+                    showHintsOnFocus: scope.showHintsOnFocus
                   },
                   {
                     name: "isoLanguages",
@@ -940,13 +1157,155 @@
                     source: allOrSearchFn,
                     templates: {
                       suggestion: function (datum) {
-                        return "<p>" + datum.name + " (" + datum.code + ")</p>";
+                        return $("<p></p>").text(datum.name + " (" + datum.code + ")");
                       }
                     }
                   }
                 );
+                // Since the typeahead is initialized on focus the first focus will not trigger the hints
+                // So we blur then refocus to trigger the hints
+                $(element).blur();
+                $(element).focus();
               });
             element.unbind("focus");
+          });
+        }
+      };
+    }
+  ]);
+
+  /**
+   * @ngdoc directive
+   * @name gn_utility.directive:gnDataPicker
+   * @function
+   *
+   * @description
+   * A generic directive that allows to select values from the provided source (Bloodhound object).
+   *
+   * The selected values are returned as a comma separated string in the 'value' scope property.
+   *
+   * Data model:
+   *   - code: Value to select.
+   *   - name: Label to display.
+   *
+   */
+  module.directive("gnDataPicker", [
+    "$timeout",
+    function ($timeout) {
+      return {
+        restrict: "A",
+        replace: true,
+        transclude: true,
+        templateUrl: "../../catalog/components/utility/partials/dataselector.html",
+        scope: {
+          source: "<",
+          elementId: "@",
+          value: "=",
+          maxTags: "@"
+        },
+        link: function (scope, element, attrs) {
+          scope.prefix = attrs["prefix"] || "";
+          scope.selected = [];
+          scope.initialValues = [];
+          scope.initialised = false;
+
+          var id = "#tagsinput_" + scope.elementId;
+
+          var initTagsInput = function () {
+            $timeout(function () {
+              try {
+                $(id).tagsinput({
+                  itemValue: "code",
+                  itemText: "name",
+                  maxTags: scope.maxTags
+                });
+
+                var source = scope.source;
+
+                scope.$watch("value", function (newValue, oldValue) {
+                  if (
+                    newValue !== oldValue ||
+                    (scope.initialValues.length == 0 && newValue)
+                  ) {
+                    scope.initialValues = newValue.split(",");
+
+                    scope.selected = [];
+                    $(id).tagsinput("removeAll");
+
+                    angular.forEach(scope.initialValues, function (value) {
+                      scope.selected = scope.selected.concat(
+                        _.filter(source.local, ["code", value])
+                      );
+                    });
+
+                    // Add selection to the list of tags
+                    angular.forEach(scope.selected, function (keyword) {
+                      $(id).tagsinput("add", keyword);
+                    });
+                  }
+                });
+
+                function allOrSearchFn(q, sync) {
+                  if (q === "") {
+                    sync(source.all());
+                  } else {
+                    source.search(q, sync);
+                  }
+                }
+
+                var field = $(id).tagsinput("input");
+
+                field
+                  .typeahead(
+                    {
+                      minLength: 0,
+                      highlight: true
+                    },
+                    {
+                      name: "datapicker",
+                      displayKey: "code",
+                      source: allOrSearchFn,
+                      limit: Infinity,
+                      templates: {
+                        suggestion: function (datum) {
+                          return $("<p></p>").text(datum.name + " (" + datum.code + ")");
+                        }
+                      }
+                    }
+                  )
+                  .bind(
+                    "typeahead:selected",
+                    $.proxy(function (obj, keyword) {
+                      // Add to tags
+                      this.tagsinput("add", keyword);
+
+                      // Update selection and snippet
+                      angular.copy(this.tagsinput("items"), scope.selected);
+                      scope.value = _.map(scope.selected, "code").join(",");
+
+                      // Clear typeahead
+                      this.tagsinput("input").typeahead("val", "");
+                      field.blur();
+                      field.triggerHandler("input"); // force angular to see changes
+                    }, $(id))
+                  );
+
+                $(id).on("itemRemoved", function () {
+                  angular.copy($(this).tagsinput("items"), scope.selected);
+                  scope.value = _.map(scope.selected, "code").join(",");
+                  field.blur();
+                  field.triggerHandler("input"); // force angular to see changes
+                });
+              } catch (e) {
+                console.warn("No tagsinput for " + id + ", error: " + e.message);
+              }
+            });
+          };
+
+          scope.$watch("source", function (newValue, oldValue) {
+            if (newValue && newValue != oldValue) {
+              initTagsInput();
+            }
           });
         }
       };
@@ -992,45 +1351,35 @@
       return {
         copy: function (toCopy) {
           var deferred = $q.defer();
-          navigator.permissions.query({ name: "clipboard-write" }).then(
-            function (result) {
-              if (result.state == "granted" || result.state == "prompt") {
-                navigator.clipboard.writeText(toCopy).then(
-                  function () {
-                    deferred.resolve();
-                  },
-                  function (r) {
-                    console.warn(r);
-                    deferred.reject();
-                  }
-                );
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(toCopy).then(
+              function () {
+                deferred.resolve();
+              },
+              function (r) {
+                console.warn(r);
+                deferred.reject();
               }
-            },
-            function () {
-              deferred.reject();
-            }
-          );
+            );
+          } else {
+            deferred.reject();
+          }
           return deferred.promise;
         },
         paste: function () {
           var deferred = $q.defer();
-          navigator.permissions.query({ name: "clipboard-read" }).then(
-            function (result) {
-              if (result.state == "granted" || result.state == "prompt") {
-                navigator.clipboard.readText().then(
-                  function (text) {
-                    deferred.resolve(text);
-                  },
-                  function () {
-                    deferred.reject();
-                  }
-                );
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            navigator.clipboard.readText().then(
+              function (text) {
+                deferred.resolve(text);
+              },
+              function () {
+                deferred.reject();
               }
-            },
-            function () {
-              deferred.reject();
-            }
-          );
+            );
+          } else {
+            deferred.reject();
+          }
           return deferred.promise;
         }
       };
@@ -1044,12 +1393,12 @@
    *
    * The code to be used in a HTML page:
    *
-   * <span gn-copy-to-clipboard=""></span>
+   * <span gn-copy-to-clipboard-button=""></span>
    *  eg. for citation
    *
    * or
    *
-   * <span gn-copy-to-clipboard="" data-text="{{::r.locUrl}}" gn-copy-button-only="true"></span>
+   * <span gn-copy-to-clipboard-button="" data-text="{{::r.locUrl}}" gn-copy-button-only="true"></span>
    *  eg. copy UUID or link URL
    *
    * or
@@ -1074,7 +1423,7 @@
           '           aria-label="Copy to clipboard."' +
           '           title="{{::title | translate}}">' +
           '  <i class="fa fa-fw" ' +
-          "   ng-class=\"{'fa-copy': !copied, 'fa-check': copied}\"/>" +
+          "   ng-class=\"{'fa-copy': !copied, 'fa-check': copied}\"></i>" +
           "</a>",
         scope: {
           btnClass: "@",
@@ -1106,6 +1455,67 @@
                   console.warn("Failed to copy to clipboard.");
                 }
               );
+            });
+          };
+        }
+      };
+    }
+  ]);
+
+  /*
+   * @description
+   * Save a file with a string in an input field, the parent element text
+   * or the results of a promise.
+   *
+   * The code to be used in a HTML page:
+   *
+   * <span gn-save-text-button="" data-file-name="citation.txt"></span>
+   *  eg. for citation
+   *
+   * <span gn-save-text-button="" data-text="{{::r.locUrl}}"></span>
+   *  eg. save UUID or link URL
+   *
+   * or
+   *
+   * <button gn-save-text-button="" get-text-fn="getListOfUuids()"/>
+   *  eg. UUID of record with indexing errors
+   */
+  module.directive("gnSaveTextButton", [
+    "$q",
+    function ($q) {
+      return {
+        restrict: "A",
+        replace: true,
+        template:
+          "<a class=\"{{::btnClass || 'btn btn-default btn-xs'}}\" " +
+          '           ng-click="save()" ' +
+          '           href=""' +
+          '           title="{{::title | translate}}">' +
+          '  <i class="fa fa-download"></i>' +
+          "</a>",
+        scope: {
+          btnClass: "@",
+          getTextFn: "&?",
+          fileName: "@"
+        },
+        link: function linkFn(scope, element, attr) {
+          scope.title = attr["tooltip"] || "saveToFile";
+          scope.fileName = scope.fileName || "file.txt";
+          scope.save = function () {
+            var promise = undefined;
+
+            if (angular.isFunction(scope.getTextFn)) {
+              promise = scope.getTextFn();
+            } else {
+              promise = $q.when(
+                attr["text"] ? attr["text"] : element.parent().text().trim()
+              );
+            }
+
+            promise.then(function (text) {
+              var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+              // Bootstrap FileSaver
+              saveAs(blob, scope.fileName);
             });
           };
         }
@@ -1181,7 +1591,7 @@
               source: source.ttAdapter(),
               templates: {
                 suggestion: function (datum) {
-                  return "<p>" + datum[displayField] + "</p>";
+                  return $("<p></p>").text(datum[displayField]);
                 }
               }
             }
@@ -1211,7 +1621,7 @@
         restrict: "A",
         template:
           "<button title=\"{{'gnToggle' | translate}}\">" +
-          '<i class="fa fa-fw fa-angle-double-up"/>&nbsp;' +
+          '<i class="fa fa-fw fa-angle-double-up"></i>&nbsp;' +
           "</button>",
         link: function linkFn(scope, element, attr) {
           var collapsing = true,
@@ -1260,8 +1670,8 @@
         transclude: true,
         template:
           '<a href=\'#/search?query_string=%7B"{{field}}":%7B"{{::filter | encodeURIComponent}}":true%7D%7D\'>' +
-          '  <i class="fa fa-fw fa-filter"/>' +
-          "  <span>{{(label || 'focusOn') | translate}} <ng-transclude/></span>" +
+          '  <i class="fa fa-fw fa-filter"></i>' +
+          "  <span>{{(label || 'focusOn') | translate}} <ng-transclude></ng-transclude></span>" +
           "</a>",
         scope: {
           field: "@gnSearchFilterLink",
@@ -1352,10 +1762,10 @@
           '             viewBox="0 0 500 500">' +
           "    <defs>" +
           '      <pattern id="image{{imageId}}" x="0" y="0" patternUnits="userSpaceOnUse" height="100%" width="100%">' +
-          '        <image ng-if="hasIcon" x="0" y="0" height="100%" width="100%" xlink:href="{{\'../../images/harvesting/\' + orgKey + \'.png\'}}"></image>' +
+          '        <image ng-if="hasIcon" x="0" y="0" height="100%" width="100%" ng-attr-href="{{\'../api/logos/\' + orgKey + \'.png\'}}"></image>' +
           "      </pattern>" +
           "    </defs>" +
-          '    <circle fill="url(\'#image{{imageId}}\')" style="stroke-miterlimit:10;" cx="250" cy="250" r="500"/>' +
+          '    <circle fill="url(#image{{imageId}})" style="stroke-miterlimit:10;" cx="250" cy="250" r="500"/>' +
           '    <text x="50%" y="50%"' +
           '          text-anchor="middle" alignment-baseline="central" dominant-baseline="central"' +
           "          font-size=\"300\">{{hasIcon ? '' : org.substr(0, 1).toUpperCase()}}</text>" +
@@ -1456,7 +1866,7 @@
               source: source.ttAdapter(),
               templates: {
                 suggestion: function (datum) {
-                  return "<p>" + datum.label + "</p>";
+                  return $("<p></p>").text(datum.label);
                 }
               }
             }
@@ -1465,7 +1875,22 @@
       };
     }
   ]);
-
+  /**
+   * @ngdoc directive
+   *
+   * @description
+   * Directive to include a template and replace the element with its content.
+   * ng-include always append the content.
+   */
+  module.directive("gnIncludeAndReplace", function () {
+    return {
+      require: "ngInclude",
+      restrict: "A",
+      link: function (scope, el, attrs) {
+        el.replaceWith(el.children());
+      }
+    };
+  });
   /**
    * @ngdoc directive
    * @name gn_utility.directive:gnAutogrow
@@ -1562,7 +1987,13 @@
                 }
               });
           });
-          if (attrs["gnSlideToggle"] == "true") {
+
+          // Added for NRW to be able to collapse side panels on editing views
+          // Collapse on load if data-gn-slide-toggle="true" OR if a parent directive has data-collapsed="true"
+          var parentCollapsed =
+            element.closest("[collapsed='true'], [data-collapsed='true']").length > 0;
+
+          if (attrs["gnSlideToggle"] == "true" || parentCollapsed) {
             $timeout(function () {
               element.click();
             }, 0); //this needs to be done after the DOM is updated
@@ -2135,11 +2566,11 @@
    * to the parent element (required to highlight
    * element in navbar)
    */
+
   module.directive("gnActiveTbItem", [
     "$location",
-    "gnLangs",
-    "gnConfig",
-    function ($location, gnLangs, gnConfig) {
+    "$filter",
+    function ($location, $filter) {
       return {
         restrict: "A",
         link: function (scope, element, attrs) {
@@ -2147,30 +2578,29 @@
             href,
             isCurrentService = false;
 
-          // Replace lang in link (three character language code i.e. eng, fre)
-          link = link.replace("{{lang}}", gnLangs.getCurrent());
-          // Replace standard ISO lang in link (two character language code i.e. en, fr)
-          link = link.replace("{{isoLang}}", gnLangs.getIso2Lang(gnLangs.getCurrent()));
-          link = link.replace("{{node}}", gnConfig.env.node);
+          function updateHref() {
+            link = $filter("setUrlPlaceholder")(link);
 
-          // Insert debug mode between service and route
-          if (link.indexOf("#") !== -1) {
-            var tokens = link.split("#");
-            isCurrentService =
-              window.location.pathname.match(".*" + tokens[0] + "$") !== null;
-            href =
-              (isCurrentService ? "" : tokens[0] + (scope.isDebug ? "?debug" : "")) +
-              "#" +
-              tokens[1];
-          } else {
-            isCurrentService = window.location.pathname.match(".*" + link + "$") !== null;
-            href = isCurrentService ? "#/" : link + (scope.isDebug ? "?debug" : "");
+            // Insert debug mode between service and route
+            if (link.indexOf("#") !== -1) {
+              var tokens = link.split("#");
+              isCurrentService =
+                window.location.pathname.match(".*" + tokens[0] + "$") !== null;
+              href =
+                (isCurrentService ? "" : tokens[0] + (scope.isDebug ? "?debug" : "")) +
+                "#" +
+                tokens[1];
+            } else {
+              isCurrentService =
+                window.location.pathname.match(".*" + link + "$") !== null;
+              href = isCurrentService ? "#/" : link + (scope.isDebug ? "?debug" : "");
+            }
+
+            // Set the href attribute for the element
+            // with the link containing the debug mode
+            // or not
+            element.attr("href", href);
           }
-
-          // Set the href attribute for the element
-          // with the link containing the debug mode
-          // or not
-          element.attr("href", href);
 
           function checkActive() {
             // regexps for getting the service & path
@@ -2196,21 +2626,47 @@
 
           scope.$on("$locationChangeSuccess", checkActive);
 
+          // Watch for changes in the link attribute
+          attrs.$observe("gnActiveTbItem", function (newLink) {
+            link = newLink;
+            updateHref();
+            checkActive();
+          });
+
+          updateHref();
           checkActive();
         }
       };
     }
   ]);
-  module.filter("signInLink", [
-    "$location",
+  module.filter("setUrlPlaceholder", [
     "gnLangs",
     "gnConfig",
-    function ($location, gnLangs, gnConfig) {
+    function (gnLangs, gnConfig) {
+      return function (url) {
+        return url
+          .replace("{{lang}}", gnLangs.getCurrent())
+          .replace("{{isoLang}}", gnLangs.getIso2Lang(gnLangs.getCurrent()))
+          .replace("{{node}}", gnConfig.env.node);
+      };
+    }
+  ]);
+  module.filter("replaceLinkPlaceholders", [
+    function () {
+      return function (url, context) {
+        return url
+          .replace(/{uuid}/g, (context && context.uuid) || "")
+          .replace(/{id}/g, (context && context.id) || "");
+      };
+    }
+  ]);
+  module.filter("signInLink", [
+    "$location",
+    "$filter",
+    function ($location, $filter) {
       return function (href) {
         href =
-          href
-            .replace("{{lang}}", gnLangs.getCurrent())
-            .replace("{{node}}", gnConfig.env.node) +
+          $filter("setUrlPlaceholder")(href) +
           "?redirect=" +
           encodeURIComponent(window.location.href);
         return href;
@@ -2234,6 +2690,9 @@
     "$translate",
     function ($translate) {
       return function (workflowStatus) {
+        if (!workflowStatus) {
+          return;
+        }
         var split = workflowStatus.split("-");
         // the status of the record
         var metadataStatus = $translate.instant("status-" + split[0]);
@@ -2250,6 +2709,69 @@
       };
     }
   ]);
+
+  /**
+   * Compute a translated status label for an associated record
+   * based on initiative type and association type.
+   *
+   * If association type is crossReference,
+   * then "Cross reference" is used as a label in english.
+   * If an initiative type is provided eg. study,
+   * then "Cross reference (Study)" is returned
+   * If a custom translation is set in the translation file,
+   * eg. "crossReference-study": "Publication"
+   * then "Publication" is returned.
+   */
+  module.filter("getAssociatedRecordLabel", [
+    "$translate",
+    function ($translate) {
+      return function (associationType, initiativeType) {
+        if (!associationType) {
+          return;
+        }
+        var translationKey = associationType + "-" + initiativeType;
+        var translation = $translate.instant(translationKey);
+        if (translationKey === translation) {
+          return (
+            $translate.instant(associationType) +
+            (initiativeType ? " (" + $translate.instant(initiativeType) + ")" : "")
+          );
+        } else {
+          return translation;
+        }
+      };
+    }
+  ]);
+
+  module.directive("gnAssociatedRecordLabel", [
+    "$translate",
+    function ($translate) {
+      return {
+        restrict: "A",
+        scope: {
+          type: "=gnAssociatedRecordLabel"
+        },
+        templateUrl:
+          "../../catalog/components/utility/partials/associated-record-label.html",
+        link: function (scope) {
+          function updateCustomLabel(n, o) {
+            var translationKey =
+              scope.type.associationType + "-" + scope.type.initiativeType;
+            var translation = $translate.instant(translationKey);
+            if (translationKey !== translation) {
+              scope.customLabel = translation;
+            } else {
+              scope.customLabel = undefined;
+            }
+          }
+          scope.icon = "fa-puzzle-piece";
+          scope.$watch("type.associationType", updateCustomLabel);
+          scope.$watch("type.initiativeType", updateCustomLabel);
+        }
+      };
+    }
+  ]);
+
   /**
    * Append size parameter to request a smaller thumbnail.
    */
@@ -2376,7 +2898,7 @@
                   '">' +
                   '<div class="modal-dialog gn-img-modal in">' +
                   '  <button type=button class="btn btn-danger gn-btn-modal-img">' +
-                  '<i class="fa fa-times"/></button>' +
+                  '<i class="fa fa-times"></i></button>' +
                   '  <img src="' +
                   (attr.ngSrc || img.lUrl || img.url || img.id) +
                   '"/>' +
@@ -2606,6 +3128,41 @@
     }
   ]);
 
+  module.directive("gnInspireUsageDetails", [
+    "$http",
+    function ($http) {
+      return {
+        restrict: "A",
+        replace: true,
+        scope: {
+          inspireApiUrl: "=gnInspireUsageDetails",
+          inspireApiKey: "=apiKey"
+        },
+        templateUrl: "../../catalog/components/utility/partials/inspireapiusage.html",
+        link: function (scope, element, attrs) {
+          scope.inspireApiUsage = undefined;
+          if (
+            scope.inspireApiUrl &&
+            scope.inspireApiUrl.length > 0 &&
+            scope.inspireApiKey &&
+            scope.inspireApiKey.length > 0
+          ) {
+            $http
+              .get(scope.inspireApiUrl + "/v2/Usages/" + scope.inspireApiKey + "/")
+              .then(
+                function (response) {
+                  scope.inspireApiUsage = response.data;
+                },
+                function (error) {
+                  console.warn("Error while retrieving INSPIRE API quotas: ", error);
+                }
+              );
+          }
+        }
+      };
+    }
+  ]);
+
   module.directive("gnSuggest", [
     "gnMetadataManager",
     function (gnMetadataManager) {
@@ -2689,6 +3246,42 @@
         };
 
         updateInputCss();
+      }
+    };
+  });
+
+  module.directive("equalWith", function () {
+    return {
+      require: "ngModel",
+      scope: { equalWith: "&" },
+      link: function (scope, elem, attrs, ngModelCtrl) {
+        ngModelCtrl.$validators.equalWith = function (modelValue) {
+          return modelValue === scope.equalWith();
+        };
+
+        scope.$watch(scope.equalWith, function (value) {
+          ngModelCtrl.$validate();
+        });
+      }
+    };
+  });
+
+  module.directive("confirmOnExit", function () {
+    return {
+      link: function ($scope, elem, attrs) {
+        var message = attrs["confirmMessage"];
+        window.onbeforeunload = function () {
+          if ($scope[attrs["name"]].$dirty) {
+            return message;
+          }
+        };
+        $scope.$on("$locationChangeStart", function (event, next, current) {
+          if ($scope[attrs["name"]].$dirty) {
+            if (!confirm(message)) {
+              event.preventDefault();
+            }
+          }
+        });
       }
     };
   });

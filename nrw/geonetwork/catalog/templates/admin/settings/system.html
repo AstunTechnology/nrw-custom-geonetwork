@@ -66,7 +66,7 @@
         data-gn-scroll-spy="gn-settings-spy-target"
         data-watch="sectionsLevel1"
         data-all-depth="true"
-      />
+      ></div>
       <div class="panel-heading">
         <h1 data-translate="">settings</h1>
 
@@ -136,15 +136,13 @@
                       </p>
                     </div>
 
-                    <!-- changed to readonly for NRW -->
-                    <div class="col-sm-7"
-                      style="cursor: not-allowed">
+                    <div class="col-sm-7">
                       <input
                         type="checkbox"
                         id="{{s['name']}}"
                         name="{{s.name}}"
                         data-ng-model="s.value"
-                        style="pointer-events: none"
+                        style="cursor: not-allowed"
                       />
                     </div>
                   </div>
@@ -173,21 +171,37 @@
                     <!-- changed to readonly for NRW -->
                     <div class="col-sm-7" data-ng-switch="s['name']">
                       <select
+                        data-ng-switch-when="system/translation/provider"
+                        class="form-control"
+                        name="{{s.name}}"
+                        disabled
+                        data-ng-model="s.value"
+                        data-ng-change="changeTranslationProvider(s.value)"
+                      >
+                        <option value="" ng-selected="'' == s.value">
+                          {{'NoTranslationProvider' | translate}}
+                        </option>
+                        <option
+                          data-ng-repeat="t in translationProviders"
+                          value="{{t}}"
+                          ng-selected="t === s.value"
+                        >
+                          {{t}}
+                        </option>
+                      </select>
+
+
+                      <!-- changed to readonly for NRW -->
+                      <select
                         data-ng-switch-when="metadata/import/userprofile"
                         class="form-control"
                         name="{{s.name}}"
                         disabled
                       >
-                        <option
-                          value="Editor"
-                          ng-selected="'Editor' == s.value"
-                        >
+                        <option value="Editor" ng-selected="'Editor' == s.value">
                           {{'Editor' | translate}}
                         </option>
-                        <option
-                          value="Reviewer"
-                          ng-selected="'Reviewer' == s.value"
-                        >
+                        <option value="Reviewer" ng-selected="'Reviewer' == s.value">
                           {{'Reviewer' | translate}}
                         </option>
                         <option
@@ -205,16 +219,10 @@
                         name="{{s.name}}"
                         disabled
                       >
-                        <option
-                          value="Editor"
-                          ng-selected="'Editor' == s.value"
-                        >
+                        <option value="Editor" ng-selected="'Editor' == s.value">
                           {{'Editor' | translate}}
                         </option>
-                        <option
-                          value="Reviewer"
-                          ng-selected="'Reviewer' == s.value"
-                        >
+                        <option value="Reviewer" ng-selected="'Reviewer' == s.value">
                           {{'Reviewer' | translate}}
                         </option>
                         <option
@@ -227,15 +235,39 @@
 
                       <!-- changed to readonly for NRW -->
                       <select
-                        data-ng-switch-when="metadata/publication/profilePublishMetadata"
+                        data-ng-switch-when="metadata/delete/backupOptions"
                         class="form-control"
                         name="{{s.name}}"
                         disabled
                       >
                         <option
-                          value="Reviewer"
-                          ng-selected="'Reviewer' == s.value"
+                          value="ForceBackup"
+                          ng-selected="'ForceBackup' == s.value"
                         >
+                          {{'ForceBackup' | translate}}
+                        </option>
+                        <option
+                          value="ForceNoBackup"
+                          ng-selected="'ForceNoBackup' == s.value"
+                        >
+                          {{'ForceNoBackup' | translate}}
+                        </option>
+                        <option
+                          value="UseAPIParameter"
+                          ng-selected="'UseAPIParameter' == s.value"
+                        >
+                          {{'UseAPIParameter' | translate}}
+                        </option>
+                      </select>
+
+                      <!-- changed to readonly for NRW -->
+                      <select
+                        data-ng-switch-when="metadata/publication/profilePublishMetadata"
+                        class="form-control"
+                        name="{{s.name}}"
+                        disabled
+                      >
+                        <option value="Reviewer" ng-selected="'Reviewer' == s.value">
                           {{'Reviewer' | translate}}
                         </option>
                         <option
@@ -246,17 +278,14 @@
                         </option>
                       </select>
 
-                      <!-- changed to read-only input for NRW -->
+                      <!-- changed to readonly for NRW -->
                       <select
                         data-ng-switch-when="metadata/publication/profileUnpublishMetadata"
                         class="form-control"
                         name="{{s.name}}"
                         disabled
                       >
-                        <option
-                          value="Reviewer"
-                          ng-selected="'Reviewer' == s.value"
-                        >
+                        <option value="Reviewer" ng-selected="'Reviewer' == s.value">
                           {{'Reviewer' | translate}}
                         </option>
                         <option
@@ -267,23 +296,17 @@
                         </option>
                       </select>
 
-                      <!-- changed to read-only input for NRW -->
+                      <!-- changed to readonly for NRW -->
                       <select
                         data-ng-switch-when="metadata/batchediting/accesslevel"
                         class="form-control"
                         name="{{s.name}}"
                         disabled
                       >
-                        <option
-                          value="Editor"
-                          ng-selected="'Editor' == s.value"
-                        >
+                        <option value="Editor" ng-selected="'Editor' == s.value">
                           {{'Editor' | translate}}
                         </option>
-                        <option
-                          value="Reviewer"
-                          ng-selected="'Reviewer' == s.value"
-                        >
+                        <option value="Reviewer" ng-selected="'Reviewer' == s.value">
                           {{'Reviewer' | translate}}
                         </option>
                         <option
@@ -294,9 +317,33 @@
                         </option>
                       </select>
 
-                      <div
-                        data-ng-switch-when="system/metadatacreate/preferredGroup"
+
+                      <!-- changed to readonly for NRW -->
+                      <select
+                        data-ng-switch-when="metadata/history/accesslevel"
+                        class="form-control"
+                        name="{{s.name}}"
+                        disabled
                       >
+                        <option
+                          value="RegisteredUser"
+                          ng-selected="'RegisteredUser' == s.value"
+                        >
+                          {{'RegisteredUser' | translate}}
+                        </option>
+                        <option value="Editor" ng-selected="'Editor' == s.value">
+                          {{'Editor' | translate}}
+                        </option>
+                        <option
+                          value="Administrator"
+                          ng-selected="'Administrator' == s.value"
+                        >
+                          {{'Administrator' | translate}}
+                        </option>
+                      </select>
+
+                      <!-- changed to readonly for NRW -->
+                      <div data-ng-switch-when="system/metadatacreate/preferredGroup">
                         <input
                           type="hidden"
                           id="{{s.name}}"
@@ -311,13 +358,12 @@
                           lang="lang"
                           data-groups="groups"
                           data-exclude-special-groups="true"
-                          style="pointer-events: none"
-                        />
+                          style="cursor: not-allowed"
+                        ></div>
                       </div>
 
-                      <div
-                        data-ng-switch-when="system/metadatacreate/preferredTemplate"
-                      >
+                      <!-- changed to readonly for NRW -->
+                      <div data-ng-switch-when="system/metadatacreate/preferredTemplate">
                         <input
                           type="hidden"
                           id="{{s.name}}"
@@ -329,20 +375,18 @@
                           data-gn-suggest-model="s.value"
                           data-gn-suggest-property="_id"
                           data-gn-suggest-display-title="span"
-                        />
+                          style="cursor: not-allowed"
+                        ></div>
                       </div>
 
-                      <!-- changed to read-only for NRW -->
-                      <div
-                        data-ng-switch-when="metadata/workflow/draftWhenInGroup"
-                        style="cursor: not-allowed"
-                      >
+                      <!-- changed to readonly for NRW -->
+                      <div data-ng-switch-when="metadata/workflow/draftWhenInGroup">
                         <input
                           type="radio"
                           class="gn-no-setting"
                           data-ng-model="draftInAllGroups"
                           data-ng-value="true"
-                          style="pointer-events: none"
+                          style="cursor: not-allowed"
                         />
                         {{'draftWhenInGroup-all' | translate}}<br />
                         <input
@@ -350,7 +394,7 @@
                           class="gn-no-setting"
                           data-ng-model="draftInAllGroups"
                           data-ng-value="false"
-                          style="pointer-events: none"
+                          style="cursor: not-allowed"
                         />
                         {{'draftWhenInGroup-selection' | translate}}<br />
 
@@ -362,17 +406,19 @@
                           data-ng-model="draftInAllGroupsUserValue"
                           data-ng-init="draftInAllGroupsInputValue=s.value || '.*'"
                           data-ng-change="draftInAllGroups == true?null:draftInAllGroupsInputValue=draftInAllGroupsUserValue"
-                          data-ng-readonly="draftInAllGroups == true || draftInAllGroups == false"
+                          data-ng-readonly="draftInAllGroups == true"
                           data-ng-value="draftInAllGroups == true ? '.*' : draftInAllGroupsInputValue"
+                          style="cursor: not-allowed"
                         />
                       </div>
 
                       <!-- changed to read-only input for NRW -->
                       <input
                         data-ng-switch-when="system/server/timeZone"
-                        type="text"
+                        type="input"
                         id="{{s.name}}"
-                        value="{{s.value}}"
+                        data-gn-timezone-selector=""
+                        data-element-timezone="{{s.value}}"
                         class="form-control"
                         name="{{s.name}}"
                         readonly="readonly"
@@ -386,10 +432,8 @@
                         id="{{s['name']}}"
                         name="{{s.name}}"
                       >
-												{{s.value}}
-											</textarea
-                      >
-
+                        {{s.value}}
+                      </textarea>
                       <textarea
                         data-gn-autogrow=""
                         data-ng-switch-when="system/harvesting/mail/templateError"
@@ -398,18 +442,8 @@
                         id="{{s['name']}}"
                         name="{{s.name}}"
                       >
-												{{s.value}}
-											</textarea
-                      >
-
-                      <input
-                        data-ng-switch-when="system/harvesting/mail/subject"
-                        class="form-control"
-                        type="text"
-                        name="{{s.name}}"
-                        value="{{s.value}}"
-                      />
-
+                        {{s.value}}
+                      </textarea>
                       <textarea
                         data-gn-autogrow=""
                         data-ng-switch-when="system/harvesting/mail/templateWarning"
@@ -417,21 +451,32 @@
                         class="form-control"
                         id="{{s['name']}}"
                         name="{{s.name}}"
+                        style="cursor: not-allowed"
                       >
-												{{s.value}}
-                        </textarea
+                        {{s.value}}
+                      </textarea>
+                      <textarea
+                        data-gn-autogrow=""
+                        data-ng-switch-when="system/metadata/thesaurusUrlAllowlist"
+                        type="text"
+                        rows="10"
+                        class="form-control"
+                        placeholder="https://example.org/*"
+                        id="{{s['name']}}"
+                        name="{{s.name}}"
+                        style="cursor: not-allowed"
                       >
+                        {{s.value}}
+                      </textarea>
 
-                      <!-- changed to read-only for NRW -->
+                      <!-- changed to read-only input for NRW -->
                       <select
                         data-ng-switch-when="system/server/protocol"
                         class="form-control"
                         name="{{s.name}}"
                         disabled
                       >
-                        <option value="http" ng-selected="'http' == s.value">
-                          http
-                        </option>
+                        <option value="http" ng-selected="'http' == s.value">http</option>
                         <option value="https" ng-selected="'https' == s.value">
                           https
                         </option>
@@ -449,28 +494,15 @@
                           {{log.name}}
                         </option>
                       </select>
+
+                      <!-- changed to read-only input for NRW -->
                       <select
                         data-ng-switch-when="system/localrating/notificationLevel"
                         class="form-control"
                         name="{{s.name}}"
                         data-ng-model="s.value"
                         data-ng-change="changeLocalRatingNotificationLevel(s.value)"
-                      >
-                        <option
-                          data-ng-repeat="l in notificationLevels"
-                          value="{{l}}"
-                          ng-selected="l === s.value"
-                          data-translate=""
-                        >
-                          {{l !== ''?'notificationLevel-' + l: ''}}
-                        </option>
-                      </select>
-                      <select
-                        data-ng-switch-when="system/metadataprivs/publication/notificationLevel"
-                        class="form-control"
-                        name="{{s.name}}"
-                        data-ng-model="s.value"
-                        data-ng-change="changePublicationNotificationLevel(s.value)"
+                        disabled
                       >
                         <option
                           data-ng-repeat="l in notificationLevels"
@@ -482,7 +514,26 @@
                         </option>
                       </select>
 
-                      <!-- changed to read-only for NRW -->
+                      <!-- changed to read-only input for NRW -->
+                      <select
+                        data-ng-switch-when="system/metadataprivs/publication/notificationLevel"
+                        class="form-control"
+                        name="{{s.name}}"
+                        data-ng-model="s.value"
+                        data-ng-change="changePublicationNotificationLevel(s.value)"
+                        disabled
+                      >
+                        <option
+                          data-ng-repeat="l in notificationLevels"
+                          value="{{l}}"
+                          ng-selected="l === s.value"
+                          data-translate=""
+                        >
+                          {{l !== ''?'notificationLevel-' + l: ''}}
+                        </option>
+                      </select>
+
+                      <!-- changed to read-only input for NRW -->
                       <select
                         data-ng-switch-when="system/oai/mdmode"
                         class="form-control"
@@ -493,14 +544,16 @@
                           {{'system/oai/mdmode-valueTemporaExtent' | translate}}
                         </option>
                         <option value="2" ng-selected="'2' == s.value">
-                          {{'system/oai/mdmode-valueModificationDate' |
-                          translate}}
+                          {{'system/oai/mdmode-valueModificationDate' | translate}}
                         </option>
                       </select>
+
+                      <!-- changed to read-only input for NRW -->
                       <select
                         data-ng-switch-when="system/localrating/enable"
                         class="form-control"
                         name="{{s.name}}"
+                        disabled
                       >
                         <option value="" ng-selected="'' == s.value">
                           {{'off' | translate}}
@@ -508,10 +561,7 @@
                         <option value="basic" ng-selected="'basic' == s.value">
                           {{'basic' | translate}}
                         </option>
-                        <option
-                          value="advanced"
-                          ng-selected="'advanced' == s.value"
-                        >
+                        <option value="advanced" ng-selected="'advanced' == s.value">
                           {{'advanced' | translate}}
                         </option>
                       </select>
@@ -520,18 +570,11 @@
                         data-ng-switch-when="system/inspire/atom"
                         class="form-control"
                         name="{{s.name}}"
-                        data-ng-model="atomFeedType"
                       >
-                        <option
-                          value="disabled"
-                          ng-selected="'disabled' == s.value"
-                        >
+                        <option value="disabled" ng-selected="'disabled' == s.value">
                           {{'system/inspire/atomDisabled' | translate}}
                         </option>
-                        <option
-                          value="remote"
-                          ng-selected="'remote' == s.value"
-                        >
+                        <option value="remote" ng-selected="'remote' == s.value">
                           {{'system/inspire/atomRemote' | translate}}
                         </option>
                       </select>
@@ -581,9 +624,7 @@
                                   {{loadTplReport.length}}
                                 </p>
 
-                                <p data-translate="">
-                                  inspireatom-harvestedfeeds
-                                </p>
+                                <p data-translate="">inspireatom-harvestedfeeds</p>
 
                                 <ul class="icons-ul">
                                   <li
@@ -607,11 +648,7 @@
                               </div>
                             </div>
                             <div class="modal-footer">
-                              <button
-                                type="button"
-                                class="btn"
-                                data-dismiss="modal"
-                              >
+                              <button type="button" class="btn" data-dismiss="modal">
                                 <i class="fa fa-ban-circle"></i>&nbsp;
                                 <span data-translate="">close</span>
                               </button>
@@ -1099,6 +1136,7 @@
                         id="{{s['name']}}"
                         name="{{s.name}}"
                         value="{{s.value}}"
+                        readonly="readonly"
                       />
                       <div
                         data-ng-switch-when="system/feedback/mailServer/host"
@@ -1122,9 +1160,7 @@
                               data-gn-click-and-spin="testMailConfiguration()"
                             >
                               <i class="fa fa-envelope"></i>&nbsp;
-                              <span data-translate=""
-                                >testMailConfiguration</span
-                              >
+                              <span data-translate="">testMailConfiguration</span>
                             </button>
                           </span>
                         </div>
@@ -1176,27 +1212,32 @@
                         />
                       </div>
 
-                      <div
-                        class="input-group"
-                        data-ng-switch-when="system/inspire/remotevalidation/url"
-                      >
-                        <input
-                          type="text"
-                          class="form-control"
-                          id="{{s['name']}}"
-                          name="{{s.name}}"
-                          value="{{s.value}}"
-                          placeholder="{{'system/inspire/remotevalidation/url-placeholder' | translate}}"
-                        />
-                        <span class="input-group-btn">
-                          <div
-                            class="btn btn-default"
-                            onClick="document.getElementById('system/inspire/remotevalidation/url').value = 'https://inspire.ec.europa.eu/validator/';"
-                            data-translate=""
-                          >
-                            validatorUseInspireOne
-                          </div>
-                        </span>
+                      <div data-ng-switch-when="system/inspire/remotevalidation/url">
+                        <div class="input-group">
+                          <input
+                            type="text"
+                            class="form-control"
+                            id="{{s['name']}}"
+                            name="{{s.name}}"
+                            value="{{s.value}}"
+                            placeholder="{{'system/inspire/remotevalidation/url-placeholder' | translate}}"
+                          />
+                          <span class="input-group-btn">
+                            <div
+                              class="btn btn-default"
+                              onClick="document.getElementById('system/inspire/remotevalidation/url').value = 'https://inspire.ec.europa.eu/validator/';"
+                              data-translate=""
+                            >
+                              validatorUseInspireOne
+                            </div>
+                          </span>
+                        </div>
+                        <br />
+                        <div
+                          class="alert alert-info"
+                          data-gn-inspire-usage-details="inspireApiUrl"
+                          data-api-key="inspireApiKey"
+                        ></div>
                       </div>
 
                       <div
@@ -1242,6 +1283,25 @@
                         data-ng-disabled="!isGroupLocalRatingNotificationLevel"
                       />
 
+                      <input
+                        data-ng-switch-when="system/translation/serviceUrl"
+                        type="text"
+                        class="form-control"
+                        id="{{s['name']}}"
+                        name="{{s.name}}"
+                        value="{{s.value}}"
+                        data-ng-disabled="!isTranslationProviderSelected"
+                      />
+
+                      <input
+                        data-ng-switch-when="system/translation/apiKey"
+                        type="text"
+                        class="form-control"
+                        id="{{s['name']}}"
+                        name="{{s.name}}"
+                        value="{{s.value}}"
+                        data-ng-disabled="!isTranslationProviderSelected"
+                      />
                       <!-- Default -->
                       <input
                         data-ng-switch-default=""
@@ -1250,6 +1310,7 @@
                         id="{{s['name']}}"
                         name="{{s.name}}"
                         value="{{s.value}}"
+                        readonly="readonly"
                       />
                     </div>
                   </div>
@@ -1267,8 +1328,7 @@
                 data-ng-disabled="!gnSettings.$valid"
                 data-ng-click="saveSettings('#gn-settings')"
               >
-                <span class="fa fa-save"></span>&nbsp;
-                {{"saveSettings"|translate}}
+                <span class="fa fa-save"></span>&nbsp; {{"saveSettings"|translate}}
               </button>
             </fieldset>
           </div>

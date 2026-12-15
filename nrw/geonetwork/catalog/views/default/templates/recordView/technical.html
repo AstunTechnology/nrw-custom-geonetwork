@@ -12,12 +12,12 @@
           <i
             class="fa fa-fw"
             data-ng-class="{'fa-chevron-right': date.type === 'creation', 'fa-code-fork': date.type === 'superseded','fa-ban': date.type === 'deprecated', 'fa-retweet': date.type === 'revision', 'fa-check': date.type === 'publication', 'fa-calendar': date.type === 'nextUpdate'}"
-          />
+          ></i>
         </div>
         <span>
           <h3 data-translate>{{date.type | translate}}</h3>
-          <!-- <span data-gn-humanize-time="{{date.date}}"></span> -->
-          <span>{{date.date}}</span>
+          <!-- <span>{{date.date}}</span> -->
+          <span data-gn-humanize-time="{{date.date}}" data-format="YYYY-MM-DD"></span>
         </span>
       </li>
     </ul>
@@ -40,7 +40,7 @@
         <span data-ng-show="range.start.indeterminatePosition"
           >{{range.start.indeterminatePosition | translate}}&nbsp;</span
         >
-        <span data-gn-humanize-time="{{range.start.date}}" />
+        <span data-gn-humanize-time="{{range.start.date}}"></span>
         <span data-ng-show="range.start.calendarEraName"
           >{{range.start.calendarEraName | translate}}</span
         >
@@ -52,7 +52,7 @@
         <span data-ng-show="range.end.indeterminatePosition"
           >{{range.end.indeterminatePosition | translate}}&nbsp;</span
         >
-        <span data-gn-humanize-time="{{range.end.date}}" />
+        <span data-gn-humanize-time="{{range.end.date}}"></span>
         <span data-ng-show="range.end.calendarEraName"
           >{{range.end.calendarEraName | translate}}</span
         >
@@ -64,20 +64,25 @@
 <div>
   <div
     data-ng-repeat="(key, t) in mdView.current.record.allKeywords"
-    data-ng-if="(user.canEditRecord(mdView.current.record)
-                 && viewConfig.internalThesaurus
-                 && viewConfig.internalThesaurus.indexOf(key) !== -1)
-                || highlightedThesaurus.indexOf(key) === -1
-                && !['Integrated Public Sector Vocabulary', 'IPSV Subjects List', 'SeaDataNet Parameter Discovery Vocabulary', 'NRW SMNR Vocabulary', 'NRW SMNR Keywords', 'GEMET - INSPIRE themes, version 1.0'].includes(t.title)"
-    class="gn-margin-bottom flex-row"
+    data-ng-init="thesaurusTitle = (t.multilingualTitle | gnLocalized) || (key | translate)"
   >
-    <span class="badge badge-rounded">
-      <i class="fa fa-fw fa-tags"></i>
-    </span>
-    <div>
-      <h3 data-translate="">{{(t.title || key) | translate}}</h3>
+    <div
+      data-ng-if="(user.canEditRecord(mdView.current.record)
+                   && viewConfig.internalThesaurus
+                   && viewConfig.internalThesaurus.indexOf(key) !== -1)
+                  || (highlightedThesaurus.indexOf(key) === -1
+                      && !['Integrated Public Sector Vocabulary', 'IPSV Subjects List', 'SeaDataNet Parameter Discovery Vocabulary', 'NRW SMNR Vocabulary', 'NRW SMNR Keywords', 'GEMET - INSPIRE themes, version 1.0'].includes(thesaurusTitle))"
+      class="gn-margin-bottom flex-row"
+    >
+      <span class="badge badge-rounded">
+        <i class="fa fa-fw fa-tags"></i>
+      </span>
+      <!-- Force the translation of the title using JSON files -->
+      <div>
+        <h3>{{thesaurusTitle | translate}}</h3>
 
-      <div data-gn-keyword-badges="mdView.current.record" data-thesaurus="key" />
+        <div data-gn-keyword-badges="mdView.current.record" data-thesaurus="key"></div>
+      </div>
     </div>
   </div>
 </div>
@@ -93,7 +98,7 @@
     </span>
     <div>
       <h3 data-translate="">fileIdentifier</h3>
-      <ul style="margin-left: -12px; word-break: break-all !important;">
+      <ul style="margin-left: -15px; word-break: break-all !important;">
         <li style="list-style: none;" data-ng-repeat="f in [].concat(mdView.current.record.fileIdentifier) track by $index">
           {{f}}
         </li>
@@ -121,7 +126,7 @@
       data-layout="title"
       data-types="parent"
       style="padding: 0 !important;"
-    />
+    ></div>
   </div>
 </div>
 
@@ -129,6 +134,7 @@
   <!-- Language-->
   <div
     data-ng-if="mdView.current.record.resourceLanguage.length > 0"
+    data-ng-init="langList = (mdView.current.record.resourceLanguage.push ? mdView.current.record.resourceLanguage : [mdView.current.record.resourceLanguage])"
     class="gn-margin-bottom flex-row"
   >
     <span class="badge badge-rounded" title="{{'language' | translate}}">
@@ -136,8 +142,8 @@
     </span>
     <div>
       <h3 data-translate="">language</h3>
-      <ul class="gn-comma-list">
-        <li data-ng-repeat="l in mdView.current.record.resourceLanguage">
+      <ul style="margin-left: -15px;"></ul>
+        <li data-ng-repeat="l in langList track by $index" style="list-style: none;">
           {{l | translate}}
         </li>
       </ul>
@@ -146,7 +152,7 @@
 </div>
 
 <div>
-  <div ng-include="'../../catalog/views/default/templates/recordView/categories.html'" />
+<div ng-include="'../../catalog/views/default/templates/recordView/categories.html'"></div>
 
   <div
     data-ng-if="mdView.current.record.cl_classification > 0"

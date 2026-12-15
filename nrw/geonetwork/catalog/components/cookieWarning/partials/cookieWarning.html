@@ -1,10 +1,7 @@
+<!-- The text strings for this page have been updated in en-custom.json and cy-custom.json to reflect the request from NRW on SUPPORT-29224 -->
 <div class="cookie-warning ng-cloak" data-ng-show="showCookieWarning()">
+    <p data-translate="" style="font-weight: bold;">cookieHeader</p>
     <p class="cookie-warning-header" data-translate="">cookieWarning</p>
-    <p class="cookie-warning-link ng-cloak" data-ng-if="cookieWarningMoreInfoLink">
-      <a data-ng-href="{{cookieWarningMoreInfoLink}}" target="cookie_law" data-translate=""
-        >moreOnCookie</a
-      >
-    </p>
     <!-- Added autofocus attribute for accessibility -->
     <p class="cookie-warning-actions" autofocus="">
       <!-- Changed button type for accessibility -->
@@ -16,5 +13,10 @@
       <button class="btn btn-primary" data-ng-click="goAway()" data-translate="">
         rejectCookie
       </button>
+    </p>
+    <!-- Moved this below the buttons in line with the design request from NRW on SUPPORT-29224-->
+    <p class="cookie-warning-link ng-cloak" data-ng-if="cookieWarningMoreInfoLink">
+      <span data-translate="" style="font-weight: normal !important;">moreOnCookieText</span>
+      <a data-ng-href="{{cookieWarningMoreInfoLink}}" target="_blank" data-translate="">moreOnCookie</a>
     </p>
   </div>

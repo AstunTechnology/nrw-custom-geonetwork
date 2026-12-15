@@ -2,17 +2,17 @@
 <div
   class="row gn-card gn-card-{{mdView.current.record.resourceType[0]}} gn-margin-top gn-margin-bottom gn-padding-top gn-padding-bottom">
 
-  <div ng-include="'../../catalog/views/default/templates/recordView/status.html'" />
+  <div ng-include="'../../catalog/views/default/templates/recordView/status.html'"></div>
 
   <div class="col-md-8 gn-record">
-    <div ng-include="'../../catalog/views/default/templates/recordView/title.html'" />
+    <div ng-include="'../../catalog/views/default/templates/recordView/title.html'"></div>
   </div>
 
   <div class="col-md-4 gn-md-side">
     <div class="row">
       <div gn-record-is-replaced-by="mdView.current.record.uuid"></div>
 
-      <div class="gn-margin-top" ng-include="'../../catalog/views/default/templates/recordView/thumbnails.html'" />
+      <div class="gn-margin-top" ng-include="'../../catalog/views/default/templates/recordView/thumbnails.html'"></div>
     </div>
 
     <div class="row">
@@ -33,22 +33,24 @@
         </div>
       </div>
       <!-- add licence -->
-      <div data-ng-if="mdView.current.record.licence">
+      <div data-ng-if="mdView.current.record.license && ([].concat(mdView.current.record.license) | filter:'Open Government Licence':true).length > 0">
         <div class="gn-margin-bottom flex-row">
           <span class="badge badge-rounded" title="{{'licence' | translate}}">
             <i class="fa fa-fw fa-registered"></i>
           </span>
-          <!-- Changed from h3 to a h2 to imrpove the document outline for accessibility reasons -->
+          <!-- Changed from h3 to a h2 to improve the document outline for accessibility reasons -->
           <h2 style="font-size: 14px; margin-bottom: 5px;">{{'licence' | translate}}</h2>
         </div>
         <ul class="gn-label-list">
-          <li data-ng-repeat="l in [].concat(mdView.current.record.licence)" style="background-color: #fff;">
-            <a data-gn-search-filter-popup-link="licence" data-filter="l">{{l}}</a>
+          <li data-ng-repeat="l in [].concat(mdView.current.record.license) | filter:'Open Government Licence':true track by $index"
+              style="background-color: #fff;">
+            <a data-gn-search-filter-popup-link="licenseObject.default" data-filter="l">{{l}}</a>
           </li>
         </ul>
-        <img data-ng-if="([].concat(mdView.current.record.licence) | filter: filterLicence).length > 0"
-          class="gn-margin-bottom gn-margin-top"
-          data-ng-src="/geonetwork/srv/api/logos/ogl-symbol.png" alt="Open Government Licence">
+        <img data-ng-if="([].concat(mdView.current.record.license) | filter:'Open Government Licence':true).length > 0"
+            class="gn-margin-bottom gn-margin-top"
+            data-ng-src="/geonetwork/srv/api/logos/ogl-symbol.png"
+            alt="Open Government Licence">
       </div>
       <div data-ng-if="mdView.current.record.geom">
         <div class="gn-margin-bottom flex-row">
@@ -58,12 +60,12 @@
           <!-- Changed from h3 to a h2 to imrpove the document outline for accessibility reasons -->
           <h2 style="font-size: 14px; margin-bottom: 5px;">{{'spatialExtent' | translate}}</h2>
         </div>
-        <div data-gn-data-preview="mdView.current.record" class="col-md-10 gn-margin-left"/>
+        <div data-gn-data-preview="mdView.current.record" class="col-md-10 gn-margin-left"></div>
         <br />
       </div>
-      <div data-gn-keyword-badges="mdView.current.record" data-thesaurus="viewConfig.locationThesaurus" />
+      <div data-gn-keyword-badges="mdView.current.record" data-thesaurus="viewConfig.locationThesaurus"></div>
       <div class="col-md-4 gn-md-side gn-nopadding-top" data-ng-if="!showDataBrowser">
-        <div ng-include="'../../catalog/views/default/templates/recordView/spatial.html'" />
+        <div ng-include="'../../catalog/views/default/templates/recordView/spatial.html'"></div>
       </div>
     </div>
   </div>
@@ -73,10 +75,10 @@
 <div class="row gn-section gn-section-{{mdView.current.record.resourceType[0]}}">
   <div class="col-md-8 gn-record gn-page-break-avoid">
     <div class="row">
-      <div ng-include="'../../catalog/views/default/templates/recordView/downloads.html'" />
+      <div ng-include="'../../catalog/views/default/templates/recordView/downloads.html'"></div>
       <!-- added an overflow-wrap to improve readability. Fixes SUPPORT-28153 -->
-      <div class="gn-page-break-avoid" ng-include="'../../catalog/views/default/templates/recordView/constraints.html'" 
-	   style="overflow-wrap: break-word;"/>
+      <div class="gn-page-break-avoid" ng-include="'../../catalog/views/default/templates/recordView/constraints.html'"
+	   style="overflow-wrap: break-word;"></div>
     </div>
 
     <div data-ng-if="mdView.current.record.lineage
@@ -84,7 +86,7 @@
                   || mdView.current.record.supplementalInformation"
       class="row">
 
-      <div ng-include="'../../catalog/views/default/templates/recordView/lineage.html'" />
+      <div ng-include="'../../catalog/views/default/templates/recordView/lineage.html'"></div>
 
 
       <p data-ng-bind-html="(mdView.current.record.contentInfo) | linky | newlines"></p>
@@ -98,28 +100,30 @@
       <!-- technical information -->
       <div class="col-md-12 gn-record">
         <h2 data-translate="">technicalInformation</h2>
-        <div ng-include="'../../catalog/views/default/templates/recordView/technical.html'" />
+        <div ng-include="'../../catalog/views/default/templates/recordView/technical.html'"></div>
       </div>
     </div>
 
-    <div class="row">
+    <!-- Format is not being displayed for NRW -->
+    <!-- <div class="row">
       <div class="col-md-12 gn-record">
-        <!-- format -->
-        <div data-ng-if="mdView.current.record.format" class="gn-margin-bottom flex-row">
+        <div data-ng-if="mdView.current.record.format"
+             data-ng-init="formatList = (mdView.current.record.format.push ? mdView.current.record.format : [mdView.current.record.format])"
+             class="gn-margin-bottom flex-row">
           <span class="badge badge-rounded">
             <i class="fa fa-fw fa-globe"></i>
           </span>
           <div>
             <h3 data-translate="">format</h3>
             <ul class="gn-label-list">
-              <li data-ng-repeat="format in [].concat(mdView.current.record.format)" style="background-color: #fff;">
+              <li data-ng-repeat="format in formatList track by $index" style="background-color: #fff;">
                 <a data-gn-search-filter-popup-link="format" data-filter="format">{{format}}</a>
               </li>
             </ul>
           </div>
         </div>
       </div>
-    </div>
+    </div> -->
   </div>
 </div>
 
@@ -130,11 +134,12 @@
     data-ng-if="mdView.current.record.NRW_relatedTitle ||
                 ((mdView.current.record.NRW_internalLocationInfo ||
                 mdView.current.record.NRW_internalContactInfo) && user.isConnected())">NRWcustomElements</h2>
-  <div class="row" data-ng-if="mdView.current.record.NRW_relatedTitle">
+  <div class="row" data-ng-if="mdView.current.record.NRW_relatedTitle"
+       data-ng-init="relatedTitleList = (mdView.current.record.NRW_relatedTitle.push ? mdView.current.record.NRW_relatedTitle : [mdView.current.record.NRW_relatedTitle])">
     <!-- NRW Related Titles -->
     <h3 data-translate="">NRW_relatedTitles</h3>
     <ul>
-      <li data-ng-repeat="r in [].concat(mdView.current.record.NRW_relatedTitle)">
+      <li data-ng-repeat="r in relatedTitleList track by $index">
         {{r}}
       </li>
     </ul>
@@ -156,18 +161,18 @@
   <div class="row">
     <!-- contact information -->
     <div class="col-md-8 col-xs-12 gn-record gn-break">
-      <div ng-include="'../../catalog/views/default/templates/recordView/contact.html'" />
+      <div ng-include="'../../catalog/views/default/templates/recordView/contact.html'"></div>
     </div>
 
     <!-- metadata information-->
     <div class="col-md-4">
       <h2 data-translate="">metadataInformation</h2>
       <div class="col-md-12">
-        <div class="gn-page-break-avoid" ng-include="'../../catalog/views/default/templates/recordView/metadata.html'" />
+        <div class="gn-page-break-avoid" ng-include="'../../catalog/views/default/templates/recordView/metadata.html'"></div>
       </div>
 
       <div class="col-md-12 hidden-print">
-        <div ng-include="'../../catalog/views/default/templates/recordView/share.html'" />
+        <div ng-include="'../../catalog/views/default/templates/recordView/share.html'"></div>
       </div>
     </div>
   </div>
@@ -187,4 +192,4 @@
   </div>
 </div>
 
-<div class="hidden-print" ng-include="'../../catalog/views/default/templates/recordView/footer.html'" />
+<div class="hidden-print" ng-include="'../../catalog/views/default/templates/recordView/footer.html'"></div>

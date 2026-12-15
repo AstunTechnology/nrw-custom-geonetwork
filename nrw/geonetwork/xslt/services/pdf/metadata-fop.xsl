@@ -29,6 +29,7 @@
                 version="2.0" xmlns:xslk="http://www.w3.org/1999/XSL/Transform"
                 exclude-result-prefixes="#all">
 
+
   <!-- Some colors -->
   <xsl:variable name="background-color">#DDDDDD</xsl:variable>
   <xsl:variable name="background-color-banner">#333333</xsl:variable>
@@ -70,7 +71,6 @@
   <!-- this is called when you select one or more records from the search page and click to download a pdf,
   after calling portal-present-fop.xsl -->
   <xsl:template name="fop-master">
-    <!-- <xsl:message>=== fop-master ===</xsl:message> -->
     <fo:layout-master-set>
       <fo:simple-page-master master-name="simpleA4" page-height="29.7cm" page-width="21cm"
                              margin-top=".5cm" margin-bottom=".5cm" margin-left="2cm"
@@ -229,11 +229,9 @@
   <!--
     Print search results as PDF
   -->
-  <!-- the $translations variable is a dump of all the json values but currently in english
-  regardless of the url you're requesting it from -->
   <xsl:template name="fo">
     <xsl:param name="res"/>
-    <xsl:variable name="url" select="$nodeUrl"/>
+
     <fo:table>
       <fo:table-column column-width="17cm"/>
       <fo:table-body>
@@ -271,27 +269,13 @@
                     <fo:table-column column-width="13cm"/>
                     <fo:table-body>
 
-                      <xsl:variable name="abstract" select=" if (contains($nodeUrl, 'cym')) then 'Crynodeb' else 'Abstract'"/>
-                      <xsl:variable name="extent" select=" if (contains($nodeUrl, 'cym')) then 'Maint gofodol' else 'Spatial Extent'"/>
-                      <!-- <xsl:variable name="keywords" select=" if (contains($nodeUrl, 'cym')) then 'Geiriau allweddol' else 'Keywords'"/> -->
-                      <xsl:variable name="constraints" select=" if (contains($nodeUrl, 'cym')) then 'Cyfyngiadau cyfreithiol' else 'Constraints'"/>
-                      <xsl:variable name="spatialrepresentationtype" select=" if (contains($nodeUrl, 'cym')) then 'Math o Gynrychiolaeth Ofodol' else 'Spatial Representation Type'"/>
-                      <!-- <xsl:variable name="format" select=" if (contains($nodeUrl, 'cym')) then 'Fformat' else 'Format'"/> -->
-                      <xsl:variable name="updateFrequency" select=" if (contains($nodeUrl, 'cym')) then 'Diweddaru amlder' else 'Update Frequency'"/>
-                      <xsl:variable name="uuid" select=" if (contains($nodeUrl, 'cym')) then 'Dynodwr' else 'UUID'"/>
-                      <xsl:variable name="updatedOn" select=" if (contains($nodeUrl, 'cym')) then 'Diweddarwyd' else 'Updated On'"/>
-                      <xsl:variable name="onTheWeb" select=" if (contains($nodeUrl, 'cym')) then 'Mwy o wybodaeth ar-lein' else 'More online information'"/>
-                      <xsl:variable name="show" select=" if (contains($nodeUrl, 'cym')) then 'Dangos' else 'Show'"/>
-
-
                       <xsl:call-template name="info-rows">
-
-                        <xsl:with-param name="label" select="$abstract"/>
+                        <xsl:with-param name="label" select="$translations/abstract"/>
                         <xsl:with-param name="value" select="resourceAbstractObject"/>
                       </xsl:call-template>
 
                       <xsl:call-template name="info-rows">
-                        <xsl:with-param name="label" select="$extent"/>
+                        <xsl:with-param name="label" select="$translations/extent"/>
                         <xsl:with-param name="content">
                           <xsl:if test="geom[. != '']">
                             <xsl:variable name="url"
@@ -314,14 +298,14 @@
 
 
                       <!-- <xsl:call-template name="info-rows">
-                        <xsl:with-param name="label" select="$keywords"/>
+                        <xsl:with-param name="label" select="$translations/Keywords"/>
                         <xsl:with-param name="value"
                                         select="string-join(tag, ', ')"/>
                       </xsl:call-template> -->
 
                       <xsl:if test="legalConstraints">
                         <xsl:call-template name="info-rows">
-                          <xsl:with-param name="label" select="$constraints"/>
+                          <xsl:with-param name="label" select="$oldGuiStrings/constraints"/>
                           <xsl:with-param name="value">
                             <xsl:for-each select="legalConstraints">- <xsl:value-of select="."/><xsl:text>
                             </xsl:text>
@@ -332,7 +316,7 @@
 
                       <xsl:if test="codelist_spatialRepresentationType_text">
                         <xsl:call-template name="info-rows">
-                          <xsl:with-param name="label" select="$spatialrepresentationtype"/>
+                          <xsl:with-param name="label" select="$translations/spatialRepresentationTypes"/>
                           <xsl:with-param name="value"
                                           select="string-join(codelist_spatialRepresentationType_text, ', ')"/>
                         </xsl:call-template>
@@ -340,7 +324,7 @@
 
                       <!-- <xsl:if test="format">
                         <xsl:call-template name="info-rows">
-                          <xsl:with-param name="label" select="$format"/>
+                          <xsl:with-param name="label" select="$translations/format"/>
                           <xsl:with-param name="value"
                                           select="string-join(format, ', ')"/>
                         </xsl:call-template>
@@ -348,21 +332,21 @@
 
                       <xsl:if test="codelist_maintenanceAndUpdateFrequency_text">
                         <xsl:call-template name="info-rows">
-                          <xsl:with-param name="label" select="$updateFrequency"/>
+                          <xsl:with-param name="label" select="$translations/updateFrequency"/>
                           <xsl:with-param name="value"
                                           select="string-join(codelist_maintenanceAndUpdateFrequency_text, ', ')"/>
                         </xsl:call-template>
                       </xsl:if>
 
                       <xsl:call-template name="info-rows">
-                        <xsl:with-param name="label" select="$uuid"/>
+                        <xsl:with-param name="label" select="$translations/uuid"/>
                         <xsl:with-param name="value" select="uuid"/>
                         <!-- removed logo from the UUID section -->
                         <!-- <xsl:with-param name="content">
                           <fo:external-graphic padding-left="4pt"
                                                content-width="9pt">
                             <xsl:attribute name="src">url('<xsl:value-of
-                              select="concat($baseURL, 'images/logos/', $source , '.png')"
+                              select="concat($baseURL, 'srv/api/sources/', $source , '/logo')"
                             />')"
                             </xsl:attribute>
                           </fo:external-graphic>
@@ -370,7 +354,7 @@
                       </xsl:call-template>
 
                       <xsl:call-template name="info-rows">
-                        <xsl:with-param name="label" select="$updatedOn"/>
+                        <xsl:with-param name="label" select="$translations/updatedOn"/>
                         <xsl:with-param name="value"
                                         select="changeDate"/>
                       </xsl:call-template>
@@ -378,10 +362,10 @@
                       <!-- <xsl:call-template name="metadata-resources"/> -->
 
                       <xsl:call-template name="info-rows">
-                        <xsl:with-param name="label" select="$onTheWeb"/>
+                        <xsl:with-param name="label" select="$translations/onTheWeb"/>
                         <xsl:with-param name="content">
                           <fo:inline>
-                            <xsl:value-of select="$show"/>
+                            <xsl:value-of select="$translations/show"/>
                             <xsl:text> </xsl:text>
                             <fo:basic-link text-decoration="underline" color="{$link-color}">
                               <xsl:attribute name="external-destination">url('<xsl:value-of
@@ -398,7 +382,7 @@
                               <xsl:attribute name="external-destination">url('<xsl:value-of
                                 select="concat($nodeUrl, 'api/records/', uuid, '/formatters/xml')"
                               />')
-                              </xsl:attribute>XML
+                              </xsl:attribute>XML (<xsl:value-of select="if (standardName != '') then standardName else schema"/>)
                             </fo:basic-link>
                           </fo:inline>
 
@@ -461,8 +445,6 @@
       <xsl:with-param name="content">
           <xsl:for-each select="link">
             <xsl:variable name="link" select="tokenize(., '\|')"/>
-            <xsl:message>=== Tokenised: <xsl:value-of select="$link"/> ===</xsl:message>
-            <xsl:message>=== Raw: <xsl:value-of select="/root/response/metadata/link"/> ===</xsl:message>
 
             <fo:basic-link text-decoration="underline" color="{$link-color}">
               <xsl:attribute name="external-destination">url('<xsl:value-of select="$link[3]"/>')

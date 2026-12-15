@@ -78,12 +78,12 @@ gn:
         mimeType: application/opensearchdescription+xml
         operations:
           - collection
-      -
-        name : schema.org
-        mimeType : application/ld+json
-        responseProcessor: JsonLdResponseProcessorImpl
-        operations:
-          - items
+      # -
+      #   name : schema.org
+      #   mimeType : application/ld+json
+      #   responseProcessor: JsonLdResponseProcessorImpl
+      #   operations:
+      #     - items
           - item
       -
         name: dcat
@@ -112,13 +112,13 @@ gn:
         responseProcessor: RssResponseProcessorImpl
         operations:
           - items
-      -
-        name : geojson
-        mimeType : application/geo+json
-        responseProcessor: GeoJsonResponseProcessorImpl
-        operations:
-          - items
-          - item
+      # -
+      #   name : geojson
+      #   mimeType : application/geo+json
+      #   responseProcessor: GeoJsonResponseProcessorImpl
+      #   operations:
+      #     - items
+      #     - item
     defaultMimeType: text/html
     sources:
       - "resourceTitleObject"
