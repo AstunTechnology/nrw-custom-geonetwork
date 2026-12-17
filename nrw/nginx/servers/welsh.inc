@@ -4,7 +4,7 @@ server {
     listen 80;
     listen  [::]:80;
     root /var/www/html;
-    server_name uatwelsh.nrw.astuntechnology.com;
+    server_name metadata.cyfoethnaturiol.cymru;
 
     location /geonetwork {
 
