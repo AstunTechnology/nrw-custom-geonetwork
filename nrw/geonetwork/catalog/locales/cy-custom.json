@@ -110,5 +110,10 @@
 	"facet-documentStandard": "Safonau",
 	"facet-isHarvested": "Cynaeafwyd",
 	"facet-isTemplate": "Mathau o gofnodion",
-	"facet-schema": "Safonau"
+	"facet-schema": "Safonau",
+	"facet-recordOwner": "Awduron cofnodion",
+	"NRW Data Discovery": "Darganfod Data CNC",
+  	"Test": "Prawf",
+	"[UAT] NRW Data Discovery": "[UAT] Darganfod Data CNC",
+  	"[UAT] Test": "[UAT] Prawf"
 }

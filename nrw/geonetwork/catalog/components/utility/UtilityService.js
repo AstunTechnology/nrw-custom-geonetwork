@@ -1044,43 +1044,46 @@
   // Define JavaScript function to set the document title
   // getting the titlePrefix from the catalogue name setting
   (function () {
-    var rawTitle = document.title.split(' | ')[0].trim();
-    var isWelsh = window.location.pathname.indexOf('/wel/') !== -1;
-    var isUat = window.location.hostname.indexOf('uat') !== -1 ||
-                document.querySelector('link[rel="alternate"]').title.indexOf('[UAT]') !== -1;
+  var isWelsh = window.location.pathname.indexOf('/wel/') !== -1;
+  var altLink = document.querySelector('link[rel="alternate"]');
+  var isUat = window.location.hostname.indexOf('uat') !== -1 ||
+              (altLink && altLink.title && altLink.title.indexOf('[UAT]') !== -1);
+  var isTest = isUat || window.location.hostname.indexOf('test') !== -1;
 
-    var fallbackTitle = (isUat ? '[UAT] ' : '') +
-                        (isWelsh ? 'Darganfod Data CNC' : 'NRW Data Discovery');
-    var baseTitle = rawTitle || fallbackTitle;
+  var siteName = isTest
+    ? (isWelsh ? 'Prawf' : 'Test')
+    : (isWelsh ? 'Darganfod Data CNC' : 'NRW Data Discovery');
 
-    function setDocumentTitle() {
-      var fragment = window.location.hash.substring(2);
-      var url = window.location.href;
+  var baseTitle = (isUat ? '[UAT] ' : '') + siteName;
 
-      if (fragment.indexOf('?') !== -1) {
-        fragment = fragment.substring(0, fragment.indexOf('?'));
-      }
+  function setDocumentTitle() {
+    var fragment = window.location.hash.substring(2);
+    var url = window.location.href;
 
-      fragment = fragment.replace(/\//g, ' ').trim();
-
-      if (url.indexOf('admin.console') !== -1) {
-        fragment = 'admin';
-      } else if (url.indexOf('catalog.edit') !== -1) {
-        fragment = 'edit';
-      } else if (url.indexOf('catalog.signin') !== -1) {
-        fragment = 'sign-in';
-      }
-
-      var fullTitle = fragment ? baseTitle + ' | ' + fragment : baseTitle;
-      document.title = fullTitle;
-
-      var titleElement = document.querySelector('head title');
-      if (titleElement) {
-        titleElement.textContent = fullTitle;
-      }
+    if (fragment.indexOf('?') !== -1) {
+      fragment = fragment.substring(0, fragment.indexOf('?'));
     }
 
-    window.addEventListener('hashchange', setDocumentTitle);
-    setDocumentTitle();
-  })();
+    fragment = fragment.replace(/\//g, ' ').trim();
+
+    if (url.indexOf('admin.console') !== -1) {
+      fragment = 'admin';
+    } else if (url.indexOf('catalog.edit') !== -1) {
+      fragment = 'edit';
+    } else if (url.indexOf('catalog.signin') !== -1) {
+      fragment = 'sign-in';
+    }
+
+    var fullTitle = fragment ? baseTitle + ' | ' + fragment : baseTitle;
+    document.title = fullTitle;
+
+    var titleElement = document.querySelector('head title');
+    if (titleElement) {
+      titleElement.textContent = fullTitle;
+    }
+  }
+
+  window.addEventListener('hashchange', setDocumentTitle);
+  setDocumentTitle();
+})();
 })();

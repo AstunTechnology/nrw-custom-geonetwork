@@ -2,6 +2,12 @@ INSERT INTO Settings (name, value, datatype, position, internal) SELECT distinct
 
 -- DROP the following custom views first:
 -- custom.abstractfirst120chars, custom.duplicatetitles, custom.invaliduuids, custom.titleabstractlength, custom.brokenlinks, custom.records_date_updated
+DROP VIEW IF EXISTS custom.abstractfirst120chars;
+DROP VIEW IF EXISTS custom.duplicatetitles;
+DROP VIEW IF EXISTS custom.invaliduuids;
+DROP VIEW IF EXISTS custom.titleabstractlength;
+DROP VIEW IF EXISTS custom.brokenlinks;
+DROP VIEW IF EXISTS custom.records_date_updated;
 
 ALTER TABLE groups ALTER COLUMN name TYPE varchar(255);
 

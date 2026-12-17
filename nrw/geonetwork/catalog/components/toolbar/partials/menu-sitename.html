@@ -15,7 +15,7 @@
       data-ng-class="authenticated && user.isEditorOrMore() ? 'gn-truncate' : ''"
       title="{{info['node/name'] || info['system/site/name']}}"
     >
-      {{info['node/name'].split('|')[0] || info['system/site/name']}}
+      {{(info['node/name'].split('|')[0] || info['system/site/name']) | translate}}
     </span>
   </a>
 </li>
