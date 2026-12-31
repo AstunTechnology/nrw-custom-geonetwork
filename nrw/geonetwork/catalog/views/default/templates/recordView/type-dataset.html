@@ -33,7 +33,8 @@
         </div>
       </div>
       <!-- add licence -->
-      <div data-ng-if="mdView.current.record.license && ([].concat(mdView.current.record.license) | filter:'Open Government Licence':true).length > 0">
+      <!-- custom for NRW -->
+      <div data-ng-if="mdView.current.record.licenseObject && (mdView.current.record.licenseObject | filter:{link:'!'}).length > 0">
         <div class="gn-margin-bottom flex-row">
           <span class="badge badge-rounded" title="{{'licence' | translate}}">
             <i class="fa fa-fw fa-registered"></i>
@@ -42,12 +43,17 @@
           <h2 style="font-size: 14px; margin-bottom: 5px;">{{'licence' | translate}}</h2>
         </div>
         <ul class="gn-label-list">
-          <li data-ng-repeat="l in [].concat(mdView.current.record.license) | filter:'Open Government Licence':true track by $index"
-              style="background-color: #fff;">
-            <a data-gn-search-filter-popup-link="licenseObject.default" data-filter="l">{{l}}</a>
+          <li
+            data-ng-repeat="l in mdView.current.record.licenseObject | filter:{link:'!'} track by $index"
+            data-ng-if="$last"
+            style="background-color: #fff;">
+            <a data-gn-search-filter-popup-link="licenseObject.default"
+              data-filter="l.default">
+              {{l.default}}
+            </a>
           </li>
         </ul>
-        <img data-ng-if="([].concat(mdView.current.record.license) | filter:'Open Government Licence':true).length > 0"
+        <img data-ng-if="(mdView.current.record.licenseObject | filter:{link:'!'} | filter:{default:'Open Government Licence'}:true).length > 0"
             class="gn-margin-bottom gn-margin-top"
             data-ng-src="/geonetwork/srv/api/logos/ogl-symbol.png"
             alt="Open Government Licence">

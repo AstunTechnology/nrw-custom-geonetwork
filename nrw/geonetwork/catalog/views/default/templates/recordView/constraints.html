@@ -1,6 +1,9 @@
+<!-- This is custom for NRW based on the position each free-text constraint is in the metadata. -->
+<!-- Items with a "link" property (e.g. INSPIRE "no limitations" dropdown) are filtered out first so indices stay consistent. -->
+
 <!-- Limitations on Public Access and Use -->
 <div
-  data-ng-if="mdView.current.record.MD_LegalConstraintsOtherConstraintsObject.length > 0"
+  data-ng-if="mdView.current.record.MD_LegalConstraintsOtherConstraintsObject && (mdView.current.record.MD_LegalConstraintsOtherConstraintsObject | filter:{link:'!'}).length > 0"
   class="row"
 >
   <div>
@@ -8,47 +11,45 @@
     <div>
       <h3 data-translate="">accessConstraints</h3>
       <p
-        data-ng-repeat="i in mdView.current.record.MD_LegalConstraintsOtherConstraintsObject track by $index"
+        data-ng-repeat="i in mdView.current.record.MD_LegalConstraintsOtherConstraintsObject | filter:{link:'!'} track by $index"
         data-ng-if="$index === 0"
-      >
-        <span
-          data-ng-if="!i.link"
-          data-ng-bind-html="mdView.current.record.MD_LegalConstraintsOtherConstraints[$index] | capitalize | linky | newlines"
-        ></span>
-      </p>
+        data-ng-bind-html="i.default | capitalize | linky | newlines"
+      ></p>
     </div>
   </div>
 </div>
 
 <!-- Use Constraints -->
 <div
-  data-ng-if="mdView.current.record.MD_LegalConstraintsOtherConstraintsObject.length > 1 || mdView.current.record.MD_LegalConstraintsUseLimitationObject.length > 0"
+  data-ng-if="mdView.current.record.MD_LegalConstraintsOtherConstraintsObject && (mdView.current.record.MD_LegalConstraintsOtherConstraintsObject | filter:{link:'!'}).length > 1"
   class="row"
 >
   <div>
     <h2 data-translate="">useConstraints</h2>
 
-    <div data-ng-if="mdView.current.record.MD_LegalConstraintsOtherConstraintsObject.length > 1">
+    <div data-ng-if="(mdView.current.record.MD_LegalConstraintsOtherConstraintsObject | filter:{link:'!'}).length > 1">
       <h3 data-translate="">otherConstraints</h3>
       <p
-        data-ng-repeat="i in mdView.current.record.MD_LegalConstraintsOtherConstraintsObject track by $index"
-        data-ng-if="$index > 0 && !i.link"
-        data-ng-bind-html="mdView.current.record.MD_LegalConstraintsOtherConstraints[$index] | capitalize | linky | newlines"
+        data-ng-repeat="i in mdView.current.record.MD_LegalConstraintsOtherConstraintsObject | filter:{link:'!'} track by $index"
+        data-ng-if="$index === 1"
+        data-ng-bind-html="i.default | capitalize | linky | newlines"
       ></p>
     </div>
 
-    <div data-ng-if="mdView.current.record.MD_LegalConstraintsUseLimitationObject.length > 0">
+    <div data-ng-if="(mdView.current.record.MD_LegalConstraintsOtherConstraintsObject | filter:{link:'!'}).length > 3">
       <h3 data-translate="">attributionStatement</h3>
       <p
-        data-ng-repeat="i in mdView.current.record.MD_LegalConstraintsUseLimitationObject track by $index"
-        data-ng-bind-html="mdView.current.record.MD_LegalConstraintsUseLimitation[$index] | capitalize | linky | newlines"
+        data-ng-repeat="i in mdView.current.record.MD_LegalConstraintsOtherConstraintsObject | filter:{link:'!'} track by $index"
+        data-ng-if="$index === 2"
+        data-ng-bind-html="i.default | capitalize | linky | newlines"
       ></p>
     </div>
   </div>
 </div>
 
+<!-- Not used by NRW in metadata, but kept here for future use -->
 <!-- Security Constraints -->
-<div
+<!-- <div
   data-ng-if="mdView.current.record.MD_SecurityConstraintsUseLimitation"
   class="gn-margin-bottom flex-row"
 >
@@ -62,10 +63,10 @@
       data-record="mdView.current.record"
     ></p>
   </div>
-</div>
+</div> -->
 
 <!-- Resource Constraints -->
-<div
+<!-- <div
   data-ng-if="mdView.current.record.MD_ConstraintsUseLimitation"
   class="flex-row gn-margin-bottom"
 >
@@ -79,4 +80,4 @@
       data-record="mdView.current.record"
     ></p>
   </div>
-</div>
+</div> -->
