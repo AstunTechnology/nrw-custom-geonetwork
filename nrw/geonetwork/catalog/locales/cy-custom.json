@@ -26,6 +26,7 @@
 	"facet-formatSpecification": "Manyleb fformat",
 	"facet-hasOnlineResource": "Ar gael i'w lawrlwytho",
 	"facet-licence": "Math o Drwydded",
+	"facet-license": "Math o Drwydded",
 	"facet-statusWorkflow": "Statws llif gwaith",
 	"licence": "Math o Drwydded",
 	"parentRecord": "Prif gofnod",
@@ -111,5 +112,6 @@
 	"facet-isHarvested": "Cynaeafwyd",
 	"facet-isTemplate": "Mathau o gofnodion",
 	"facet-schema": "Safonau",
-	"facet-recordOwner": "Awduron cofnodion"
+	"facet-recordOwner": "Awduron cofnodion",
+	"NRW Data Discovery": "Darganfod Data CNC"
 }
